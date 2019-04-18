@@ -4,7 +4,7 @@
 
 SIGA provides REST based interface for creating and signing ASIC-E based containers (this includes BDOC) in a hashcode form.
 
-The service provides its API description in WADL form [Need a wadl url]()
+The service provides its API description in [WADL form](https://github.com/open-eid/SiGa/blob/develop/siga-webapp/src/main/resources/static/siga.wadl)
 
 ### Create hashcode container and sign with MID
 
@@ -355,18 +355,7 @@ Method for requesting status of the signing process (signer to enter a PIN on th
 
 | **Parameter** | **Type** | **Mandatory** | **Description** | 
 |---------------|----------|---------------|-----------------|
-| midStatus | String | + | 
-* SIGNATURE – signature was successfully created;
-* OUTSTANDING_TRANSACTION – authentication is still on the way, the status query shall be repeated;
-* EXPIRED_TRANSACTION – service timed out before user managed to complete the signing;
-* USER_CANCEL – user cancelled the action;
-* MID_NOT_READY – the Mobile-ID of the SIM is not yet ready for the operations;
-* PHONE_ABSENT – phone is switched off or out of coverage;
-* SENDING_ERROR – other error when sending message (phone is incapable of receiving the message, error in messaging server etc.);
-* SIM_ERROR – SIM application error;
-* NOT_VALID - signature is not valid
-* REVOKED_CERTIFICATE – certificate revoked
-* INTERNAL_ERROR – technical error. |
+| midStatus | String | + |  <ul><li>SIGNATURE – signature was successfully created;</li><li>OUTSTANDING_TRANSACTION – authentication is still on the way, the status query shall be repeated;</li><li>EXPIRED_TRANSACTION – service timed out before user managed to complete the signing;</li><li>MID_NOT_READY – the Mobile-ID of the SIM is not yet ready for the operations;</li><li>MID_NOT_READY – the Mobile-ID of the SIM is not yet ready for the operations;</li><li>INTERNAL_ERROR – technical error.</li><li>REVOKED_CERTIFICATE – certificate revoked</li><li>NOT_VALID - signature is not valid</li><li>SENDING_ERROR – other error when sending message (phone is incapable of receiving the message, error in messaging server etc.);</li><li>SIM_ERROR – SIM application error;</li><li>PHONE_ABSENT – phone is switched off or out of coverage;</li></ul> |
 
 ## Request signature list of given hashcode container
 
