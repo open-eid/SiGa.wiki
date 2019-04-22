@@ -1,4 +1,4 @@
-# Main use cases
+## Introduction
 
 SIGA provides REST based interface for creating and signing ASIC-E based containers (this includes BDOC) in a hashcode form.
 

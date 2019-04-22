@@ -1,4 +1,4 @@
-# Hashcode container form
+## Introduction
 
 BDOC and ASIC-E container needs to be converted to the hashcode form before sending to the SIGA service. In this form, the data file contents are replaced with their hash values.  
 The hahcode form is not standard form, therefor, the containers must not be stored in this way. It is meant for transferring signatures and needed data to the service without the actual data files. 

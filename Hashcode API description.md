@@ -1,4 +1,4 @@
-# Hashcode API description
+## Introduction
 
 This document describes the methods used for hashcode container manipulation. 
 
