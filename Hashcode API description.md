@@ -40,7 +40,7 @@ Method for uploading hashcode container.
 
 | **Parameter** | **Type** | **Mandatory** | **Description** | 
 |---------------|----------|---------------|-----------------|
-| dataFiles | String | + | Base64 encoded container |
+| container | String | + | Base64 encoded container |
 
 
 ### Response parameters
@@ -111,7 +111,6 @@ Method for starting Mobile-ID signing of container
 |---------------|----------|---------------|-----------------|
 | personIdentifier | String | + | Signers personal national identification code |
 | phoneNo | String | + | Signers phone number with **+372** prefix |
-| country | String | + | Signers country of origin. ISO 3166-type 2-character country codes are used. Currently only **EE** supported. |
 | language | String | + | Language for user dialog in mobile phone. 3-character capitalized acronyms are used. Possible values: **ENG**, **EST**, **RUS**, **LIT**. |
 | signatureProfile | String | + | Profile of the signature. Available values **LT** - TimeStamp based and **LT_TM** - TimeMark based signatures |
 | roles | Array | - | Array of strings describing the signer role |
