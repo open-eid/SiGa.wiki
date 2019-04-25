@@ -56,11 +56,11 @@ X-Authorization-Timestamp: 1551102625
 X-Authorization-ServiceUUID: 13d03497-67bf-4879-8382-e8072ea04a09
 ~~~
 
-3) Prepare the request url and extract the context path with query parameters
-Note that the context path string should be extracted after URL Encoring rules are applied:
+3) Prepare the request url
+Note that the url string should be extracted after URL Encoring rules are applied:
 
 ~~~
-urlContextPath = "/hashcodecontainers?someParam=value%20with%20space"
+url = "https://siga.ria.ee/v1/hashcodecontainers?someParam=value%20with%20space"
 ~~~
 
 4) Extract HTTP method name in uppercase
@@ -69,20 +69,20 @@ urlContextPath = "/hashcodecontainers?someParam=value%20with%20space"
 reqeustMethod = "POST"
 ~~~
 
-5) Concatenate the values of X-Authorization-ServiceUUID header, X-Authorization-Timestamp header, urlC and requestBody("UTF-8") with the delimiter ':' in the following manner to generate the plaintext for signature calculation:
+5) Concatenate the values of X-Authorization-ServiceUUID header, X-Authorization-Timestamp header, url and requestBody("UTF-8") with the delimiter ':' in the following manner to generate the plaintext for signature calculation:
 
 ~~~
-plaintext = "13d03497-67bf-4879-8382-e8072ea04a09" + ":" + "1551102625" + ":" + "POST" + ":" + "/hashcodecontainers?someParam=value%20with%20space" + ":" + requestBody("UTF-8")
+plaintext = "13d03497-67bf-4879-8382-e8072ea04a09" + ":" + "1551102625" + ":" + "POST" + ":" + "https://siga.ria.ee/v1/hashcodecontainers?someParam=value%20with%20space" + ":" + requestBody("UTF-8")
 ~~~
 
 6) With the signing secret key, calculcate the HmacSHA256 value for given plaintext
 
 ~~~
-singingSecret = "112233445566778899"
+signingSecret = "112233445566778899"
 authSignature = HmacSHA256(plaintext, signigSecret)
 ~~~
 
-7) Add the signature value to the request header X-Authorization-Signature to constuct the final request
+7) Add the signature value to the request header X-Authorization-Signature to construct the final request
 
 ~~~
 POST https://siga.ria.ee/v1/hashcodecontainers HTTP/1.1
