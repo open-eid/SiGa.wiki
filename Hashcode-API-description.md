@@ -76,6 +76,7 @@ Method for generating data to be signed externally
 |---------------|----------|---------------|-----------------|
 | dataToSign | String | + | Data to be signed on client side |
 | digestAlgorithm | String | + | Digest algorithm used to calculate dataToSign. Service uses **SHA512**. |
+| generatedSignatureId| String | + | Signature ID needed for finalization of signature |
 
 ## Finalize remote signing
 
@@ -83,7 +84,7 @@ Method for returning signature value to service
 
 | **Method** | **URL** | 
 |------------|---------|
-| PUT | /hashcodecontainers/{containerId}/remotesigning |
+| PUT | /hashcodecontainers/{containerId}/remotesigning/{generatedSignatureId} |
 
 ### Request parameters
 
@@ -126,6 +127,7 @@ Method for starting Mobile-ID signing of container
 | **Parameter** | **Type** | **Mandatory** | **Description** | 
 |---------------|----------|---------------|-----------------|
 | challengeId | String | + | 4-character control code calculated on basis of the Challenge value to be signed. This code is displayed on mobile phone's screen and must be also displayed by integrating web service in order to ensure the user on authencity of the query. |
+| generatedSignatureId| String | + | Signature ID needed for finalization of signature |
 
 ## Request Mobile-ID signing status
 
@@ -133,7 +135,7 @@ Method for requesting status of the signing process (signer to enter a PIN on th
 
 | **Method** | **URL** | 
 |------------|---------|
-| GET | /hashcodecontainers/{containerId}/mobileidsigning/status |
+| GET | /hashcodecontainers/{containerId}/mobileidsigning/{generatedSignatureId}/status |
 
 ### Response parameters
 
