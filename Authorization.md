@@ -72,7 +72,7 @@ reqeustMethod = "POST"
 5) Concatenate the values of X-Authorization-ServiceUUID header, X-Authorization-Timestamp header, urlContextPath and requestBody("UTF-8") with the delimiter ':' in the following manner to generate the plaintext for signature calculation:
 
 ~~~
-plaintext = "13d03497-67bf-4879-8382-e8072ea04a09" + ":" + "1551102625" + ":" + "POST" + ":" + "hashcodecontainers?someParam=value%20with%20space" + ":" + requestBody("UTF-8")
+plaintext = "13d03497-67bf-4879-8382-e8072ea04a09" + ":" + "1551102625" + ":" + "POST" + ":" + "/hashcodecontainers?someParam=value%20with%20space" + ":" + requestBody("UTF-8")
 ~~~
 
 6) With the signing secret key, calculcate the HmacSHA256 value for given plaintext
