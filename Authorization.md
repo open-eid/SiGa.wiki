@@ -40,12 +40,14 @@ User-Agent: Example service
 X-Authorization-Hmac-Algorithm: HmacSHA256
 
 {
-   "dataFiles":    {
-      "fileName": "document.doc",
-      "fileHashSha256": "daacfc16653efa09d363d3d0a4a4bd9348add16c11d876465b6a106872dd34d4",
-      "fileHashSha512": "4f029e65480e3fc39355267060e63d1059887b3dfce923d06b6ceeffe558c8408f74bd520f0d4593ca8cffb262be2786e195de8334a91faa7dec008cecedcf33",
-      "fileSize": "1024"
-   }
+    "dataFiles": [
+        {
+            "fileName": "test.txt",
+            "fileHashSha512": "hQVz9wirVZNvP/q3HoaW8nu0FfvrGkZinhADKE4Y4j/dUuGfgONfR4VYdu0p/dj/yGH0qlE0FGsmUB2N3oLuhA==",
+            "fileSize": "745",
+            "fileHashSha256": "RnKZobNWVy8u92sDL4S2j1BUzMT5qTgt6hm90TfAGRo="
+        }
+    ]
 }
 ~~~
 
@@ -98,12 +100,14 @@ X-Authorization-Hmac-Algorithm: HmacSHA256
 X-Authorization-Signature: 5d57258d493b49bdaf0911e9aa20f5b9c1e25d6a1472779292828fe2ffd0518c
 
 {
-   "dataFiles":    {
-      "fileName": "document.doc",
-      "fileHashSha256": "daacfc16653efa09d363d3d0a4a4bd9348add16c11d876465b6a106872dd34d4",
-      "fileHashSha512": "4f029e65480e3fc39355267060e63d1059887b3dfce923d06b6ceeffe558c8408f74bd520f0d4593ca8cffb262be2786e195de8334a91faa7dec008cecedcf33",
-      "fileSize": "1024"
-   }
+    "dataFiles": [
+        {
+            "fileName": "test.txt",
+            "fileHashSha512": "hQVz9wirVZNvP/q3HoaW8nu0FfvrGkZinhADKE4Y4j/dUuGfgONfR4VYdu0p/dj/yGH0qlE0FGsmUB2N3oLuhA==",
+            "fileSize": "745",
+            "fileHashSha256": "RnKZobNWVy8u92sDL4S2j1BUzMT5qTgt6hm90TfAGRo="
+        }
+    ]
 }
 ~~~
 
