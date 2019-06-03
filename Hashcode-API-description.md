@@ -61,10 +61,10 @@ Method for generating data to be signed externally
 
 | **Parameter** | **Type** | **Mandatory** | **Description** | 
 |---------------|----------|---------------|-----------------|
-| signingCertificate | String | + | Base64 encoded container |
+| signingCertificate | String | + | Signers certificate |
 | signatureProfile | String | + | Profile of the signature. Available values **LT** - TimeStamp based and **LT_TM** - TimeMark based signatures |
 | roles | Array | - | Array of strings describing the signer role |
-| signatureProductionPlace | object | - | Base64 encoded container |
+| signatureProductionPlace | object | - | Object containing signing location |
 | signatureProductionPlace.country | String | - | Signing country |
 | signatureProductionPlace.city | String | - | Signing city |
 | signatureProductionPlace.stateOrProvince | String | - | Signing state or province |
@@ -90,7 +90,7 @@ Method for returning signature value to service
 
 | **Parameter** | **Type** | **Mandatory** | **Description** | 
 |---------------|----------|---------------|-----------------|
-| signatureValue | String | + | Externally created signature value |
+| signatureValue | String | + | Signature value created by client |
 
 ### Response parameters
 
@@ -116,7 +116,7 @@ Method for starting Mobile-ID signing of container
 | signatureProfile | String | + | Profile of the signature. Available values **LT** - TimeStamp based and **LT_TM** - TimeMark based signatures |
 | roles | Array | - | Array of strings describing the signer role |
 | messageToDisplay | String | - | Text displayed in addition to ServiceName and before asking authentication PIN. Maximum length is 40 bytes. In case of Latin letters, this means also a 40 character long text, but Cyrillic characters may be encoded by two bytes and you will not be able to send more than 20 symbols. |
-| signatureProductionPlace | object | - | Base64 encoded container |
+| signatureProductionPlace | object | - | Object containing signing location |
 | signatureProductionPlace.country | String | - | Signing country |
 | signatureProductionPlace.city | String | - | Signing city |
 | signatureProductionPlace.stateOrProvince | String | - | Signing state or province |
