@@ -16,7 +16,7 @@ Method for creating container structure.
 |---------------|----------|---------------|-----------------|
 | dataFiles | Array | + | Array containing data file objects. |
 | dataFiles[0] | Object | + | Object containing data files information. |
-| dataFiles[0].fileName | String | + | Name of the data file with full path. |
+| dataFiles[0].fileName | String | + | Name of the data file. **Folder structure for data files is not supported** |
 | dataFiles[0].fileHashSha256 | String | + | SHA256 hash of the data file in Base64. |
 | dataFiles[0].fileHashSha512 | String | + | SHA512 hash of the data file in Base64. |
 | dataFiles[0].fileSize | Integer | + | size of the file in bytes. |
