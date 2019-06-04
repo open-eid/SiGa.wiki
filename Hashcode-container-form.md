@@ -1,19 +1,19 @@
 ## Introduction
 
 BDOC and ASIC-E container needs to be converted to the hashcode form before sending to the SIGA service. In this form, the data file contents are replaced with their hash values.  
-The hahcode form is not standard form, therefor, the containers must not be stored in this way. It is meant for transferring signatures and needed data to the service without the actual data files. 
-This gives two benefits, its possible to handle containers with big data files and it conceals the content of the data files from service provider. 
-Similarly, when the container is returned by the service, it should be converted back to regular form by inserting back the data file contents. Thus, in the end, the application provider still has a regular container that can be verified by standard tools (i.e., the DigiDoc4 client software). 
+The hashcode form is not standard form, therefor, the containers must not be stored in this way. It is meant for transferring signatures and needed data to the SIGA service without the actual data files. 
+This gives two benefits, its possible to handle containers with big data files and it conceals the content of the data files from SIGA service provider. 
+Similarly, when the container is returned by the SIGA service, it should be converted back to regular form by inserting back the data file contents. Thus, in the end, the application provider still has a regular container that can be verified by standard tools (i.e., the DigiDoc4 client software). 
 
 ## Transforming container to hashcode form
 
-1) Remove all signed files from the container. As the BDOC container is a ZIP-file, this can be accomplished with standard ZIP-file tools. The signed files are in the root folder of the ZIP file.
+1) Remove all signed files from the container. As the BDOC container is a ZIP-file, this can be accomplished with standard ZIP-file tools. The signed files are in the root folder of the ZIP file. **Folder structure for data files is not supported.** It is expected, that the datafiles are in the root of the folder.
 2) Add hashes of the removed files into the container. Two hash files needs to be added, to the following locations in the container:
 * META-INF/hashcodes-sha256.xml
 * META-INF/hashcodes-sha512.xml
 
 The first hash file contains the SHA-256 hashes of all of the signed files. Similarly, the second file contains SHA-512 hashes for the same files. 
-Both files have the same format: for every signed file, a full path is listed (as it appears in the original container), the hash of the file in Base64, and also the length of the file in bytes. (The XML-schema is below). Hash values are calculated directly on the file contents.
+Both files have the same format: for every signed file, filename of datafile, the hash of the file in Base64 and also the length of the file in bytes. (The XML-schema is below). Hash values are calculated directly on the file contents.
 
 XML-schema for added hashcode files
 ~~~
