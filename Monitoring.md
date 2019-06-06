@@ -19,6 +19,9 @@ To disable the endpoint, use the following configuration parameter:
 To disable default spring boot health details, use the following configuration parameter: 
 `management.health.defaults.enabled=false`
 
+To enable database health details, use the following configuration parameter:
+`management.health.db.enabled=true`
+
 ### The response
 As a application response, a JSON object is returned with the following information:
 
@@ -33,23 +36,23 @@ As a application response, a JSON object is returned with the following informat
 
 ```{
     "details": {
-        "siga": {
+        "db": {
             "details": {
-                "db": {
-                    "details": {
-                        "database": "H2",
-                        "hello": 1
-                    },
-                    "status": "UP"
-                },
-                "ignite": {
-                    "details": {
-                        "igniteActiveContainers": 2
-                    },
-                    "status": "UP"
-                }
+                "database": "H2",
+                "hello": 1
             },
             "status": "UP"
+        },
+        "siga": {
+            "details": {
+                "ignite": {
+                    "details": {
+                        "igniteActiveContainers": 0
+                    },
+                    "status": "UNKNOWN"
+                }
+            },
+            "status": "UNKNOWN"
         }
     },
     "status": "UP"
