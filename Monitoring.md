@@ -47,12 +47,12 @@ As a application response, a JSON object is returned with the following informat
             "details": {
                 "ignite": {
                     "details": {
-                        "igniteActiveContainers": 0
+                        "igniteActiveContainers": 2
                     },
-                    "status": "UNKNOWN"
+                    "status": "UP"
                 }
             },
-            "status": "UNKNOWN"
+            "status": "UP"
         }
     },
     "status": "UP"
