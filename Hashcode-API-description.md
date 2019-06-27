@@ -61,7 +61,7 @@ Method for generating data to be signed externally
 
 | **Parameter** | **Type** | **Mandatory** | **Description** | 
 |---------------|----------|---------------|-----------------|
-| signingCertificate | String | + | Signers certificate in Base64 |
+| signingCertificate | String | + | DER encoded X.509 signers certificate in Base64 |
 | signatureProfile | String | + | Profile of the signature. Available values **LT** - TimeStamp based and **LT_TM** - TimeMark based signatures |
 | roles | Array | - | Array of strings describing the signer role |
 | signatureProductionPlace | object | - | Object containing signing location |
