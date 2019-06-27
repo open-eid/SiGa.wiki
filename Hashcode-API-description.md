@@ -61,7 +61,7 @@ Method for generating data to be signed externally
 
 | **Parameter** | **Type** | **Mandatory** | **Description** | 
 |---------------|----------|---------------|-----------------|
-| signingCertificate | String | + | Signers certificate |
+| signingCertificate | String | + | Signers certificate in Base64 |
 | signatureProfile | String | + | Profile of the signature. Available values **LT** - TimeStamp based and **LT_TM** - TimeMark based signatures |
 | roles | Array | - | Array of strings describing the signer role |
 | signatureProductionPlace | object | - | Object containing signing location |
@@ -74,7 +74,7 @@ Method for generating data to be signed externally
 
 | **Parameter** | **Type** | **Mandatory** | **Description** | 
 |---------------|----------|---------------|-----------------|
-| dataToSign | String | + | Data to be signed on client side |
+| dataToSign | String | + | Data to be signed on client side. XML structure to be signed encoded in Base64.  |
 | digestAlgorithm | String | + | Digest algorithm used to calculate dataToSign. Service uses **SHA512**. |
 | generatedSignatureId| String | + | Signature ID needed for finalization of signature |
 
@@ -90,7 +90,7 @@ Method for returning signature value to service
 
 | **Parameter** | **Type** | **Mandatory** | **Description** | 
 |---------------|----------|---------------|-----------------|
-| signatureValue | String | + | Signature value created by client |
+| signatureValue | String | + | Signature value created by client encoded in Base64  |
 
 ### Response parameters
 
