@@ -90,7 +90,7 @@ Method for returning signature value to service
 
 | **Parameter** | **Type** | **Mandatory** | **Description** | 
 |---------------|----------|---------------|-----------------|
-| signatureValue | String | + | Signature value created by client encoded in Base64  |
+| signatureValue | String | + | Signature value created by client encoded in Base64. Signature must be created using the algorithm returned in POST /hashcodecontainers/{containerId}/remotesigning response (**SHA512**). |
 
 ### Response parameters
 
