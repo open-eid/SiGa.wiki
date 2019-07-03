@@ -166,6 +166,8 @@ Method for returning all the signers of the container.
 
 Method for retrieving validation report (simple report from SIVA service is returned).
 
+**NB! validation of LTA level signatures is not supported in hashcode form** 
+
 | **Method** | **URL** | 
 |------------|---------|
 | GET | /hashcodecontainers/{containerId}/validationreport	|
