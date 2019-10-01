@@ -33,10 +33,6 @@ XML-schema for added hashcode files
 </xs:schema>
 ~~~
 
-*Notes:*
-* The mimetype file should (continue to) be the first file in the ZIP archive.
-* The mimetype file should remain not compressed (it should be stored, not for example deflated).
-
 The stucture of hashcode container should look like this:
 ~~~
 ├── META-INF
@@ -58,10 +54,12 @@ When the HASHCODE container is returned back by service, analogous steps need to
 The data files in the container need to have a ZIP-file comment about the BDOC-library. In practice, this comment may simply be copied from other files in the archive (for example, from the „mimetype"-file). Note that the signature files (META-INF/signatureN.xml) should keep their existing comments (this is to preserve information about the tools used for signing particular signatures). An example of such comment is the following:
 * LIB DigiDocService/3.6.4 format: BDOC/2.1 Java: 1.7.0_51/Oracle Corporation OS: Windows 8/amd64/6.2 JVM: Java HotSpot(TM) 64-Bit Server VM/Oracle Corporation/24.51-b03
 
-Some care must be taken to prevent accidental alterations to the file structure. Specifically, the ASiC standard mandates the following about the "mimetype" file:
+Some care must be taken to prevent accidental alterations to the file structure. Specifically, the ASiC standard (ETSI EN 319 162-1 V1.1.1) mandates the following about the "mimetype" file:
 
-* The "mimetype" file should (continue to) be the first file in the ZIP archive.
-* The "mimetype" file should remain not compressed (it should be stored, not for example deflated).
+* "mimetype" shall be the first file in the ASiC container;
+* "mimetype" shall not contain "Extra fields" in its ZIP header (i.e. extra field length at offset 28 shall be set to zero);
+* "mimetype" shall not be compressed (i.e. compression method in its ZIP header at offset 8 shall be set to zero);
+* the first 4 octets of the ASiC container file shall have the hex values: "50 4B 03 04". 
 
 2) Remove all the hash files hashcodes-*.xml from the folder META-INF.
 
@@ -70,7 +68,8 @@ The stucture of hashcode container should look like this:
 ├── META-INF
 │   ├── manifest.xml
 │   └── signatures0.xml
+│   └── signatures1.xml
+├── mimetype
 ├── **file1.txt**
-├── **File2.docx**
-└── mimetype
+└── **File2.docx**
 ~~~
