@@ -265,7 +265,7 @@ Method for retrieving validation report (simple report from SIVA service is retu
 
 | **Parameter** | **Type** | **Mandatory** | **Description** | 
 |---------------|----------|---------------|-----------------|
-| validationConclusion | Object | + | Check [SIVA validationConclusion block](http://open-eid.github.io/SiVa/siva2/interfaces/#validation-response-parameters-simple-report-successful-scenario) |
+| validationConclusion | Object | + | Check [SIVA validationConclusion block](http://open-eid.github.io/SiVa/siva3/interfaces/#validation-response-parameters-simple-report-successful-scenario) |
 
 ## Request validation of hashcode container without session
 
@@ -286,7 +286,7 @@ Method for validating a hashcode container.
 
 | **Parameter** | **Type** | **Mandatory** | **Description** | 
 |---------------|----------|---------------|-----------------|
-| validationConclusion | Object | + | Check [SIVA validationConclusion block](http://open-eid.github.io/SiVa/siva2/interfaces/#validation-response-parameters-simple-report-successful-scenario) |
+| validationConclusion | Object | + | Check [SIVA validationConclusion block](http://open-eid.github.io/SiVa/siva3/interfaces/#validation-response-parameters-simple-report-successful-scenario) |
 
 ## Request hashcode container
 
