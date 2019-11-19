@@ -32,31 +32,31 @@ This document compares SiGa service and DigiDocService (both container and Mobil
 | **DigiDocService** | **SiGa** | **Comment** | 
 |--------------------|----------|-------------|
 | StartSession | - | "Session" is started in SiGa with upload or creation of container |
-| CloseSession | DELETE: /hashcodecontainers/{containerId} | |
+| CloseSession | DELETE: /hashcodecontainers/ {containerId} | |
 | CreateSignedDoc | POST: /hashcodecontainers | |
-| AddDataFile | POST: /hashcodecontainers/{containerId}/datafiles | | 
-| MobileSign | POST: /hashcodecontainers/{containerId}/mobileidsigning | |
-| GetStatusInfo | GET: /hashcodecontainers/{containerId}/mobileidsigning /{generatedSignatureId}/status | |
-| GetSignedDocInfo | GET: /hashcodecontainers/{containerId}/validationreport | |
-| GetSignedDoc | GET: /hashcodecontainers/{containerId} | |
-| GetDataFile | GET: /hashcodecontainers/{containerId}/datafiles | Retriever hashcode representation of data files |
-| RemoveDataFile | DELETE: /hashcodecontainers/{containerId} /datafiles/{fileName} | |
+| AddDataFile | POST: /hashcodecontainers/ {containerId}/datafiles | | 
+| MobileSign | POST: /hashcodecontainers/ {containerId}/mobileidsigning | |
+| GetStatusInfo | GET: /hashcodecontainers/ {containerId}/mobileidsigning/ {generatedSignatureId}/status | |
+| GetSignedDocInfo | GET: /hashcodecontainers/ {containerId}/validationreport | |
+| GetSignedDoc | GET: /hashcodecontainers/ {containerId} | |
+| GetDataFile | GET: /hashcodecontainers/ {containerId}/datafiles | Retriever hashcode representation of data files |
+| RemoveDataFile | DELETE: /hashcodecontainers/ {containerId}/datafiles/{fileName} | |
 | RemoveSignature | - | |
-| GetSignersCertificate | - | Available through GET: /hashcodecontainers/{containerId}/signatures/{signatureId} method |
-| GetNotarysCertificate | - | Available through GET: /hashcodecontainers/{containerId}/signatures/{signatureId} method |
+| GetSignersCertificate | - | Available through GET: /hashcodecontainers/ {containerId}/signatures/{signatureId} method |
+| GetNotarysCertificate | - | Available through GET: /hashcodecontainers/ {containerId}/signatures/{signatureId} method |
 | GetNotary | - | |
 | GetVersion | - | |
-| PrepareSignature | POST: /hashcodecontainers/{containerId} /remotesigning | |
-| FinalizeSignature | PUT: /hashcodecontainers/{containerId} /remotesigning/{generatedSignatureId} | |
+| PrepareSignature | POST: /hashcodecontainers/ {containerId} /remotesigning | |
+| FinalizeSignature | PUT: /hashcodecontainers/ {containerId} /remotesigning/{generatedSignatureId} | |
 | MobileCreateSignature | - | |
 | GetMobileCreateSignatureStatus | - | |
 | GetMobileCertificate | - | |
 | MobileSignHash | - | |
 | GetMobileSignHashStatusRequest  | - | |
 | - | POST: /upload/hashcodecontainers | In DigiDocService this is done with StartSession |
-| - | GET: /hashcodecontainers/{containerId}/signatures | Retrieves signatures list |
-| - | GET: /hashcodecontainers/{containerId} /signatures/{signatureId} | Retrieves information about signature, including used certificates |
-| - | POST: /hashcodecontainers/validationreport | |
+| - | GET: /hashcodecontainers/ {containerId}/signatures | Retrieves signatures list |
+| - | GET: /hashcodecontainers/ {containerId} /signatures/{signatureId} | Retrieves information about signature, including used certificates |
+| - | POST: /hashcodecontainers/ validationreport | |
 
 ## Differences in flows
 
@@ -70,13 +70,13 @@ This document compares SiGa service and DigiDocService (both container and Mobil
 
 | **DigiDocService** | **SiGa** |  **Comment** | 
 |----------|--------------------|--------------|
-| ![](https://github.com/open-eid/SiGa/blob/develop/docs/img/Upload_and_sign_externally_DDS.png) | ![](https://github.com/open-eid/SiGa/blob/develop/docs/img/Upload_and_sign_externally.png) |  |
+| [<img src="https://github.com/open-eid/SiGa/blob/develop/docs/img/Upload_and_sign_externally_DDS.png">](https://github.com/open-eid/SiGa/blob/develop/docs/img/Upload_and_sign_externally_DDS.png) | [<img src="https://github.com/open-eid/SiGa/blob/develop/docs/img/Upload_and_sign_externally.png">](https://github.com/open-eid/SiGa/blob/develop/docs/img/Upload_and_sign_externally.png) |  |
 
 ## Validate signature 
 
 | **DigiDocService** | **SiGa** |  **Comment** | 
 |----------|--------------------|--------------|
-| ![](https://github.com/open-eid/SiGa/blob/develop/docs/img/Validation_DDS.png) | ![](https://github.com/open-eid/SiGa/blob/develop/docs/img/Validation.png) |  |
+| [<img src="https://github.com/open-eid/SiGa/blob/develop/docs/img/Validation_DDS.png">](https://github.com/open-eid/SiGa/blob/develop/docs/img/Validation_DDS.png) | [<img src="https://github.com/open-eid/SiGa/blob/develop/docs/img/Validation.png](https://github.com/open-eid/SiGa/blob/develop/docs/img/Validation.png) |  |
 
 
 
