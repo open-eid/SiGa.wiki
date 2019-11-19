@@ -64,19 +64,19 @@ This document compares SiGa service and DigiDocService (both container and Mobil
 
 | **DigiDocService** | **SiGa** |  **Comment** | 
 |----------|--------------------|--------------|
-| Create container and sign with MID | ![](https://github.com/open-eid/SiGa/blob/develop/docs/img/Create_and_sign_MID_DDS.png) | ![](https://github.com/open-eid/SiGa/blob/develop/docs/img/Create_and_sign_MID.png) |  |
+| ![](https://github.com/open-eid/SiGa/blob/develop/docs/img/Create_and_sign_MID_DDS.png) | ![](https://github.com/open-eid/SiGa/blob/develop/docs/img/Create_and_sign_MID.png) |  |
 
 ### Upload container and sign with ID card
 
 | **DigiDocService** | **SiGa** |  **Comment** | 
 |----------|--------------------|--------------|
-| Upload container and sign with ID Card | ![](https://github.com/open-eid/SiGa/blob/develop/docs/img/Upload_and_sign_externally_DDS.png) | ![](https://github.com/open-eid/SiGa/blob/develop/docs/img/Upload_and_sign_externally.png) |  |
+| ![](https://github.com/open-eid/SiGa/blob/develop/docs/img/Upload_and_sign_externally_DDS.png) | ![](https://github.com/open-eid/SiGa/blob/develop/docs/img/Upload_and_sign_externally.png) |  |
 
 ## Validate signature 
 
 | **DigiDocService** | **SiGa** |  **Comment** | 
 |----------|--------------------|--------------|
-| Validate signatures| ![](https://github.com/open-eid/SiGa/blob/develop/docs/img/Validation_DDS.png) | ![](https://github.com/open-eid/SiGa/blob/develop/docs/img/Validation.png) |  |
+| ![](https://github.com/open-eid/SiGa/blob/develop/docs/img/Validation_DDS.png) | ![](https://github.com/open-eid/SiGa/blob/develop/docs/img/Validation.png) |  |
 
 
 
