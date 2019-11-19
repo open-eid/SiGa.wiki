@@ -6,15 +6,16 @@ This document compares SiGa service and DigiDocService (both container and Mobil
 
 | **Functionality** | **DigiDocService** | **SiGa** |  **Comment** | 
 |-------------------|--------------------|----------|--------------|
-| Container creation and manipulation | Yes | Yes |  |
-| Support for BDOC and ASICE containers | Yes | Yes | |
-| Support for DDOC container | Yes | **No** |  |
-| Container hashcode form | Yes | Yes | |
-| Signing with external device | Yes | Yes | ID card, e-seal, ... (certificate must be in Estonian TSL). |
-| Signing with Mobile-ID | Yes | Yes | SiGa supports Estonian Mobile-ID |
+| Container creation | Yes | Yes | Creating new containers |
+| Adding signatures | Yes | Yes | Adding signatures to signed containers |
+| Support for BDOC and ASICE containers | Yes | Yes | Supports the hashcode form |
+| Support for DDOC container | Yes | **No** | Not possible to use |
+| Container hashcode form | Yes | Yes | Same hashcode format |
+| Signing with external device | Yes | Yes | ID card, e-seal, ... (certificate must be in Estonian TSL) |
+| Signing with Mobile-ID | Yes | Yes | SiGa supports only Estonian Mobile-ID |
 | Authentication with Mobile-ID | Yes | **No** | SiGa is purely signing/container service, use TARA for authentication |
-| Verification of certificate validity | Yes | **No** | |
-| Signature validation | Yes | Yes |  |
+| Verification of certificate validity | Yes | **No** | Not possible to validate |
+| Signature validation | Yes | Yes | SiGA uses Valideerimisteenus (SIVA) for validation |
 
 
 
@@ -24,9 +25,9 @@ This document compares SiGa service and DigiDocService (both container and Mobil
 
 | **General differences** | **DigiDocService** | **SiGa** |  **Comment** | 
 |-------------------------|--------------------|----------|--------------|
-| Protocol | SOAP/XML | REST/JSON |  |
+| Protocol | SOAP/XML | REST/JSON | API is described in WADL |
 | Hashcode container format | DigiDocService | DigiDocService | Same hahscode container format is used |
-| Access to service | IP based | HMAC based authorization | |
+| Access to service | IP based | HMAC based authorization | Each request must be signed by e-service |
 
 ### Method differences 
 | **DigiDocService** | **SiGa** | **Comment** | 
@@ -41,22 +42,22 @@ This document compares SiGa service and DigiDocService (both container and Mobil
 | GetSignedDoc | GET: /hashcodecontainers/ {containerId} | |
 | GetDataFile | GET: /hashcodecontainers/ {containerId}/datafiles | Retriever hashcode representation of data files |
 | RemoveDataFile | DELETE: /hashcodecontainers/ {containerId}/datafiles/{fileName} | |
-| RemoveSignature | - | |
+| RemoveSignature | - | Not supported in SiGa |
 | GetSignersCertificate | - | Available through GET: /hashcodecontainers/ {containerId}/signatures/{signatureId} method |
 | GetNotarysCertificate | - | Available through GET: /hashcodecontainers/ {containerId}/signatures/{signatureId} method |
-| GetNotary | - | |
-| GetVersion | - | |
+| GetNotary | - | Not possible |
+| GetVersion | - | Not possible |
 | PrepareSignature | POST: /hashcodecontainers/ {containerId} /remotesigning | |
 | FinalizeSignature | PUT: /hashcodecontainers/ {containerId} /remotesigning/{generatedSignatureId} | |
-| MobileCreateSignature | - | |
-| GetMobileCreateSignatureStatus | - | |
-| GetMobileCertificate | - | |
-| MobileSignHash | - | |
-| GetMobileSignHashStatusRequest  | - | |
+| MobileCreateSignature | - | Not possible |
+| GetMobileCreateSignatureStatus | - | Not possible |
+| GetMobileCertificate | - | Not possible |
+| MobileSignHash | - | Not possible |
+| GetMobileSignHashStatusRequest  | - | Not possible |
 | - | POST: /upload/hashcodecontainers | In DigiDocService this is done with StartSession |
 | - | GET: /hashcodecontainers/ {containerId}/signatures | Retrieves signatures list |
 | - | GET: /hashcodecontainers/ {containerId} /signatures/{signatureId} | Retrieves information about signature, including used certificates |
-| - | POST: /hashcodecontainers/ validationreport | |
+| - | POST: /hashcodecontainers/ validationreport | Validates signatures without creating a session |
 
 ## Differences in flows
 
@@ -64,19 +65,19 @@ This document compares SiGa service and DigiDocService (both container and Mobil
 
 | **DigiDocService** | **SiGa** |  **Comment** | 
 |----------|--------------------|--------------|
-| [<img src="https://github.com/open-eid/SiGa/blob/develop/docs/img/Create_and_sign_MID_DDS.png">](https://github.com/open-eid/SiGa/blob/develop/docs/img/Create_and_sign_MID_DDS.png) | [<img src="https://github.com/open-eid/SiGa/blob/develop/docs/img/Create_and_sign_MID.png">](https://github.com/open-eid/SiGa/blob/develop/docs/img/Create_and_sign_MID.png) |  |
+| [<img src="https://github.com/open-eid/SiGa/blob/develop/docs/img/Create_and_sign_MID_DDS.png">](https://github.com/open-eid/SiGa/blob/develop/docs/img/Create_and_sign_MID_DDS.png) | [<img src="https://github.com/open-eid/SiGa/blob/develop/docs/img/Create_and_sign_MID.png">](https://github.com/open-eid/SiGa/blob/develop/docs/img/Create_and_sign_MID.png) | The flows have identical steps |
 
 ### Upload container and sign with ID card
 
 | **DigiDocService** | **SiGa** |  **Comment** | 
 |----------|--------------------|--------------|
-| [<img src="https://github.com/open-eid/SiGa/blob/develop/docs/img/Upload_and_sign_externally_DDS.png">](https://github.com/open-eid/SiGa/blob/develop/docs/img/Upload_and_sign_externally_DDS.png) | [<img src="https://github.com/open-eid/SiGa/blob/develop/docs/img/Upload_and_sign_externally.png">](https://github.com/open-eid/SiGa/blob/develop/docs/img/Upload_and_sign_externally.png) |  |
+| [<img src="https://github.com/open-eid/SiGa/blob/develop/docs/img/Upload_and_sign_externally_DDS.png">](https://github.com/open-eid/SiGa/blob/develop/docs/img/Upload_and_sign_externally_DDS.png) | [<img src="https://github.com/open-eid/SiGa/blob/develop/docs/img/Upload_and_sign_externally.png">](https://github.com/open-eid/SiGa/blob/develop/docs/img/Upload_and_sign_externally.png) | The flows have identical steps |
 
 ## Validate signature 
 
 | **DigiDocService** | **SiGa** |  **Comment** | 
 |----------|--------------------|--------------|
-| [<img src="https://github.com/open-eid/SiGa/blob/develop/docs/img/Validation_DDS.png">](https://github.com/open-eid/SiGa/blob/develop/docs/img/Validation_DDS.png) | [<img src="https://github.com/open-eid/SiGa/blob/develop/docs/img/Validation.png">](https://github.com/open-eid/SiGa/blob/develop/docs/img/Validation.png) |  |
+| [<img src="https://github.com/open-eid/SiGa/blob/develop/docs/img/Validation_DDS.png">](https://github.com/open-eid/SiGa/blob/develop/docs/img/Validation_DDS.png) | [<img src="https://github.com/open-eid/SiGa/blob/develop/docs/img/Validation.png">](https://github.com/open-eid/SiGa/blob/develop/docs/img/Validation.png) | Flows are different |
 
 
 
