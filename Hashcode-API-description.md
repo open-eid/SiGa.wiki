@@ -95,7 +95,7 @@ Method for retrieving container data file list.
 
 ## Delete datafile from unsigned container
 
-Method for deleting data files from container. **NB! It is possible to remo data files only from unsigned container!**
+Method for deleting data files from container. **NB! It is possible to remove data files only from unsigned container!**
 
 | **Method** | **URL** | 
 |------------|---------|
