@@ -76,7 +76,7 @@ This document compares SiGa service and DigiDocService (both container and Mobil
 
 | **DigiDocService** | **SiGa** |  **Comment** | 
 |----------|--------------------|--------------|
-| [<img src="https://github.com/open-eid/SiGa/blob/develop/docs/img/Validation_DDS.png">](https://github.com/open-eid/SiGa/blob/develop/docs/img/Validation_DDS.png) | [<img src="https://github.com/open-eid/SiGa/blob/develop/docs/img/Validation.png](https://github.com/open-eid/SiGa/blob/develop/docs/img/Validation.png) |  |
+| [<img src="https://github.com/open-eid/SiGa/blob/develop/docs/img/Validation_DDS.png">](https://github.com/open-eid/SiGa/blob/develop/docs/img/Validation_DDS.png) | [<img src="https://github.com/open-eid/SiGa/blob/develop/docs/img/Validation.png">](https://github.com/open-eid/SiGa/blob/develop/docs/img/Validation.png) |  |
 
 
 
