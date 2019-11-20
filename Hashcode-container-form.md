@@ -63,7 +63,7 @@ Some care must be taken to prevent accidental alterations to the file structure.
 
 2) Remove all the hash files hashcodes-*.xml from the folder META-INF.
 
-The stucture of hashcode container should look like this:
+The stucture of container after conversion should look like this:
 ~~~
 ├── META-INF
 │   ├── manifest.xml
