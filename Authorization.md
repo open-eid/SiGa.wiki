@@ -68,10 +68,10 @@ urlContextPath = "/hashcodecontainers?someParam=value%20with%20space"
 4) Extract HTTP method name in uppercase
 
 ~~~
-reqeustMethod = "POST"
+requestMethod = "POST"
 ~~~
 
-5) Concatenate the values of X-Authorization-ServiceUUID header, X-Authorization-Timestamp header, urlContextPath and requestBody("UTF-8") with the delimiter ':' in the following manner to generate the plaintext for signature calculation:
+5) Concatenate the values of X-Authorization-ServiceUUID header, X-Authorization-Timestamp header, requestMethod, urlContextPath and requestBody("UTF-8") with the delimiter ':' in the following manner to generate the plaintext for signature calculation:
 
 ~~~
 plaintext = "13d03497-67bf-4879-8382-e8072ea04a09" + ":" + "1551102625" + ":" + "POST" + ":" + "/hashcodecontainers?someParam=value%20with%20space" + ":" + requestBody("UTF-8")
