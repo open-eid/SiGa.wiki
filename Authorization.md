@@ -37,7 +37,6 @@ Content-Length: 370
 Host: siga.ria.ee
 Connection: Keep-Alive
 User-Agent: Example service
-X-Authorization-Hmac-Algorithm: HmacSHA256
 
 {
     "dataFiles": [
