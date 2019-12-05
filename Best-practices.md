@@ -2,6 +2,12 @@
 
 Interfacing with SiGa is easy. This document describes some practices for web applications integrating with SiGa service.
 
+## Authorization
+
+* Be sure that server clock is correctly synchronized. SiGa has the expiration time for timestamps and too big clock skew can result on invalid authorization.
+* Calculate new signature for every request, even if you resend the same request again.
+* Take care that "X-Authorization-..." headers are not removed by firewall/proxy/... or that no additional data are inserted into the request body after signature calculation.
+
 ## Security
 
 * Web applications, that enable digital signing using Mobile-ID or ID-card, should use encrypted channel (HTTPS) between browser and web server.
