@@ -2,7 +2,7 @@
 
 Each e-service must be registered in the SiGa service. Each e-service is issued a unique service identifier (UUID) and a signing secret key.
 
-All requests sent to SiGa service must be signed with a previously agreed signing secret key that is unique to given e-service. The signature is calculated as an HMAC value over the mandatory "Authentication-X-..." headers and the request body contents. For requests that do not contain a payload the body contents are considered as an empty byte array.
+All requests sent to SiGa service must be signed with a previously agreed signing secret key that is unique to given e-service. The signature is calculated as an HMAC value over the mandatory "X-Authorization-..." headers and the request body contents. For requests that do not contain a payload the body contents are considered as an empty byte array.
 
 In addition to the request payload, the e-service provider must send the following mandatory HTTP headers with every request:
 
@@ -19,9 +19,9 @@ Mandatory headers are same for all API requests. Content-Type may change in case
 
 | **Header** | **Mandatory** | **Default value** | **Description** | 
 |------------|---------------|-------------------|-----------------|
-| X-Authorization-Timestamp | + | - | Timestamp of request generation from client side. UTC timestamp of client system with precision 1 second. |
+| X-Authorization-Timestamp | + | - | Unix time (Epoch time) of request generation from client side with precision of one second |
 | X-Authorization-ServiceUUID | + | - |	Unique identifier of the relying party e-service. Used to determine client and e-service making the actual request. |
-| X-Authorization-Signature | + | - | Hex encoded value of hmac hash of the canonicalized request data (authentication headers and body contents). |
+| X-Authorization-Signature | + | - | Hex encoded value of HMAC hash of the canonicalized request data (authentication headers and body contents). |
 | X-Authorization-Hmac-Algorithm | - | HmacSHA256 |	Algorithm used for Hmac calculation. Supported values: **HmacSHA256**, **HmacSHA384**, **HmacSHA512** |
 | Content-Type | for POST and PUT only | - | The Media type of the body of the request (used with POST and PUT requests). Only supported value is application/json; charset=UTF-8 |
 
