@@ -1,6 +1,6 @@
 ## Introduction
 
-Interfacing with SiGa is easy. This document describes some practices for web applications integrating with SiGa service.
+This document describes some practices for web applications integrating with SiGa service.
 
 ## Authorization
 
@@ -14,11 +14,17 @@ Interfacing with SiGa is easy. This document describes some practices for web ap
 * Web application should trusts SiGa service TSL certificate. It means that web application should use truststore, which contains SiGa service certificate.
 * Sensitive information must be handled with care. For example, SiGa signing secret key, truststore passwords etc must be kept secret.
 
-## Prevent spamming
+## Remote signing: usage of dataToSign and digestAlgorithm
+
+* SiGa returns dataToSign XML structure in Base64. This structure needs to be signed using some sort of signing device. How the signing is actually done depends on the device. For example [hwcrypto](https://github.com/hwcrypto/hwcrypto.js) needs the hash to be signed, not the structure itself. Therefor, the structure needs to be hashed before passing it hwcrypto.js.
+* SiGa returns digestAlgorithm, that was used to prepare the dataToSign. This algo must be used on creating the signature. Keep in mind that for your implementation you may need to convert the hash algo name. For hwcrypto from SHA512 to SHA-512.
+* Do not hardcode the digestAlgorithm on your side. Currently SiGa uses SHA512 exclusively, but the algo may change in future.
+
+## Mobile-ID: Prevent spamming
 
 Web service needs to poll [Mobile-ID signing status](https://github.com/open-eid/SiGa/wiki/Hashcode-API-description#request-mobile-id-signing-status) with interval. It is recommended that polling delay between Mobile-ID status requests are 2-10 seconds. 
 
-## Showing verification code to end-user
+## Mobile-ID: Showing verification code to end-user
 
 Application, that enables users to digitally sign documents using Mobile-ID, must clearly present verification code to the user and warn the user to check if challenge number presented by application is the same as challenge number on mobile phone screen.
 If challenge numbers differ, Mobile-ID operation has to be cancelled by the user. Challenge number should be correctly implemented and highly visible also when Mobile-ID operations are used from mobile device.
