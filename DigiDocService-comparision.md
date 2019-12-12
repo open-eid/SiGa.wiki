@@ -34,7 +34,7 @@ This document compares SiGa service and DigiDocService (both container and Mobil
 |--------------------|----------|-------------|
 | StartSession | - | "Session" is started in SiGa with upload or creation of container |
 | CloseSession | DELETE: /hashcodecontainers/ {containerId} | |
-| CreateSignedDoc | POST: /hashcodecontainers | |
+| CreateSignedDoc | - | Not possible|
 | AddDataFile | POST: /hashcodecontainers/ {containerId}/datafiles | | 
 | MobileSign | POST: /hashcodecontainers/ {containerId}/mobileidsigning | |
 | GetStatusInfo | GET: /hashcodecontainers/ {containerId}/mobileidsigning/ {generatedSignatureId}/status | |
