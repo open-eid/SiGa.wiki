@@ -279,7 +279,7 @@ Method for validating a hashcode container.
 
 | **Parameter** | **Type** | **Mandatory** | **Description** | 
 |---------------|----------|---------------|-----------------|
-| container | String | + | Base64 encoded container. |
+| container | String | + | Base64 encoded container. **ASIC-E**, **BDOC** and **DDOC** **HASHCODE** forms are supported. |
 
 
 ### Response parameters
