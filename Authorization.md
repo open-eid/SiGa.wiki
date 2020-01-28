@@ -30,20 +30,20 @@ Mandatory headers are same for all API requests. Content-Type may change in case
 1) Given the following example container creation request:
 
 ~~~
-POST https://siga.ria.ee/v1/hashcodecontainers HTTP/1.1
-Accept-Encoding: gzip,deflate
-Content-Type: application/json; charset=UTF-8
-Content-Length: 370
-Host: siga.ria.ee
-Connection: Keep-Alive
-User-Agent: Example service
-
+Request method:	POST
+Request URI:	https://dsig-demo.eesti.ee:443/hashcodecontainers
+Headers:	X-Authorization-Signature=e770c25b830ca28b8a80f00257ddcab9e7ab2dc9b647f2b36737f07e9db36f8b
+		X-Authorization-Timestamp=1580221745
+		X-Authorization-ServiceUUID=a7fd7728-a3ea-4975-bfab-f240a67e894f
+		X-Authorization-Hmac-Algorithm=HmacSHA256
+		Content-Type=application/json; charset=UTF-8
+Body:
 {
     "dataFiles": [
         {
             "fileName": "test.txt",
             "fileHashSha512": "hQVz9wirVZNvP/q3HoaW8nu0FfvrGkZinhADKE4Y4j/dUuGfgONfR4VYdu0p/dj/yGH0qlE0FGsmUB2N3oLuhA==",
-            "fileSize": "745",
+            "fileSize": 189,
             "fileHashSha256": "RnKZobNWVy8u92sDL4S2j1BUzMT5qTgt6hm90TfAGRo="
         }
     ]
@@ -53,15 +53,15 @@ User-Agent: Example service
 2) Prepare the current timestamp and ServiceUUID headers for the request:
 
 ~~~
-X-Authorization-Timestamp: 1551102625
-X-Authorization-ServiceUUID: 13d03497-67bf-4879-8382-e8072ea04a09
+X-Authorization-Timestamp=1580221745
+X-Authorization-ServiceUUID=a7fd7728-a3ea-4975-bfab-f240a67e894f
 ~~~
 
 3) Prepare the request url and extract the context path with query parameters
 Note that the context path string should be extracted after URL Encoring rules are applied:
 
 ~~~
-urlContextPath = "/hashcodecontainers?someParam=value%20with%20space"
+urlContextPath = "/hashcodecontainers"
 ~~~
 
 4) Extract HTTP method name in uppercase
@@ -79,31 +79,27 @@ plaintext = "13d03497-67bf-4879-8382-e8072ea04a09" + ":" + "1551102625" + ":" + 
 6) With the signing secret key, calculcate the HmacSHA256 value for given plaintext
 
 ~~~
-signingSecret = "112233445566778899"
+signingSecret = "746573745365637265744b6579303031"
 authSignature = HmacSHA256(plaintext, signigSecret)
 ~~~
 
 7) Add the signature value to the request header X-Authorization-Signature to construct the final request
 
 ~~~
-POST https://siga.ria.ee/v1/hashcodecontainers HTTP/1.1
-Accept-Encoding: gzip,deflate
-Content-Type: application/json; charset=UTF-8
-Content-Length: 370
-Host: siga.ria.ee
-Connection: Keep-Alive
-User-Agent: Example service
-X-Authorization-Timestamp: 1551102625
-X-Authorization-ServiceUUID: 13d03497-67bf-4879-8382-e8072ea04a09
-X-Authorization-Hmac-Algorithm: HmacSHA256
-X-Authorization-Signature: 5d57258d493b49bdaf0911e9aa20f5b9c1e25d6a1472779292828fe2ffd0518c
-
+Request method:	POST
+Request URI:	https://dsig-demo.eesti.ee:443/hashcodecontainers
+Headers:	X-Authorization-Signature=e770c25b830ca28b8a80f00257ddcab9e7ab2dc9b647f2b36737f07e9db36f8b
+		X-Authorization-Timestamp=1580221745
+		X-Authorization-ServiceUUID=a7fd7728-a3ea-4975-bfab-f240a67e894f
+		X-Authorization-Hmac-Algorithm=HmacSHA256
+		Content-Type=application/json; charset=UTF-8
+Body:
 {
     "dataFiles": [
         {
             "fileName": "test.txt",
             "fileHashSha512": "hQVz9wirVZNvP/q3HoaW8nu0FfvrGkZinhADKE4Y4j/dUuGfgONfR4VYdu0p/dj/yGH0qlE0FGsmUB2N3oLuhA==",
-            "fileSize": "745",
+            "fileSize": 189,
             "fileHashSha256": "RnKZobNWVy8u92sDL4S2j1BUzMT5qTgt6hm90TfAGRo="
         }
     ]
