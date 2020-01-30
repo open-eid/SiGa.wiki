@@ -32,12 +32,7 @@ Mandatory headers are same for all API requests. Content-Type may change in case
 ~~~
 Request method:	POST
 Request URI:	https://dsig-demo.eesti.ee:443/hashcodecontainers
-Headers:	X-Authorization-Signature=e770c25b830ca28b8a80f00257ddcab9e7ab2dc9b647f2b36737f07e9db36f8b
-		X-Authorization-Timestamp=1580221745
-		X-Authorization-ServiceUUID=a7fd7728-a3ea-4975-bfab-f240a67e894f
-		X-Authorization-Hmac-Algorithm=HmacSHA256
-		Content-Type=application/json; charset=UTF-8
-Body:
+
 {
     "dataFiles": [
         {
@@ -53,7 +48,7 @@ Body:
 2) Prepare the current timestamp and ServiceUUID headers for the request:
 
 ~~~
-X-Authorization-Timestamp=1580221745
+X-Authorization-Timestamp=1580400796
 X-Authorization-ServiceUUID=a7fd7728-a3ea-4975-bfab-f240a67e894f
 ~~~
 
@@ -73,7 +68,7 @@ requestMethod = "POST"
 5) Concatenate the values of X-Authorization-ServiceUUID header, X-Authorization-Timestamp header, requestMethod, urlContextPath and requestBody("UTF-8") with the delimiter ':' in the following manner to generate the plaintext for signature calculation:
 
 ~~~
-plaintext = "13d03497-67bf-4879-8382-e8072ea04a09" + ":" + "1551102625" + ":" + "POST" + ":" + "/hashcodecontainers?someParam=value%20with%20space" + ":" + requestBody("UTF-8")
+plaintext = "a7fd7728-a3ea-4975-bfab-f240a67e894f:1580400796:POST:/hashcodecontainers:{"dataFiles":[{"fileName":"test.txt","fileHashSha512":"hQVz9wirVZNvP/q3HoaW8nu0FfvrGkZinhADKE4Y4j/dUuGfgONfR4VYdu0p/dj/yGH0qlE0FGsmUB2N3oLuhA==","fileSize":189,"fileHashSha256":"RnKZobNWVy8u92sDL4S2j1BUzMT5qTgt6hm90TfAGRo="}]}"
 ~~~
 
 6) With the signing secret key, calculcate the HmacSHA256 value for given plaintext
@@ -81,18 +76,21 @@ plaintext = "13d03497-67bf-4879-8382-e8072ea04a09" + ":" + "1551102625" + ":" + 
 ~~~
 signingSecret = "746573745365637265744b6579303031"
 authSignature = HmacSHA256(plaintext, signigSecret)
+X-Authorization-Signature=7301b3b88995b410bed0016b9a5bb3d177d32ac2bb2e91fabb80c084180eb42d
 ~~~
+
 
 7) Add the signature value to the request header X-Authorization-Signature to construct the final request
 
 ~~~
 Request method:	POST
 Request URI:	https://dsig-demo.eesti.ee:443/hashcodecontainers
-Headers:	X-Authorization-Signature=e770c25b830ca28b8a80f00257ddcab9e7ab2dc9b647f2b36737f07e9db36f8b
-		X-Authorization-Timestamp=1580221745
+Headers:	X-Authorization-Signature=7301b3b88995b410bed0016b9a5bb3d177d32ac2bb2e91fabb80c084180eb42d
+		X-Authorization-Timestamp=1580400796
 		X-Authorization-ServiceUUID=a7fd7728-a3ea-4975-bfab-f240a67e894f
 		X-Authorization-Hmac-Algorithm=HmacSHA256
 		Content-Type=application/json; charset=UTF-8
+
 Body:
 {
     "dataFiles": [
