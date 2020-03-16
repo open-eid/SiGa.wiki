@@ -71,7 +71,11 @@ requestMethod = "POST"
 plaintext = "a7fd7728-a3ea-4975-bfab-f240a67e894f:1580400796:POST:/hashcodecontainers:{"dataFiles":[{"fileName":"test.txt","fileHashSha512":"hQVz9wirVZNvP/q3HoaW8nu0FfvrGkZinhADKE4Y4j/dUuGfgONfR4VYdu0p/dj/yGH0qlE0FGsmUB2N3oLuhA==","fileSize":189,"fileHashSha256":"RnKZobNWVy8u92sDL4S2j1BUzMT5qTgt6hm90TfAGRo="}]}"
 ~~~
 
-In case of GET request the body part is left empty, but the delimiter ':' still needs to be added.
+In case of GET request the body part is left empty, but the delimiter ':' still needs to be added. Here is the example for getContainer request
+
+~~~
+plaintext = "a7fd7728-a3ea-4975-bfab-f240a67e894f:1584356816:GET:/hashcodecontainers/09595d18-c7b7-4a0d-833a-2b2fab106875:"
+~~~
 
 6) With the signing secret key, calculcate the HmacSHA256 value for given plaintext
 
