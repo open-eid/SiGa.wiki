@@ -65,7 +65,7 @@ This document compares SiGa service and DigiDocService (both container and Mobil
 
 | **DigiDocService** | **SiGa** |  **Comment** | 
 |----------|--------------------|--------------|
-| [<img src="https://github.com/open-eid/SiGa/blob/develop/docs/img/Create_and_sign_MID_DDS.png">](https://github.com/open-eid/SiGa/blob/develop/docs/img/Create_and_sign_MID_DDS.png) | [<img src="https://github.com/open-eid/SiGa/blob/develop/docs/img/Create_and_sign_MID.png">](https://github.com/open-eid/SiGa/blob/develop/docs/img/Create_and_sign_MID.png) | The flows have identical steps |
+| [<img src="https://github.com/open-eid/SiGa/blob/develop/docs/img/Create_and_sign_MID_DDS.png">](https://github.com/open-eid/SiGa/blob/develop/docs/img/Create_and_sign_MID_DDS.png) | [<img src="https://github.com/open-eid/SiGa/blob/develop/docs/img/Create_and_sign_MID.png">](https://github.com/open-eid/SiGa/blob/develop/docs/img/Create_and_sign_MID.png) | The flows are different|
 
 ### Upload container and sign with ID card
 
