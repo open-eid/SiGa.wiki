@@ -188,6 +188,7 @@ Method for starting Mobile-ID signing of container
 | generatedSignatureId| String | + | Signature ID needed for finalization of signature. |
 
 In case of not MID user and revoked/suspended certificate error is returned.
+For testing in Demo environment TEST Mobile-ID number can be found [here](https://github.com/SK-EID/MID/wiki/Test-number-for-automated-testing-in-DEMO).
 
 ## Request Mobile-ID signing status
 
