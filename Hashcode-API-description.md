@@ -205,6 +205,51 @@ Method for requesting status of the signing process (signer to enter a PIN on th
 |---------------|----------|---------------|-----------------|
 | midStatus | String | + |  <ul><li>SIGNATURE – signature was successfully created;</li><li>OUTSTANDING_TRANSACTION – authentication is still on the way, the status query shall be repeated;</li><li>EXPIRED_TRANSACTION – service timed out before user managed to complete the signing;</li><li>USER_CANCEL – the user refused or cancelled the signing proces;</li><li>MID_NOT_READY – the Mobile-ID of the SIM is not yet ready for the operations;</li><li>INTERNAL_ERROR – technical error.</li><li>NOT_VALID - signature is not valid</li><li>SENDING_ERROR – other error when sending message (phone is incapable of receiving the message, error in messaging server etc.);</li><li>SIM_ERROR – SIM application error;</li><li>PHONE_ABSENT – phone is switched off or out of coverage;</li></ul> |
 
+## Start Smart-ID signing
+
+Method for starting Smart-ID signing of container.
+
+| **Method** | **URL** | 
+|------------|---------|
+| POST | /hashcodecontainers/{containerId}/smartidsigning |
+
+### Request parameters
+
+| **Parameter** | **Type** | **Mandatory** | **Description** | 
+|---------------|----------|---------------|-----------------|
+| personIdentifier | String | + | Signers personal national identification code. |
+| country | String | + | Signers country of residence. 2 character ISO 3166-1 alpha-2 country code. |
+| messageToDisplay | String | - | Text displayed in addition to ServiceName and before asking authentication PIN. Maximum length is 40 bytes. In case of Latin letters, this means also a 40 character long text, but Cyrillic characters may be encoded by two bytes and you will not be able to send more than 20 symbols. |       
+| signatureProfile | String | + | Profile of the signature. Available values **LT** - TimeStamp based and **LT_TM** - TimeMark based signatures. |
+| roles | String | - | Array of strings describing the signer role. |
+| signatureProductionPlace | Object | - | Object containing signing location. |
+| signatureProductionPlace.countryName | String | - | Signing country. |
+| signatureProductionPlace.city | String | - | Signing city. |
+| signatureProductionPlace.stateOrProvince | String | - | Signing state or province. |
+| signatureProductionPlace.postalCode | String | - | Signing postal code. |
+
+### Response parameters
+
+| **Parameter** | **Type** | **Mandatory** | **Description** | 
+|---------------|----------|---------------|-----------------|
+| challengeId | String | + | 4-character control code calculated on basis of the Challenge value to be signed. This code is displayed on mobile phone's screen and must be also displayed by integrating web service in order to ensure the user on authencity of the query. |
+| generatedSignatureId | String | + | Signature ID needed for finalization of signature. |
+
+## Request Smart-ID signing status
+
+Method for requesting status of the signing process.
+
+| **Method** | **URL** | 
+|------------|---------|
+| GET | /hashcodecontainers/{containerId}/smartidsigning/{signatureId}/status |
+
+### Response parameters
+
+| **Parameter** | **Type** | **Mandatory** | **Description** | 
+|---------------|----------|---------------|-----------------|
+| sidStatus | String | + |  <ul><li>RUNNING – process is ongoing;</li><li>COMPLETE – process was completed.;</li></ul> |
+
+
 ## Request signature list of given hashcode container
 
 Method for returning all the signers of the container.
