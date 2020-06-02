@@ -15,11 +15,11 @@ Method for creating container structure.
 | **Parameter** | **Type** | **Mandatory** | **Description** | 
 |---------------|----------|---------------|-----------------|
 | dataFiles | Array | + | Array containing data file objects. |
-| dataFiles[0] | Object | + | Object containing data files information. |
-| dataFiles[0].fileName | String | + | Name of the data file. **Folder structure for data files is not supported.** |
-| dataFiles[0].fileHashSha256 | String | + | SHA256 hash of the data file in Base64. |
-| dataFiles[0].fileHashSha512 | String | + | SHA512 hash of the data file in Base64. |
-| dataFiles[0].fileSize | Integer | + | size of the file in bytes. |
+| hashcodeDataFile | Object | + | Object containing data files information. |
+| hashcodeDataFile[0].fileName | String | + | Name of the data file. **Folder structure for data files is not supported.** |
+| hashcodeDataFile[0].fileHashSha256 | String | + | SHA256 hash of the data file in Base64. |
+| hashcodeDataFile[0].fileHashSha512 | String | + | SHA512 hash of the data file in Base64. |
+| hashcodeDataFile[0].fileSize | Integer | + | size of the file in bytes. |
 
 
 ### Response parameters
@@ -57,16 +57,16 @@ Method for adding data files to container. **NB! It is possible to add data file
 |------------|---------|
 | POST | /hashcodecontainers/{containerId}/datafiles |
 
-### Request parameters
+### Request parameters (OLEKS ÕIGE)
 
 | **Parameter** | **Type** | **Mandatory** | **Description** | 
 |---------------|----------|---------------|-----------------|
 | dataFiles | Array | + | Array containing data file objects. |
-| dataFiles[0] | Object | + | Object containing data files information. |
-| dataFiles[0].fileName | String | + | Name of the data file. **Folder structure for data files is not supported.** |
-| dataFiles[0].fileHashSha256 | String | + | SHA256 hash of the data file in Base64. |
-| dataFiles[0].fileHashSha512 | String | + | SHA512 hash of the data file in Base64. |
-| dataFiles[0].fileSize | Integer | + | size of the file in bytes. |
+| hashcodeDataFile | Object | + | Object containing data files information. |
+| hashcodeDataFile[0].fileName | String | + | Name of the data file. **Folder structure for data files is not supported.** |
+| hashcodeDataFile[0].fileHashSha256 | String | + | SHA256 hash of the data file in Base64. |
+| hashcodeDataFile[0].fileHashSha512 | String | + | SHA512 hash of the data file in Base64. |
+| hashcodeDataFile[0].fileSize | Integer | + | size of the file in bytes. |
 
 ### Response parameters
 
@@ -87,11 +87,11 @@ Method for retrieving container data file list.
 | **Parameter** | **Type** | **Mandatory** | **Description** | 
 |---------------|----------|---------------|-----------------|
 | dataFiles | Array | + | Array containing data file objects. |
-| dataFiles[0] | Object | + | Object containing data files information. |
-| dataFiles[0].fileName | String | + | Name of the data file. |
-| dataFiles[0].fileHashSha256 | String | + | SHA256 hash of the data file in Base64. |
-| dataFiles[0].fileHashSha512 | String | + | SHA512 hash of the data file in Base64. |
-| dataFiles[0].fileSize | Integer | + | size of the file in bytes. |
+| hashcodeDataFile | Object | + | Object containing data files information. |
+| hashcodeDataFile[0].fileName | String | + | Name of the data file. |
+| hashcodeDataFile[0].fileHashSha256 | String | + | SHA256 hash of the data file in Base64. |
+| hashcodeDataFile[0].fileHashSha512 | String | + | SHA512 hash of the data file in Base64. |
+| hashcodeDataFile[0].fileSize | Integer | + | size of the file in bytes. |
 
 ## Delete datafile from unsigned container
 
@@ -99,13 +99,13 @@ Method for deleting data files from container. **NB! It is possible to remove da
 
 | **Method** | **URL** | 
 |------------|---------|
-| DELETE | /hashcodecontainers/{containerId}/datafiles/{fileName} |
+| DELETE | /hashcodecontainers/{containerId}/datafiles/{datafileName} |
 
 ### Response parameters
 
 | **Parameter** | **Type** | **Mandatory** | **Description** | 
 |---------------|----------|---------------|-----------------|
-| result | String | + | OK on succes. |
+| result | String | + | OK on success. |
 
 ## Start remote signing
 
@@ -142,7 +142,7 @@ Method for returning signature value to service
 
 | **Method** | **URL** | 
 |------------|---------|
-| PUT | /hashcodecontainers/{containerId}/remotesigning/{generatedSignatureId} |
+| PUT | /hashcodecontainers/{containerId}/remotesigning/{signatureId} |
 
 ### Request parameters
 
@@ -189,7 +189,7 @@ Method for starting Mobile-ID signing of container
 
 In case of not MID user and revoked/suspended certificate error is returned.
 
-For testing in Demo environment TEST Mobile-ID number can be found [here](https://github.com/SK-EID/MID/wiki/Test-number-for-automated-testing-in-DEMO).
+For testing in Demo environment TEST Mobile-ID number can be found [here](https://github.com/SK-EID/MID/wiki/Test-number-for-automated-testing-in-DEMO)
 
 ## Request Mobile-ID signing status
 
@@ -197,7 +197,7 @@ Method for requesting status of the signing process (signer to enter a PIN on th
 
 | **Method** | **URL** | 
 |------------|---------|
-| GET | /hashcodecontainers/{containerId}/mobileidsigning/{generatedSignatureId}/status |
+| GET | /hashcodecontainers/{containerId}/mobileidsigning/{signatureId}/status |
 
 ### Response parameters
 
@@ -221,7 +221,7 @@ Method for starting Smart-ID signing of container.
 | country | String | + | Signers country of residence. 2 character ISO 3166-1 alpha-2 country code. |
 | messageToDisplay | String | - | Text displayed in addition to ServiceName and before asking authentication PIN. Maximum length is 40 bytes. In case of Latin letters, this means also a 40 character long text, but Cyrillic characters may be encoded by two bytes and you will not be able to send more than 20 symbols. |       
 | signatureProfile | String | + | Profile of the signature. Available values **LT** - TimeStamp based and **LT_TM** - TimeMark based signatures. |
-| roles | String | - | Array of strings describing the signer role. |
+| roles | Array | - | Array of strings describing the signer role. |
 | signatureProductionPlace | Object | - | Object containing signing location. |
 | signatureProductionPlace.countryName | String | - | Signing country. |
 | signatureProductionPlace.city | String | - | Signing city. |
@@ -247,7 +247,7 @@ Method for requesting status of the signing process.
 
 | **Parameter** | **Type** | **Mandatory** | **Description** | 
 |---------------|----------|---------------|-----------------|
-| sidStatus | String | + |  <ul><li>RUNNING – process is ongoing;</li><li>COMPLETE – process was completed.;</li></ul> |
+| sidStatus | String | + |  <ul><li>RUNNING – process is ongoing;</li><li>COMPLETE – process is complete;</li></ul> |
 
 
 ## Request signature list of given hashcode container
@@ -263,15 +263,15 @@ Method for returning all the signers of the container.
 | **Parameter** | **Type** | **Mandatory** | **Description** | 
 |---------------|----------|---------------|-----------------|
 | signatures | Array | - | Array of signature objects. |
-| signatures[0] | Object | + | Object containing signature information.  |
-| signatures[0].id | String | + | Signature id taken from signature. |
-| signatures[0].generatedSignatureId | String | + | Unique signature id generated by the service to enable manipulation of signatures.  |
-| signatures[0].signerInfo | String | + | Signers certificate DN field. Example "SERIALNUMBER=PNOEE-38001085718, GIVENNAME=JAAK-KRISTJAN, SURNAME=JÕEORG, CN=\"JÕEORG,JAAK-KRISTJAN,38001085718\", C=EE".  |
-| signatures[0].signatureProfile | String | + | Signature profile. |
+| signature | Object | + | Object containing signature information.  |
+| signature[0].id | String | + | Signature id taken from signature. |
+| signature[0].generatedSignatureId | String | + | Unique signature id generated by the service to enable manipulation of signatures.  |
+| signature[0].signerInfo | String | + | Signers certificate DN field. Example "SERIALNUMBER=PNOEE-38001085718, GIVENNAME=JAAK-KRISTJAN, SURNAME=JÕEORG, CN=\"JÕEORG,JAAK-KRISTJAN,38001085718\", C=EE".  |
+| signature[0].signatureProfile | String | + | Signature profile. |
 
 ## Request signer info on given signature
 
-Method for returning all the signers of the container.
+Method of returning information on a specific signer of the container.
 
 | **Method** | **URL** | 
 |------------|---------|
@@ -291,7 +291,7 @@ Method for returning all the signers of the container.
 | trustedSigningTime | String | - | Time considered as trusted signature creation time. Can be either timestamp or OCSP time, depending on signature profile. |
 | signingCertificate | String | + | Signers certificate. |
 | claimedSigningTime | String | + | Computer time on signature creation. This is not trusted signing time! |
-| roles | Array | - | Signer roles.  |
+| roles | Array | - | Array of strings describing the signer role.  |
 | signatureProductionPlace | object | - | Object containing signing location. |
 | signatureProductionPlace.countryName | String | - | Signing country. |
 | signatureProductionPlace.city | String | - | Signing city. |
@@ -312,7 +312,8 @@ Method for retrieving validation report (simple report from SIVA service is retu
 
 | **Parameter** | **Type** | **Mandatory** | **Description** | 
 |---------------|----------|---------------|-----------------|
-| validationConclusion | Object | + | Check [SIVA validationConclusion block](http://open-eid.github.io/SiVa/siva3/interfaces/#validation-response-parameters-simple-report-successful-scenario) |
+| validationConclusion | Object | + | Object containing information of the validation conclusion. |
+
 
 ## Request validation of hashcode container without session
 

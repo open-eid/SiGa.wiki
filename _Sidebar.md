@@ -3,5 +3,6 @@
 [3. Hashcode main usage flows](https://github.com/open-eid/SiGa/wiki/Hashcode-API-main-flows)<br>
 [4. Hashcode container form](https://github.com/open-eid/SiGa/wiki/Hashcode-container-form)<br>
 [5. Hashcode API description](https://github.com/open-eid/SiGa/wiki/Hashcode-API-description)<br>
-[6. Best practices](https://github.com/open-eid/SiGa/wiki/Best-practices)<br>
-[7. SiGA and DigiDocService comparision](https://github.com/open-eid/SiGa/wiki/DigiDocService-comparision)<br>
+[6. Datafiles API description](https://github.com/open-eid/SiGa/wiki/Datafiles-API-description)<br>
+[7. Best practices](https://github.com/open-eid/SiGa/wiki/Best-practices)<br>
+[8. SiGA and DigiDocService comparision](https://github.com/open-eid/SiGa/wiki/DigiDocService-comparision)<br>
