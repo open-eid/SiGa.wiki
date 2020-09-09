@@ -4,6 +4,13 @@ This document describes some practices for web applications integrating with SiG
 ## Examples
 Take a look at the [sample application](https://github.com/open-eid/SiGa/tree/master/siga-sample-application) code for Java implementation examples. You can get examples of request and response JSONs as well if you run the sample application and sign with ID card or Mobile-ID. Sample application and SiGa service can be started [using docker.](https://github.com/open-eid/SiGa#running-siga-with-docker)
 
+## Testing
+
+It is only possible to test with TEST certificates if digidoc4jTest profile is active (The profile is active in Docker container by default). This includes ID-Cards, Mobile-ID, e-Seals, Smart-ID etc. Signing certificate issuer must be present in [TEST TSL](https://github.com/open-eid/test-TL/blob/master/EE_T.xml) to be accepted by 
+Digital Signature Gateway service. You can order TEST ID-Card/TEST e-Seal [here](https://www.skidsolutions.eu/en/services/testcard/), install DEMO Smart-ID following instructions [here](https://github.com/SK-EID/smart-id-documentation/wiki/Smart-ID-demo#getting-started) and use Demo Mobile-ID numbers from [here](https://github.com/SK-EID/dds-documentation/wiki/Test-number-for-automated-testing-in-DEMO).
+You can activate and/or change the status of your TEST certificates in [here](https://demo.sk.ee/upload_cert/) to test signing with revoked/unknown certificate.
+Uploading your LIVE certificate to DEMO OCSP service or activating your LIVE Mobile-ID in DEMO MID service do NOT enable to usage of LIVE certificates in Digital Signature Gateway service. 
+
 ## Authorization
 
 * Be sure that server clock is correctly synchronized. SiGa has the expiration time for timestamps and too big clock skew can result on invalid authorization.
