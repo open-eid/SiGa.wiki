@@ -173,7 +173,7 @@ Method for starting Mobile-ID signing of container
 | language | String | + | Language for user dialog in mobile phone. 3-character capitalized acronyms are used. Possible values: **ENG**, **EST**, **RUS**, **LIT**. |
 | signatureProfile | String | + | Profile of the signature. Available values **LT** - TimeStamp based and **LT_TM** - TimeMark based signatures. |
 | roles | Array | - | Array of strings describing the signer role. |
-| messageToDisplay | String | - | Text displayed in addition to ServiceName and before asking authentication PIN. Maximum length is 40 bytes. In case of Latin letters, this means also a 40 character long text, but Cyrillic characters may be encoded by two bytes and you will not be able to send more than 20 symbols. |
+| messageToDisplay | String | - | Text displayed in addition to ServiceName and before asking PIN2. Maximum length is 40 bytes. In case of Latin letters, this means also a 40 character long text, but Cyrillic characters may be encoded by two bytes and you will not be able to send more than 20 symbols. |
 | signatureProductionPlace | object | - | Object containing signing location. |
 | signatureProductionPlace.countryName | String | - | Signing country. |
 | signatureProductionPlace.city | String | - | Signing city. |
@@ -203,7 +203,7 @@ Method for requesting status of the signing process (signer to enter a PIN on th
 
 | **Parameter** | **Type** | **Mandatory** | **Description** | 
 |---------------|----------|---------------|-----------------|
-| midStatus | String | + |  <ul><li>SIGNATURE – signature was successfully created;</li><li>OUTSTANDING_TRANSACTION – authentication is still on the way, the status query shall be repeated;</li><li>EXPIRED_TRANSACTION – service timed out before user managed to complete the signing;</li><li>USER_CANCEL – the user refused or cancelled the signing proces;</li><li>MID_NOT_READY – the Mobile-ID of the SIM is not yet ready for the operations;</li><li>INTERNAL_ERROR – technical error.</li><li>NOT_VALID - signature is not valid</li><li>SENDING_ERROR – other error when sending message (phone is incapable of receiving the message, error in messaging server etc.);</li><li>SIM_ERROR – SIM application error;</li><li>PHONE_ABSENT – phone is switched off or out of coverage;</li></ul> |
+| midStatus | String | + |  <ul><li>SIGNATURE – signature was successfully created;</li><li>OUTSTANDING_TRANSACTION – signing is still on the way, the status query shall be repeated;</li><li>EXPIRED_TRANSACTION – service timed out before user managed to complete the signing;</li><li>USER_CANCEL – the user refused or cancelled the signing proces;</li><li>MID_NOT_READY – the Mobile-ID of the SIM is not yet ready for the operations;</li><li>INTERNAL_ERROR – technical error.</li><li>NOT_VALID - signature is not valid</li><li>SENDING_ERROR – other error when sending message (phone is incapable of receiving the message, error in messaging server etc.);</li><li>SIM_ERROR – SIM application error;</li><li>PHONE_ABSENT – phone is switched off or out of coverage;</li></ul> |
 
 ## Start Smart-ID signing
 
@@ -219,7 +219,7 @@ Method for starting Smart-ID signing of container.
 |---------------|----------|---------------|-----------------|
 | personIdentifier | String | + | Signers personal national identification code. |
 | country | String | + | Signers country of residence. 2 character ISO 3166-1 alpha-2 country code. |
-| messageToDisplay | String | - | Text displayed in addition to ServiceName and before asking authentication PIN. Maximum length is 40 bytes. In case of Latin letters, this means also a 40 character long text, but Cyrillic characters may be encoded by two bytes and you will not be able to send more than 20 symbols. |       
+| messageToDisplay | String | - | Text displayed in addition to ServiceName and before asking PIN2. Maximum length is 40 bytes. In case of Latin letters, this means also a 40 character long text, but Cyrillic characters may be encoded by two bytes and you will not be able to send more than 20 symbols. |       
 | signatureProfile | String | + | Profile of the signature. Available values **LT** - TimeStamp based and **LT_TM** - TimeMark based signatures. |
 | roles | Array | - | Array of strings describing the signer role. |
 | signatureProductionPlace | Object | - | Object containing signing location. |
