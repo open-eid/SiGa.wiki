@@ -202,47 +202,7 @@ Method for requesting status of the signing process (signer to enter a PIN on th
 
 ## Start Smart-ID signing
 
-Method for starting Smart-ID signing of container.
-
-| **Method** | **URL** | 
-|------------|---------|
-| POST | /containers/{containerId}/smartidsigning |
-
-### Request parameters
-
-| **Parameter** | **Type** | **Mandatory** | **Description** | 
-|---------------|----------|---------------|-----------------|
-| personIdentifier | String | + | Signers personal national identification code. |
-| country | String | + | Signers country of residence. 2 character ISO 3166-1 alpha-2 country code. |
-| messageToDisplay | String | - | Text displayed in addition to ServiceName and before asking PIN2. Maximum length is 40 bytes. In case of Latin letters, this means also a 40 character long text, but Cyrillic characters may be encoded by two bytes and you will not be able to send more than 20 symbols. |       
-| signatureProfile | String | + | Profile of the signature. Available values **LT** - TimeStamp based and **LT_TM** - TimeMark based signatures. |
-| roles | Array | - | Array of strings describing the signer role. |
-| signatureProductionPlace | Object | - | Object containing signing location. |
-| signatureProductionPlace.countryName | String | - | Signing country. |
-| signatureProductionPlace.city | String | - | Signing city. |
-| signatureProductionPlace.stateOrProvince | String | - | Signing state or province. |
-| signatureProductionPlace.postalCode | String | - | Signing postal code. |
-
-### Response parameters
-
-| **Parameter** | **Type** | **Mandatory** | **Description** | 
-|---------------|----------|---------------|-----------------|
-| generatedSignatureId | String | + | Signature ID needed for finalization of signature. |
-| challengeId | String | + | 4-character control code calculated on basis of the Challenge value to be signed. This code is displayed on mobile phone's screen and must be also displayed by integrating web service in order to ensure the user on authencity of the query. |
-
-## Request Smart-ID signing status
-
-Method for requesting status of the signing process.
-
-| **Method** | **URL** | 
-|------------|---------|
-| GET | /containers/{containerId}/smartidsigning/{signatureId}/status |
-
-### Response parameters
-
-| **Parameter** | **Type** | **Mandatory** | **Description** | 
-|---------------|----------|---------------|-----------------|
-| sidStatus | String | + |  <ul><li>RUNNING – process is ongoing;</li><li>COMPLETE – process is complete;</li></ul> |
+NB! Update in progress.
 
 ## Request signature list of given container
 
