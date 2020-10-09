@@ -198,7 +198,7 @@ Method for requesting status of the signing process (signer to enter a PIN on th
 
 | **Parameter** | **Type** | **Mandatory** | **Description** | 
 |---------------|----------|---------------|-----------------|
-| midStatus | String | + |  <ul><li>SIGNATURE – signature was successfully created;</li> <li>OUTSTANDING_TRANSACTION – signing is still on the way, the status query shall be repeated;</li> <li>EXPIRED_TRANSACTION – service timed out before user managed to complete the signing;</li> <li>USER_CANCEL – the user refused or cancelled the signing proces;</li> <li>MID_NOT_READY – the Mobile-ID of the SIM is not yet ready for the operations;</li> <li>INTERNAL_ERROR – technical error.</li><li>NOT_VALID - signature is not valid</li> <li>SENDING_ERROR – other error when sending message (phone is incapable of receiving the message, error in messaging server etc.);</li> <li>SIM_ERROR – SIM application error;</li> <li>PHONE_ABSENT – phone is switched off or out of coverage;</li></ul> |
+| midStatus | String | + |  <ul><li>SIGNATURE – signature was successfully created;</li> <li>OUTSTANDING_TRANSACTION – signing is still on the way, the status query shall be repeated;</li> <li>EXPIRED_TRANSACTION – service timed out before user managed to complete the signing;</li> <li>USER_CANCEL – the user refused or cancelled the signing process;</li> <li>MID_NOT_READY – the Mobile-ID of the SIM is not yet ready for the operations;</li> <li>INTERNAL_ERROR – technical error.</li><li>NOT_VALID - signature is not valid</li> <li>SENDING_ERROR – other error when sending message (phone is incapable of receiving the message, error in messaging server etc.);</li> <li>SIM_ERROR – SIM application error;</li> <li>PHONE_ABSENT – phone is switched off or out of coverage;</li></ul> |
 
 ## Smart-ID signing 
 
@@ -242,7 +242,7 @@ This request should be polled with interval while the status  is OUTSTANDING_TRA
 
 | **Parameter** | **Type** | **Mandatory** | **Description** | 
 |---------------|----------|---------------|-----------------|
-| sidStatus | String | + |  <ul><li>CERTIFICATE –  User has chosen the device to be used</li> <li>OUTSTANDING_TRANSACTION –  certificate selection is still on the way, the status query shall be repeated;</li> <li>EXPIRED_TRANSACTION – service timed out before user managed to complete the selection;</li><li>USER_CANCEL – the user refused or cancelled the proces;</li> <li>DOCUMENT_UNUSABLE – signing can not be completed;</li></ul> |
+| sidStatus | String | + |  <ul><li>CERTIFICATE –  User has chosen the device to be used</li> <li>OUTSTANDING_TRANSACTION –  certificate selection is still on the way, the status query shall be repeated;</li> <li>EXPIRED_TRANSACTION – service timed out before user managed to complete the selection;</li><li>USER_CANCEL – the user refused or cancelled the process;</li> <li>DOCUMENT_UNUSABLE – signing can not be completed;</li></ul> |
 | documentNumber | String | - | Value is present in case of CERTIFICATE sidStatus. This number is used to initiate signing process in device selected by user. |
 
 In case of not Smart-ID user and revoked/suspended certificate, error is returned.
@@ -288,7 +288,7 @@ Method for requesting status of the signing process.
 
 | **Parameter** | **Type** | **Mandatory** | **Description** | 
 |---------------|----------|---------------|-----------------|
-| sidStatus | String | + |  <ul><li>SIGNATURE – signature was successfully created;</li> <li>OUTSTANDING_TRANSACTION – user has not entered PIN2, the status query shall be repeated;</li> <li>EXPIRED_TRANSACTION – service timed out before user managed to complete the signing;</li> <li>USER_CANCEL – the user refused or cancelled the signing proces;</li> <li>DOCUMENT_UNUSABLE – signing can not be completed;</li></ul> |
+| sidStatus | String | + |  <ul><li>SIGNATURE – signature was successfully created;</li> <li>OUTSTANDING_TRANSACTION – user has not entered PIN2, the status query shall be repeated;</li> <li>EXPIRED_TRANSACTION – service timed out before user managed to complete the signing;</li> <li>USER_CANCEL – the user refused or cancelled the signing process;</li> <li>DOCUMENT_UNUSABLE – signing can not be completed;</li></ul> |
 
 In case of not Smart-ID user and revoked/suspended certificate, error is returned. This should not happen as this status should be received in certificate choice process or in authentication.
 
