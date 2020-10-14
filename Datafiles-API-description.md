@@ -214,6 +214,8 @@ See [Smart-ID documentation](https://github.com/SK-EID/smart-id-documentation/bl
 
 If Smart-ID documentNumber was received in some other way (e.g by authentication process) then certificate selection step can be omitted.
 
+| **Method** | **URL** | 
+|------------|---------|
 | POST | /containers/{containerId}/smartidsigning/certificatechoice |
 
 ### Request parameters
