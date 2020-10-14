@@ -37,8 +37,20 @@ Web service needs to poll [Mobile-ID signing status](https://github.com/open-eid
 ## Mobile-ID: Showing verification code to end-user
 
 Application, that enables users to digitally sign documents using Mobile-ID, must clearly present verification code to the user and warn the user to check if challenge number presented by application is the same as challenge number on mobile phone screen.
-If challenge numbers differ, Mobile-ID operation has to be cancelled by the user. Challenge number should be correctly implemented and highly visible also when Mobile-ID operations are used from mobile device.
+If challenge numbers differ, Mobile-ID operation has to be cancelled by the user. Challenge number should be correctly implemented and highly visible also when using mobile devices.
 Verification code can be found from Start Mobile-ID signing response under challengeId: [Start Mobile-ID response](https://github.com/open-eid/SiGa/wiki/Hashcode-API-description#response-parameters-7).
+
+## Smart-ID: Prevent spamming
+
+Web service needs to poll [Smart-ID certificate selection status](https://github.com/open-eid/SiGa/wiki/Hashcode-API-description#request-certificate-selection-status) and  [Smart-ID signing status](https://github.com/open-eid/SiGa/wiki/Hashcode-API-description#request-smart-id-signing-status) 
+with interval. It is recommended that polling delay between Smart-ID status requests are 2-10 seconds. 
+
+## Smart-ID: Showing verification code to end-user
+
+Application, that enables users to digitally sign documents using Smart-ID, must clearly present verification code to the user and warn the user to check if challenge number presented by application is the same as challenge number on mobile phone screen.
+If challenge numbers differ, Smart-ID operation has to be cancelled by the user. Challenge number should be correctly implemented and highly visible also when using mobile device.
+Verification code can be found from [Start Smart-ID response](https://github.com/open-eid/SiGa/wiki/Hashcode-API-description#response-parameters-11) in challangeId field.
+
 
 ## Signature validation
 
@@ -47,11 +59,17 @@ validSignaturesCount must match the signaturesCount value. For determining the s
 
 ## Handling error codes
 
-For most cases, it is not needed to show specific error codes from SiGa to end users, these cases can be handled by web applications internally. However, Mobile-ID requires interaction with user and it is needed to present a suitable information to user.
+For most cases, it is not needed to show specific error codes from SiGa to end users, these cases can be handled by web applications internally. However, Mobile-ID and Smart-ID requires interaction with user and it is needed to present a suitable information to user.
 
 Handling Mobile-ID responses: 
-* [Start Mobile-ID signing](https://github.com/open-eid/SiGa/wiki/Hashcode-API-description#start-mobile-id-signing): It is recommended to present a suitable error message to the user when error code is MID_EXCEPTION and error message is NOT_FOUND or NOT_ACTIVE_FAULT. This error is returned when phone number and id code combination do not return any Mobile-ID user. This can be due mistake on inputting the values or the certificates have been suspended/revoked.
+* [Start Mobile-ID signing](https://github.com/open-eid/SiGa/wiki/Hashcode-API-description#start-mobile-id-signing): It is recommended to present a suitable error message to the user when error code is MID_EXCEPTION and error message is NOT_FOUND. This error is returned when phone number and id code combination do not return any Mobile-ID user. This can be due mistake on inputting the values or the certificates have been suspended/revoked.
 * [Request Mobile-ID signing status](https://github.com/open-eid/SiGa/wiki/Hashcode-API-description#request-mobile-id-signing-status): It is recommended to present a suitable error message to the user when midStatus is not SIGNATURE.
+
+Handling Smart-ID responses: 
+* [Request Smart-ID certificate selection status](https://github.com/open-eid/SiGa/wiki/Hashcode-API-description#request-certificate-selection-status): It is recommended to present a suitable error message to the user when error code is SMARTID_EXCEPTION and error message is NOT_FOUND. This can be due mistake on inputting the personal identification code, user do not have Smart-ID account or the certificates have been suspended/revoked. 
+It is recommended to present a suitable error message to the user when sidStatus is not CERTIFICATE.
+* [Request Smart-ID signing status](https://github.com/open-eid/SiGa/wiki/Hashcode-API-description#request-smart-id-signing-status): It is recommended to present a suitable error message to the user when sidStatus is not SIGNATURE.
+
 
 ## Container deletion
 
