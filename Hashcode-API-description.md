@@ -142,7 +142,7 @@ Method for returning signature value to service
 
 | **Method** | **URL** | 
 |------------|---------|
-| PUT | /hashcodecontainers/{containerId}/remotesigning/{signatureId} |
+| PUT | /hashcodecontainers/{containerId}/remotesigning/{generatedSignatureId} |
 
 ### Request parameters
 
@@ -197,7 +197,7 @@ Method for requesting status of the signing process (signer to enter a PIN on th
 
 | **Method** | **URL** | 
 |------------|---------|
-| GET | /hashcodecontainers/{containerId}/mobileidsigning/{signatureId}/status |
+| GET | /hashcodecontainers/{containerId}/mobileidsigning/{generatedSignatureId}/status |
 
 ### Response parameters
 
@@ -324,7 +324,7 @@ Method of returning information on a specific signer of the container.
 
 | **Method** | **URL** | 
 |------------|---------|
-| GET | /hashcodecontainers/{containerId}/signatures/{signatureId}	|
+| GET | /hashcodecontainers/{containerId}/signatures/{generatedSignatureId}	|
 
 ### Response parameters
 

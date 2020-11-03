@@ -43,8 +43,8 @@ This document compares SiGa service and DigiDocService (both container and Mobil
 | GetDataFile | GET: /hashcodecontainers/ {containerId}/datafiles | Retriever hashcode representation of data files |
 | RemoveDataFile | DELETE: /hashcodecontainers/ {containerId}/datafiles/{fileName} | |
 | RemoveSignature | - | Not supported in SiGa |
-| GetSignersCertificate | - | Available through GET: /hashcodecontainers/ {containerId}/signatures/{signatureId} method |
-| GetNotarysCertificate | - | Available through GET: /hashcodecontainers/ {containerId}/signatures/{signatureId} method |
+| GetSignersCertificate | - | Available through GET: /hashcodecontainers/ {containerId}/signatures/{generatedSignatureId} method |
+| GetNotarysCertificate | - | Available through GET: /hashcodecontainers/ {containerId}/signatures/{generatedSignatureId} method |
 | GetNotary | - | Not possible |
 | GetVersion | - | Not possible |
 | PrepareSignature | POST: /hashcodecontainers/ {containerId} /remotesigning | |
@@ -56,7 +56,7 @@ This document compares SiGa service and DigiDocService (both container and Mobil
 | GetMobileSignHashStatusRequest  | - | Not possible |
 | - | POST: /upload/hashcodecontainers | In DigiDocService this is done with StartSession |
 | - | GET: /hashcodecontainers/ {containerId}/signatures | Retrieves signatures list |
-| - | GET: /hashcodecontainers/ {containerId} /signatures/{signatureId} | Retrieves information about signature, including used certificates |
+| - | GET: /hashcodecontainers/ {containerId} /signatures/{generatedSignatureId} | Retrieves information about signature, including used certificates |
 | - | POST: /hashcodecontainers/ validationreport | Validates signatures without creating a session |
 
 ## Differences in flows
