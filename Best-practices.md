@@ -22,6 +22,7 @@ Uploading your LIVE certificate to DEMO OCSP service or activating your LIVE Mob
 * Web applications, that enable digital signing using Mobile-ID or ID-card, should use encrypted channel (HTTPS) between browser and web server.
 * Web application should trusts SiGa service TSL certificate. It means that web application should use truststore, which contains SiGa service certificate.
 * Sensitive information must be handled with care. For example, SiGa signing secret key, truststore passwords etc must be kept secret.
+* If your integrating system manipulates containers (which it has to do when using hashcode enpoints) make sure the system is protected from zip related attacks (for example zip bombs). 
 
 ## Remote signing: usage of dataToSign and digestAlgorithm
 
