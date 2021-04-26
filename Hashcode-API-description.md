@@ -14,7 +14,7 @@ Method for creating container structure.
 
 | **Parameter** | **Type** | **Mandatory** | **Description** | 
 |---------------|----------|---------------|-----------------|
-| dataFiles | Array | + | Array containing data file objects. |
+| dataFiles | Array | + | Array containing hashcode data file objects. |
 | hashcodeDataFile | Object | + | Object containing data files information. |
 | hashcodeDataFile[0].fileName | String | + | Name of the data file. **Folder structure for data files is not supported.** |
 | hashcodeDataFile[0].fileHashSha256 | String | + | SHA256 hash of the data file in Base64. |
