@@ -7,9 +7,9 @@ Take a look at the [sample application](https://github.com/open-eid/SiGa/tree/ma
 ## Testing
 
 It is only possible to test with TEST certificates if digidoc4jTest profile is active (The profile is active in Docker container by default). This includes ID-Cards, Mobile-ID, e-Seals, Smart-ID etc. Signing certificate issuer must be present in [TEST TSL](https://github.com/open-eid/test-TL/blob/master/EE_T.xml) to be accepted by 
-Digital Signature Gateway service. You can order TEST ID-Card/TEST e-Seal [here](https://www.skidsolutions.eu/en/services/testcard/), install DEMO Smart-ID following instructions [here](https://github.com/SK-EID/smart-id-documentation/wiki/Smart-ID-demo#getting-started) and use Demo Mobile-ID numbers from [here](https://github.com/SK-EID/dds-documentation/wiki/Test-number-for-automated-testing-in-DEMO).
+Digital Signature Gateway service. You can order TEST ID-Card/TEST e-Seal [here](https://www.skidsolutions.eu/en/services/testcard/), install DEMO Smart-ID following instructions [here](https://github.com/SK-EID/smart-id-documentation/wiki/Smart-ID-demo#getting-started) and use Demo Mobile-ID numbers from [here](https://github.com/SK-EID/MID/wiki/Test-number-for-automated-testing-in-DEMO).
 You can activate and/or change the status of your TEST certificates in [here](https://demo.sk.ee/upload_cert/) to test signing with revoked/unknown certificate.
-Uploading your LIVE certificate to DEMO OCSP service or activating your LIVE Mobile-ID in DEMO MID service do NOT enable to usage of LIVE certificates in Digital Signature Gateway service. 
+Uploading your LIVE certificate to DEMO OCSP service or activating your LIVE Mobile-ID in DEMO MID service does NOT enable use of LIVE certificates in Digital Signature Gateway service. 
 
 ## Authorization
 
@@ -37,7 +37,7 @@ Web service needs to poll [Mobile-ID signing status](https://github.com/open-eid
 
 ## Mobile-ID: Showing verification code to end-user
 
-Application, that enables users to digitally sign documents using Mobile-ID, must clearly present verification code to the user and warn the user to check if challenge number presented by application is the same as challenge number on mobile phone screen.
+Applications that enable users to digitally sign documents using Mobile-ID must clearly present verification code to the user and warn the user to check if challenge number presented by application is the same as challenge number on mobile phone screen.
 If challenge numbers differ, Mobile-ID operation has to be cancelled by the user. Challenge number should be correctly implemented and highly visible also when using mobile devices.
 Verification code can be found from Start Mobile-ID signing response under challengeId: [Start Mobile-ID response](https://github.com/open-eid/SiGa/wiki/Hashcode-API-description#response-parameters-7).
 
@@ -48,9 +48,11 @@ with interval. It is recommended that polling delay between Smart-ID status requ
 
 ## Smart-ID: Showing verification code to end-user
 
-Application, that enables users to digitally sign documents using Smart-ID, must clearly present verification code to the user and warn the user to check if challenge number presented by application is the same as challenge number on mobile phone screen.
+Applications that enable users to digitally sign documents using Smart-ID must clearly present verification code to the user and warn the user to check if challenge number presented by application is the same as challenge number on mobile phone screen.
 If challenge numbers differ, Smart-ID operation has to be cancelled by the user. Challenge number should be correctly implemented and highly visible also when using mobile device.
 Verification code can be found from [Start Smart-ID response](https://github.com/open-eid/SiGa/wiki/Hashcode-API-description#response-parameters-11) in challangeId field.
+
+Starting from SiGa release 2.5.0, it is possible to opt for a more secure verification code practice where a signer has to choose the correct verification code from possible 3 choices. Please refer to [siga.sid.interaction-type](https://github.com/open-eid/SiGa/blob/master/README.md#siga-smart-id-configuration).
 
 
 ## Signature validation
