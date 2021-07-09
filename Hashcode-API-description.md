@@ -297,7 +297,7 @@ Method for requesting status of the signing process.
 
 | **Parameter** | **Type** | **Mandatory** | **Description** | 
 |---------------|----------|---------------|-----------------|
-| sidStatus | String | + |  <ul><li>SIGNATURE – signature was successfully created;</li> <li>OUTSTANDING_TRANSACTION – user has not entered PIN2, the status query shall be repeated;</li> <li>EXPIRED_TRANSACTION – service timed out before user managed to complete the signing;</li> <li>USER_CANCEL – the user refused or cancelled the signing process;</li> <li>DOCUMENT_UNUSABLE – signing can not be completed;</li></ul> |
+| sidStatus | String | + |  <ul><li>SIGNATURE – signature was successfully created;</li> <li>OUTSTANDING_TRANSACTION – user has not entered PIN2, the status query shall be repeated;</li> <li>EXPIRED_TRANSACTION – service timed out before user managed to complete the signing;</li> <li>USER_CANCEL – the user refused or cancelled the signing process or verification code selection;</li> <li>DOCUMENT_UNUSABLE – signing can not be completed;</li> <li>USER_SELECTED_WRONG_VC – wrong verification code selected by the user;</li> <li>NOT_SUPPORTED_BY_APP – the requested action is not supported by user's Smart-ID application;</li></ul> |
 
 In case of not Smart-ID user and revoked/suspended certificate, error is returned. This should not happen as this status should be received in certificate choice process or in authentication.
 
