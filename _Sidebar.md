@@ -5,4 +5,3 @@
 [5. Hashcode API description](https://github.com/open-eid/SiGa/wiki/Hashcode-API-description)<br>
 [6. Datafiles API description](https://github.com/open-eid/SiGa/wiki/Datafiles-API-description)<br>
 [7. Best practices](https://github.com/open-eid/SiGa/wiki/Best-practices)<br>
-[8. SiGA and DigiDocService comparision](https://github.com/open-eid/SiGa/wiki/DigiDocService-comparision)<br>
