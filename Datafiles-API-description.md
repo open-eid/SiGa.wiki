@@ -1,118 +1,220 @@
 ## Introduction
 
-This document describes the methods used for datafile container manipulation. 
+This document describes the methods used for datafile container manipulation.
 
-## Creating container
+#### Contents
+
+- [Creating container](#1-creating-container)
+- [Upload container](#2-upload-container)
+- [Add datafiles to unsigned container](#3-add-datafiles-to-unsigned-container)
+- [Get data files list](#4-get-data-files-list)
+- [Delete datafile from unsigned container](#5-delete-datafile-from-unsigned-container)
+- [Remote signing](#6-remote-signing)
+  - [Start remote signing](#61-start-remote-signing)
+  - [Finalize remote signing](#62-finalize-remote-signing)
+- [Mobile-ID signing](#7-mobile-id-signing)
+  - [Start Mobile-ID signing](#71-start-mobile-id-signing)
+  - [Request Mobile-ID signing status](#72-request-mobile-id-signing-status)
+- [Smart-ID signing](#8-smart-id-signing)
+  - [Trigger certificate selection for Smart-ID signing](#81-trigger-certificate-selection-for-smart-id-signing)
+  - [Request certificate selection status](#82-request-certificate-selection-status)
+  - [Start Smart-ID signing](#83-start-smart-id-signing)
+  - [Request Smart-ID signing status](#84-request-smart-id-signing-status)
+- [Request signature list of given container](#9-request-signature-list-of-given-container)
+- [Request signer info on given signature](#10-request-signer-info-on-given-signature)
+
+
+## 1. Creating a container
 
 Method for creating container structure.
 
-| **Method** | **URL** | 
+| **Method** | **URL** |
 |------------|---------|
-| POST | /containers |
+| POST | `/containers` |
 
-### Request parameters
+#### Request parameters
 
-| **Parameter** | **Type** | **Mandatory** | **Description** | 
+| **Parameter** | **Type** | **Mandatory** | **Description** |
 |---------------|----------|---------------|-----------------|
 | containerName | String | + | Name of the container. |
-| dataFiles | Array | + | Array containing data file objects. |
-| dataFile | Object | + | Object containing information of data files. |
-| dataFile.fileName[0] | String | + | Name of the data file. **Folder structure for data files is not supported.** |
-| dataFile.fileContent[0] | String | + | PLACEHOLDER |
+| dataFiles | Array | + | Array containing dataFile objects. |
+| dataFile | Object | + | Object containing information of data file. |
+| dataFiles[].fileName | String | + | Name of the data file. **Folder structure for data files is not supported.** |
+| dataFiles[].fileContent | String | + | Base64 encoded data file content. |
 
-### Response parameters
+Example request:
 
-| **Parameter** | **Type** | **Mandatory** | **Description** | 
+```json 
+{
+    "containerName": "containerTest.asice",
+    "dataFiles": [
+        {
+            "fileName": "testFile.txt",
+            "fileContent": "dGVzdGZhaWw="
+        }
+    ]
+}
+```
+
+#### Response parameters
+
+| **Parameter** | **Type** | **Mandatory** | **Description** |
 |---------------|----------|---------------|-----------------|
 | containerId | String | + | Container ID that is used to identify the container in use. |
 
-## Upload container
+Example response
+
+```json
+{
+  "containerId": "72aae27c-540d-4324-9dd9-6732b2bc8252"
+}
+```
+## 2. Upload container
 
 Method for uploading datafile container.
 
 | **Method** | **URL** | 
 |------------|---------|
-| POST | /upload/containers |
+| POST | `/upload/containers` |
 
-### Request parameters
+#### Request parameters
 
-| **Parameter** | **Type** | **Mandatory** | **Description** | 
+| **Parameter** | **Type** | **Mandatory** | **Description** |
 |---------------|----------|---------------|-----------------|
 | containerName | String | + | Name of the container. |
 | container | String | + | Base64 encoded container. |
 
+Example request:
 
-### Response parameters
+```json
+{
+  "containerName": "container.asice",
+  "container": "RnKZobNWVy8u92sDL4S2j1BUzMT5qTgt6hm90TfAGRo="
+}
+```
 
-| **Parameter** | **Type** | **Mandatory** | **Description** | 
+#### Response parameters
+
+| **Parameter** | **Type** | **Mandatory** | **Description** |
 |---------------|----------|---------------|-----------------|
 | containerId | String | + | Container ID that is used to identify the container in use. |
 
-## Add datafiles to unsigned container
+Example response
+
+```json
+{
+  "containerId": "72aae27c-540d-4324-9dd9-6732b2bc8252"
+}
+```
+
+## 3. Add datafiles to unsigned container
 
 Method for adding data files to container. **NB! It is possible to add data files only to unsigned container!**
 
 | **Method** | **URL** | 
 |------------|---------|
-| POST | /containers/{containerId}/datafiles |
+| POST | `/containers/{containerId}/datafiles` |
 
-### Request parameters
+#### Request parameters
 
-| **Parameter** | **Type** | **Mandatory** | **Description** | 
-|---------------|----------|---------------|-----------------|
-| dataFiles | Array | - | Array containing data file objects. |
-| dataFile | Object | + | Object containing information of data files. |
-| dataFile[0].fileName | String | + | Name of the data file. **Folder structure for data files is not supported.** |
-| dataFile[0].fileContent | String | + | PLACEHOLDER |
+| **Parameter** | **Type** | **Mandatory** | **Description** |
+|---|---|---|---|
+| dataFiles | Array | - | Array containing dataFile objects. |
+| dataFile | Object | + | Object containing information of data file. |
+| dataFile[].fileName | String | + | Name of the data file. **Folder structure for data files is not supported.** |
+| dataFile[].fileContent | String | + | Base64 encoded data file content. |
 
-### Response parameters
+Example request:
+
+```json 
+{
+    "dataFiles": [
+        {
+            "fileName": "testFile.txt",
+            "fileContent": "dGVzdGZhaWw="
+        }
+    ]
+}
+```
+
+#### Response parameters
 
 | **Parameter** | **Type** | **Mandatory** | **Description** | 
 |---------------|----------|---------------|-----------------|
 | result | String | + | OK on success. |
 
-## Get data files list
+Example response
+
+```json
+{
+  "result": "OK"
+}
+```
+
+## 4. Get data files list
 
 Method for retrieving container data file list.
 
 | **Method** | **URL** | 
 |------------|---------|
-| GET | /containers/{containerId}/datafiles |
+| GET | `/containers/{containerId}/datafiles` |
 
-### Response parameters
+#### Response parameters
 
-| **Parameter** | **Type** | **Mandatory** | **Description** | 
+| **Parameter** | **Type** | **Mandatory** | **Description** |
 |---------------|----------|---------------|-----------------|
-| dataFiles | Array | - | Array containing data file objects. |
-| dataFile | Object | + | Object containing data files information. |
-| dataFile[0].fileName | String | + | Name of the data file. |
-| dataFile[0].fileContent | String | + | PLACEHOLDER |
+| dataFiles | Array | - | Array containing dataFile objects. |
+| dataFile | Object | + | Object containing data file information. |
+| dataFile[].fileName | String | + | Name of the data file. |
+| dataFile[].fileContent | String | + | Base64 encoded data file content. |
 
-## Delete datafile from unsigned container
+Example response
+
+```json
+{
+  "dataFiles": [
+    {
+      "fileName": "testFile.txt",
+      "fileContent": "dGVzdGZhaWw="
+    }
+  ]
+}
+```
+
+## 5. Delete datafile from unsigned container
 
 Method for deleting data files from container. **NB! It is possible to remove data files only from unsigned container!**
 
 | **Method** | **URL** | 
 |------------|---------|
-| DELETE | /containers/{containerId}/datafiles/{datafileName} |
+| DELETE | `/containers/{containerId}/datafiles/{datafileName}` |
 
-### Response parameters
+#### Response parameters
 
 | **Parameter** | **Type** | **Mandatory** | **Description** | 
 |---------------|----------|---------------|-----------------|
-| result | String | + | OK on succes. |
+| result | String | + | OK on success. |
 
-## Start remote signing
+Example response
+
+```json
+{
+  "result": "OK"
+}
+```
+## 6. Remote signing
+
+### 6.1 Start remote signing
 
 Method for generating data to be signed externally
 
 | **Method** | **URL** | 
 |------------|---------|
-| POST | /containers/{containerId}/remotesigning |
+| POST | `/containers/{containerId}/remotesigning` |
 
-### Request parameters
+#### Request parameters
 
-| **Parameter** | **Type** | **Mandatory** | **Description** | 
+| **Parameter** | **Type** | **Mandatory** | **Description** |
 |---------------|----------|---------------|-----------------|
 | signingCertificate | String | + | DER encoded X.509 signers certificate in Base64. |
 | signatureProfile | String | + | Profile of the signature. Available value **LT** - TimeStamp based signature. |
@@ -123,45 +225,76 @@ Method for generating data to be signed externally
 | signatureProductionPlace.stateOrProvince | String | - | Signing state or province. |
 | signatureProductionPlace.postalCode | String | - | Signing postal code. |
 
-### Response parameters
+Example request:
 
-| **Parameter** | **Type** | **Mandatory** | **Description** | 
+```json
+{
+    "signingCertificate": "MIID..",
+    "signatureProfile": "LT"
+}
+```
+
+#### Response parameters
+
+| **Parameter** | **Type** | **Mandatory** | **Description** |
 |---------------|----------|---------------|-----------------|
-| generatedSignatureId| String | + | Signature ID needed for finalization of signature. |
-| dataToSign | String | + | Data to be signed on client side. XML structure to be signed encoded in Base64.  |
+| generatedSignatureId | String | + | Signature ID needed for finalization of signature. |
+| dataToSign | String | + | Data to be signed on client side. XML structure to be signed encoded in Base64. |
 | digestAlgorithm | String | + | Digest algorithm used to calculate dataToSign. Service uses **SHA512**. |
 
-## Finalize remote signing
+```json
+{
+    "generatedSignatureId": "5df71690-dc2a-4906-8ceb-f5e7b3036ce3",
+    "dataToSign": "PGRz...",
+    "digestAlgorithm": "SHA512"
+}
+```
+
+### 6.2 Finalize remote signing
 
 Method for returning signature value to service
 
 | **Method** | **URL** | 
 |------------|---------|
-| PUT | /containers/{containerId}/remotesigning/{generatedSignatureId} |
+| PUT | `/containers/{containerId}/remotesigning/{generatedSignatureId}` |
 
-### Request parameters
+#### Request parameters
 
 | **Parameter** | **Type** | **Mandatory** | **Description** | 
 |---------------|----------|---------------|-----------------|
-| signatureValue | String | + | Signature value created by client encoded in Base64. Signature must be created using the algorithm returned in POST /containers/{containerId}/remotesigning response (**SHA512**). |
+| signatureValue | String | + | Signature value created by client encoded in Base64. Signature must be created using the algorithm returned in POST `/containers/{containerId}/remotesigning` response (**SHA512**). |
 
-### Response parameters
+```json
+{
+    "signatureValue": "MGQC..."
+}
+```
+
+#### Response parameters
 
 | **Parameter** | **Type** | **Mandatory** | **Description** | 
 |---------------|----------|---------------|-----------------|
 | result | String | + | OK is returned. |
 
-## Start Mobile-ID signing
+```json
+{
+    "result": "OK"
+}
+```
+## 7. Mobile-ID signing
+
+### 7.1. Start Mobile-ID signing
 
 Method for starting Mobile-ID signing of container
 
 | **Method** | **URL** | 
 |------------|---------|
-| POST | /containers/{containerId}/mobileidsigning |
+| POST | `/containers/{containerId}/mobileidsigning` |
 
-### Request parameters
 
-| **Parameter** | **Type** | **Mandatory** | **Description** | 
+#### Request parameters
+
+| **Parameter** | **Type** | **Mandatory** | **Description** |
 |---------------|----------|---------------|-----------------|
 | personIdentifier | String | + | Signers personal national identification code. |
 | phoneNo | String | + | Signers phone number with **+372** prefix. |
@@ -175,34 +308,60 @@ Method for starting Mobile-ID signing of container
 | signatureProductionPlace.stateOrProvince | String | - | Signing state or province. |
 | signatureProductionPlace.postalCode | String | - | Signing postal code. |
 
-### Response parameters
+Example request
+```json
+{
+    "signatureProfile": "LT",
+    "personIdentifier": "60001019906",
+    "language": "EST",
+    "messageToDisplay": "Test",
+    "phoneNo": "+37200000766"
+}
+```
+
+#### Response parameters
 
 | **Parameter** | **Type** | **Mandatory** | **Description** | 
 |---------------|----------|---------------|-----------------|
-| generatedSignatureId| String | + | Signature ID needed for finalization of signature. |
+| generatedSignatureId | String | + | Signature ID needed for finalization of signature. |
 | challengeId | String | + | 4-character control code calculated on basis of the Challenge value to be signed. This code is displayed on mobile phone's screen and must be also displayed by integrating web service in order to ensure the user on authencity of the query. |
+
+Example response:
+```json
+{
+    "generatedSignatureId": "81b1c675-abc7-4752-9ee2-89d80b3ab7ef",
+    "challengeId": "3664"
+}
+```
 
 In case of not MID user and revoked/suspended certificate error is returned.
 
 For testing in Demo environment TEST Mobile-ID number can be found [here](https://github.com/SK-EID/MID/wiki/Test-number-for-automated-testing-in-DEMO)
 
-## Request Mobile-ID signing status
+### 7.2 Request Mobile-ID signing status
 
 Method for requesting status of the signing process (signer to enter a PIN on the mobile device). This method should be polled with interval while the status is OUTSTANDING_TRANSACTION in all other statuses polling should be stopped.
 
 | **Method** | **URL** | 
 |------------|---------|
-| GET | /containers/{containerId}/mobileidsigning/{generatedSignatureId}/status |
+| GET | `/containers/{containerId}/mobileidsigning/{generatedSignatureId}/status` |
 
-### Response parameters
+#### Response parameters
 
 | **Parameter** | **Type** | **Mandatory** | **Description** | 
 |---------------|----------|---------------|-----------------|
-| midStatus | String | + |  <ul><li>SIGNATURE – signature was successfully created;</li> <li>OUTSTANDING_TRANSACTION – signing is still on the way, the status query shall be repeated;</li> <li>EXPIRED_TRANSACTION – service timed out before user managed to complete the signing;</li> <li>USER_CANCEL – the user refused or cancelled the signing process;</li> <li>MID_NOT_READY – the Mobile-ID of the SIM is not yet ready for the operations;</li> <li>INTERNAL_ERROR – technical error.</li><li>NOT_VALID - signature is not valid</li> <li>SENDING_ERROR – other error when sending message (phone is incapable of receiving the message, error in messaging server etc.);</li> <li>SIM_ERROR – SIM application error;</li> <li>PHONE_ABSENT – phone is switched off or out of coverage;</li></ul> |
+| midStatus | String | + | <ul><li>SIGNATURE – signature was successfully created;</li> <li>OUTSTANDING_TRANSACTION – signing is still on the way, the status query shall be repeated;</li> <li>EXPIRED_TRANSACTION – service timed out before user managed to complete the signing;</li> <li>USER_CANCEL – the user refused or cancelled the signing process;</li> <li>MID_NOT_READY – the Mobile-ID of the SIM is not yet ready for the operations;</li> <li>INTERNAL_ERROR – technical error.</li><li>NOT_VALID - signature is not valid</li> <li>SENDING_ERROR – other error when sending message (phone is incapable of receiving the message, error in messaging server etc.);</li> <li>SIM_ERROR – SIM application error;</li> <li>PHONE_ABSENT – phone is switched off or out of coverage;</li></ul> |
 
-## Smart-ID signing 
+Example response:
+```json
+{
+    "midStatus": "SIGNATURE"
+}
+```
 
-## Trigger certificate selection for Smart-ID signing
+## 8. Smart-ID signing 
+
+### 8.1 Trigger certificate selection for Smart-ID signing
 
 Smart-ID users may have several active accounts (devices) for signing. These accounts are identified by unique documentNumber which is tied to specific certificate.
 This endpoint is used to trigger device selection prompt on user devices. When user selects device, certificate is retrieved for signing. 
@@ -216,22 +375,35 @@ If Smart-ID documentNumber was received in some other way (e.g by authentication
 
 | **Method** | **URL** | 
 |------------|---------|
-| POST | /containers/{containerId}/smartidsigning/certificatechoice |
+| POST | `/containers/{containerId}/smartidsigning/certificatechoice` |
 
-### Request parameters
+#### Request parameters
 
 | **Parameter** | **Type** | **Mandatory** | **Description** | 
 |---------------|----------|---------------|-----------------|
 | personIdentifier | String | + | Signers personal national identification code. |
 | country | String | + | Signers country of residence. 2 character ISO 3166-1 alpha-2 country code. |
 
-### Response parameters
+```json
+{
+  "country": "EE",
+  "personIdentifier": "30303039914"
+}
+```
+
+#### Response parameters
 
 | **Parameter** | **Type** | **Mandatory** | **Description** | 
 |---------------|----------|---------------|-----------------|
 | generatedCertificateId | String | + | Certfificate id required to poll the status. |
 
-## Request certificate selection status.
+```json
+{
+    "generatedCertificateId": "4acd9982-21c6-4626-a4fe-9e544fe2e981"
+}
+```
+
+### 8.2 Request certificate selection status.
 
 Method for requesting status of the certificate selection process. In case of multiple Smart-ID accounts user has around 90 seconds to choose correct device before timeout is given. 
 This request should be polled with interval while the status  is OUTSTANDING_TRANSACTION, in all other statuses polling should be stopped.
@@ -240,29 +412,38 @@ This request should be polled with interval while the status  is OUTSTANDING_TRA
 |------------|---------|
 | GET | /containers/{containerId}/smartidsigning/certificatechoice/{generatedCertificateId}/status |
 
-### Response parameters
+#### Response parameters
 
 | **Parameter** | **Type** | **Mandatory** | **Description** | 
 |---------------|----------|---------------|-----------------|
-| sidStatus | String | + |  <ul><li>CERTIFICATE –  User has chosen the device to be used</li> <li>OUTSTANDING_TRANSACTION –  certificate selection is still on the way, the status query shall be repeated;</li> <li>EXPIRED_TRANSACTION – service timed out before user managed to complete the selection;</li><li>USER_CANCEL – the user refused or cancelled the process;</li> <li>DOCUMENT_UNUSABLE – signing can not be completed;</li></ul> |
-| documentNumber | String | - | Value is present in case of CERTIFICATE sidStatus. This number is used to initiate signing process in device selected by user. |
+| sidStatus | String | + | <ul><li>CERTIFICATE – User has chosen the device to be used</li> <li>OUTSTANDING_TRANSACTION –  certificate selection is still on the way, the status query shall be repeated;</li> <li>EXPIRED_TRANSACTION – service timed out before user managed to complete the selection;</li><li>USER_CANCEL – the user refused or cancelled the process;</li> <li>DOCUMENT_UNUSABLE – signing can not be completed;</li></ul> |
+| documentNumber | String | - | Value is present in case of CERTIFICATE sidStatus. This number is used to initiate signing process in device selected by user.                                                                                                                                                                                                                                                                                        |
+
+
+Example response
+```json
+{
+  "sidStatus": "CERTIFICATE",
+  "documentNumber": "PNOEE-30303039914-MOCK-Q"
+}
+```
 
 In case of not Smart-ID user and revoked/suspended certificate, error is returned.
 
-## Start Smart-ID signing
+### 8.3 Start Smart-ID signing
 
 Method for starting Smart-ID signing of container. 
 
 | **Method** | **URL** | 
 |------------|---------|
-| POST | /containers/{containerId}/smartidsigning |
+| POST | `/containers/{containerId}/smartidsigning/` |
 
-### Request parameters
+#### Request parameters
 
-| **Parameter** | **Type** | **Mandatory** | **Description** | 
+| **Parameter** | **Type** | **Mandatory** | **Description** |
 |---------------|----------|---------------|-----------------|
 | documentNumber | String | + | Document number identifying device selected by user. If Smart-ID was used for authentication then this number can be received from authentication process and certificate choice step in signing can be skipped. |
-| messageToDisplay | String | - | Text displayed in addition to ServiceName. Maximum length is 60 characters. |       
+| messageToDisplay | String | - | Text displayed in addition to ServiceName. Maximum length is 60 characters. |
 | signatureProfile | String | + | Profile of the signature. Available value **LT** - TimeStamp based signature. |
 | roles | Array | - | Array of strings describing the signer role. |
 | signatureProductionPlace | Object | - | Object containing signing location. |
@@ -271,62 +452,101 @@ Method for starting Smart-ID signing of container.
 | signatureProductionPlace.stateOrProvince | String | - | Signing state or province. |
 | signatureProductionPlace.postalCode | String | - | Signing postal code. |
 
-### Response parameters
+Example request:
+
+```json
+{
+    "documentNumber": "PNOEE-30303039914-MOCK-Q",
+    "signatureProfile": "LT",
+    "messageToDisplay": "Test"
+}
+```
+
+#### Response parameters
 
 | **Parameter** | **Type** | **Mandatory** | **Description** | 
 |---------------|----------|---------------|-----------------|
 | generatedSignatureId | String | + | Signature ID needed for finalization of signature. |
 | challengeId | String | + | 4-character control code calculated on basis of the Challenge value to be signed. This code is displayed on device screen and must be also displayed by integrating web service in order to ensure the user on authencity of the query. |
 
-## Request Smart-ID signing status
+Example response:
+```json
+{
+    "generatedSignatureId": "b5b68c92-6243-4d92-851f-89bb9ce64c3e",
+    "challengeId": "6702"
+}
+```
+
+### 8.4 Request Smart-ID signing status
 
 Method for requesting status of the signing process.
 
 | **Method** | **URL** | 
 |------------|---------|
-| GET | /containers/{containerId}/smartidsigning/{generatedSignatureId}/status |
+| GET | `/containers/{containerId}/smartidsigning/{generatedSignatureId}/status` |
 
-### Response parameters
+#### Response parameters
 
 | **Parameter** | **Type** | **Mandatory** | **Description** | 
 |---------------|----------|---------------|-----------------|
-| sidStatus | String | + |  <ul><li>SIGNATURE – signature was successfully created;</li> <li>OUTSTANDING_TRANSACTION – user has not entered PIN2, the status query shall be repeated;</li> <li>EXPIRED_TRANSACTION – service timed out before user managed to complete the signing;</li> <li>USER_CANCEL – the user refused or cancelled the signing process or verification code selection;</li> <li>DOCUMENT_UNUSABLE – signing can not be completed;</li> <li>USER_SELECTED_WRONG_VC – wrong verification code selected by the user;</li> <li>NOT_SUPPORTED_BY_APP – the requested action is not supported by user's Smart-ID app;</li></ul> |
+| sidStatus | String | + | <ul><li>SIGNATURE – signature was successfully created;</li> <li>OUTSTANDING_TRANSACTION – user has not entered PIN2, the status query shall be repeated;</li> <li>EXPIRED_TRANSACTION – service timed out before user managed to complete the signing;</li> <li>USER_CANCEL – the user refused or cancelled the signing process or verification code selection;</li> <li>DOCUMENT_UNUSABLE – signing can not be completed;</li> <li>USER_SELECTED_WRONG_VC – wrong verification code selected by the user;</li> <li>NOT_SUPPORTED_BY_APP – the requested action is not supported by user's Smart-ID app;</li></ul> |
+
+Example response:
+```json
+{
+    "sidStatus": "SIGNATURE"
+}
+```
 
 In case of not Smart-ID user and revoked/suspended certificate, error is returned. This should not happen as this status should be received in certificate choice process or in authentication.
 
-## Request signature list of given container
+## 9. Request signature list of given container
 
 Method for returning all the signers of the container.
 
 | **Method** | **URL** | 
 |------------|---------|
-| GET | /containers/{containerId}/signatures |
+| GET | `/containers/{containerId}/signatures` |
 
 ### Response parameters
 
-| **Parameter** | **Type** | **Mandatory** | **Description** | 
+| **Parameter** | **Type** | **Mandatory** | **Description** |
 |---------------|----------|---------------|-----------------|
 | signatures | Array | - | Array of signature objects. |
-| signature | Object | + | Object containing signature information.  |
-| signature[0].id | String | + | Signature id taken from signature. |
-| signature[0].generatedSignatureId | String | + | Unique signature id generated by the service to enable manipulation of signatures.  |
-| signature[0].signerInfo | String | + | Signers certificate DN field. Example "SERIALNUMBER=PNOEE-38001085718, GIVENNAME=JAAK-KRISTJAN, SURNAME=JÕEORG, CN=\"JÕEORG,JAAK-KRISTJAN,38001085718\", C=EE".  |
-| signature[0].signatureProfile | String | + | Signature profile. |
+| signature | Object | + | Object containing signature information. |
+| signature[].id | String | + | Signature id taken from signature. |
+| signature[].generatedSignatureId | String | + | Unique signature id generated by the service to enable manipulation of signatures. |
+| signature[].signerInfo | String | + | Signers certificate DN field. Example "SERIALNUMBER=PNOEE-38001085718, GIVENNAME=JAAK-KRISTJAN, SURNAME=JÕEORG, CN=\"JÕEORG,JAAK-KRISTJAN,38001085718\", C=EE". |
+| signature[].signatureProfile | String | + | Signature profile. |
 
-## Request signer info on given signature
+Example response:
+```json
+{
+  "signatures": [
+    {
+      "id": "id-d6194c14681afa58fbd521780f6ceb1b",
+      "generatedSignatureId": "208d667a-816e-4309-be6a-36dcebc30602",
+      "signerInfo": "SERIALNUMBER=PNOEE-38001085718, GIVENNAME=JAAK-KRISTJAN, SURNAME=JÕEORG, CN=\"JÕEORG,JAAK-KRISTJAN,38001085718\", C=EE",
+      "signatureProfile": "LT"
+    }
+  ]
+}
+```
+
+## 10. Request signer info on given signature
 
 Method of returning information on a specific signer of the container.
 
 | **Method** | **URL** | 
 |------------|---------|
-| GET | /containers/{containerId}/signatures/{generatedSignatureId}|
+| GET | `/containers/{containerId}/signatures/{generatedSignatureId}` |
 
 ### Response parameters
 
-| **Parameter** | **Type** | **Mandatory** | **Description** | 
+| **Parameter** | **Type** | **Mandatory** | **Description** |
 |---------------|----------|---------------|-----------------|
 | id | String | + | Signature id taken from signature |
-| signerInfo | String | + | Signers certificate DN field. Example "SERIALNUMBER=PNOEE-38001085718, GIVENNAME=JAAK-KRISTJAN, SURNAME=JÕEORG, CN=\"JÕEORG,JAAK-KRISTJAN,38001085718\", C=EE".  |
+| signerInfo | String | + | Signers certificate DN field. Example "SERIALNUMBER=PNOEE-38001085718, GIVENNAME=JAAK-KRISTJAN, SURNAME=JÕEORG, CN=\"JÕEORG,JAAK-KRISTJAN,38001085718\", C=EE". |
 | signatureProfile | String | + | Signature profile. |
 | ocspCertificate | String | - | Certificate of OCSP provider. |
 | timeStampTokenCertificate | String | - | Certificate of timestamp provider. |
@@ -335,12 +555,17 @@ Method of returning information on a specific signer of the container.
 | trustedSigningTime | String | - | Time considered as trusted signature creation time. Can be either timestamp or OCSP time, depending on signature profile. |
 | signingCertificate | String | + | Signers certificate. |
 | claimedSigningTime | String | + | Computer time on signature creation. This is not trusted signing time! |
-| roles | Array | - | Array of strings describing the signer role.  |
+| roles | Array | - | Array of strings describing the signer role. |
 | signatureProductionPlace | object | - | Object containing signing location. |
 | signatureProductionPlace.countryName | String | - | Signing country. |
 | signatureProductionPlace.city | String | - | Signing city. |
 | signatureProductionPlace.stateOrProvince | String | - | Signing state or province. |
 | signatureProductionPlace.postalCode | String | - | Signing postal code. |
+
+Example response:
+```json
+
+```
 
 ## Request validation of container in session
 
@@ -362,7 +587,7 @@ Method for validating a container.
 
 | **Method** | **URL** | 
 |------------|---------|
-| POST | 	/containers/validationreport |
+| POST | /containers/validationreport |
 
 ### Request parameters
 
@@ -424,7 +649,7 @@ Method for retrieving the container.
 
 | **Method** | **URL** | 
 |------------|---------|
-| GET | /containers/{containerId}	|
+| GET | /containers/{containerId} |
 
 ### Response parameters
 
@@ -439,7 +664,7 @@ Method for deleting container in use. This closes the active "session". It is re
 
 | **Method** | **URL** | 
 |------------|---------|
-| DELETE | /containers/{containerId}	|
+| DELETE | /containers/{containerId} |
 
 ### Response parameters
 
@@ -452,4 +677,4 @@ Method for deleting container in use. This closes the active "session". It is re
 | **Parameter** | **Type** | **Mandatory** | **Description** | 
 |---------------|----------|---------------|-----------------|
 | errorCode | String | + | Error code |
-| errorMessage | String | + | Error description  |
+| errorMessage | String | + | Error description |
