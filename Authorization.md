@@ -53,7 +53,7 @@ X-Authorization-ServiceUUID=a7fd7728-a3ea-4975-bfab-f240a67e894f
 ~~~
 
 3) Prepare the request url and extract the context path with query parameters
-Note that the context path string should be extracted after URL Encoring rules are applied:
+Note that the context path string should be extracted after URL Encoding rules are applied:
 
 ~~~
 urlContextPath = "/hashcodecontainers"
