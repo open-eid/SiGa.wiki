@@ -26,7 +26,7 @@ Uploading your LIVE certificate to DEMO OCSP service or activating your LIVE Mob
 
 ## Remote signing: usage of dataToSign and digestAlgorithm
 
-* SiGa returns dataToSign XML structure in Base64. This structure needs to be signed using some sort of signing device. How the signing is actually done depends on the device. For example [hwcrypto](https://github.com/hwcrypto/hwcrypto.js) needs the hash to be signed, not the structure itself. Therefor, the structure needs to be hashed before passing it hwcrypto.js.
+* SiGa returns dataToSign XML structure in Base64. This structure needs to be signed using some sort of signing device. How the signing is actually done depends on the device. For example [Web eID](https://github.com/web-eid/web-eid.js) needs the hash to be signed, not the structure itself. Therefore, the structure needs to be hashed before passing it web-eid.js.
 * SiGa returns digestAlgorithm, that was used to prepare the dataToSign. This algo must be used on creating the signature. Keep in mind that for your implementation you may need to convert the hash algo name. For hwcrypto from SHA512 to SHA-512.
 * Do not hardcode the digestAlgorithm on your side. Currently SiGa uses SHA512 exclusively, but the algo may change in future.
 * Take care that users can not activate signing several times in one signing process (for example click on sign button several times). hwcrypto.js buffers these actions and this can result in container with several signatures (if user inserts the pin several times).
