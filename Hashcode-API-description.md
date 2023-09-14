@@ -120,7 +120,7 @@ Method for generating data to be signed externally
 | **Parameter** | **Type** | **Mandatory** | **Description** | 
 |---------------|----------|---------------|-----------------|
 | signingCertificate | String | + | DER encoded X.509 signers certificate in Base64. |
-| signatureProfile | String | + | Profile of the signature. Available values **LT** - TimeStamp based and **LT_TM** - TimeMark based signatures. |
+| signatureProfile | String | + | Profile of the signature. Available value **LT** - TimeStamp based signature. |
 | roles | Array | - | Array of strings describing the signer role. |
 | signatureProductionPlace | object | - | Object containing signing location. |
 | signatureProductionPlace.countryName | String | - | Signing country. |
@@ -173,7 +173,7 @@ Method for starting Mobile-ID signing of container
 | personIdentifier | String | + | Signers personal national identification code. |
 | phoneNo | String | + | Signers phone number with **+372** prefix. |
 | language | String | + | Language for user dialog in mobile phone. 3-character capitalized acronyms are used. Possible values: **ENG**, **EST**, **RUS**, **LIT**. |
-| signatureProfile | String | + | Profile of the signature. Available values **LT** - TimeStamp based and **LT_TM** - TimeMark based signatures. |
+| signatureProfile | String | + | Profile of the signature. Available value **LT** - TimeStamp based signature. |
 | roles | Array | - | Array of strings describing the signer role. |
 | messageToDisplay | String | - | Text displayed in addition to ServiceName and before asking PIN2. Maximum length is 40 bytes. In case of Latin letters, this means also a 40 character long text, but Cyrillic characters may be encoded by two bytes and you will not be able to send more than 20 symbols. |
 | signatureProductionPlace | object | - | Object containing signing location. |
@@ -270,7 +270,7 @@ Method for starting Smart-ID signing of container.
 |---------------|----------|---------------|-----------------|
 | documentNumber | String | + | Document number identifying device selected by user. If Smart-ID was used for authentication then this number can be received from authentication process and certificate choice step in signing can be skipped. |
 | messageToDisplay | String | - | Text displayed in addition to ServiceName. Maximum length is 60 characters. |       
-| signatureProfile | String | + | Profile of the signature. Available values **LT** - TimeStamp based and **LT_TM** - TimeMark based signatures. |
+| signatureProfile | String | + | Profile of the signature. Available value **LT** - TimeStamp based signature. |
 | roles | Array | - | Array of strings describing the signer role. |
 | signatureProductionPlace | Object | - | Object containing signing location. |
 | signatureProductionPlace.countryName | String | - | Signing country. |
