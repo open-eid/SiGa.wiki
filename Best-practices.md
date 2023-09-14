@@ -2,7 +2,7 @@
 
 This document describes some practices for web applications integrating with SiGa service.
 ## Examples
-Take a look at the [sample application](https://github.com/open-eid/SiGa/tree/master/siga-sample-application) code for Java implementation examples. You can get examples of request and response JSONs as well if you run the sample application and sign with ID card or Mobile-ID. Sample application and SiGa service can be started [using docker.](https://github.com/open-eid/SiGa#running-siga-with-docker)
+Take a look at the [sample application](https://github.com/open-eid/SiGa-demo-application) code for Java implementation examples. You can get examples of request and response JSONs as well if you run the sample application and sign with ID card or Mobile-ID. Sample application and SiGa service can be started [using docker.](https://github.com/open-eid/SiGa#running-siga-with-docker)
 
 ## Testing
 
