@@ -7,7 +7,7 @@ Similarly, when the container is returned by the SIGA service, it should be conv
 
 ## Transforming container to hashcode form
 
-1) Remove all signed files from the container. As the BDOC container is a ZIP-file, this can be accomplished with standard ZIP-file tools. The signed files are in the root folder of the ZIP file. **Folder structure for data files is not supported.** It is expected, that the datafiles are in the root of the folder.
+1) Remove all signed files from the container. As the ASIC-E container is a ZIP-file, this can be accomplished with standard ZIP-file tools. The signed files are in the root folder of the ZIP file. **Folder structure for data files is not supported.** It is expected, that the datafiles are in the root of the folder.
 2) Add hashes of the removed files into the container. Two hash files needs to be added, to the following locations in the container:
 * META-INF/hashcodes-sha256.xml
 * META-INF/hashcodes-sha512.xml
