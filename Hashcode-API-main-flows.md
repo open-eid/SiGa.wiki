@@ -1,6 +1,6 @@
 ## Introduction
 
-SIGA provides REST based interface for creating and signing ASIC-E based containers (this includes BDOC). Following use cases (given for hashcode enpoints) give overview of steps needed to sign a document.
+SIGA provides REST based interface for creating and signing ASIC-E based containers. Following use cases (given for hashcode enpoints) give overview of steps needed to sign a document.
 The flows show the sequence of needed steps, please check API description for exact parameters for each request/response.
 
 The service provides its API description in [WADL form](https://github.com/open-eid/SiGa/blob/develop/siga-webapp/src/main/resources/static/siga.wadl) and in [human readable form](https://github.com/open-eid/SiGa/wiki/Hashcode-API-description) 
