@@ -4,19 +4,19 @@ This roadmap is for information purposes and can change without prior notice.
 
 ## Planned releases
 
-### 2.8.0 - September 2023
-
-- Removal of creating BDOC container with timemark (LT_TM) signature profile
-- Switching from RestTemplate to WebClient
-- Removal of WebSecurityConfigurerAdapter
-- Dependency updates
-
 ### 2.9.0 - December 2023
 
 - Updating to TLS 1.3
 - Dependency updates
 
 ## Past releases
+
+### 2.8.0 - September 2023
+
+- Removed functionality of creating BDOC container with timemark (LT_TM) signature profile
+- Switched from RestTemplate to WebClient
+- Removed WebSecurityConfigurerAdapter
+- Dependency updates
 
 ### 2.7.0 - June 2023
 
