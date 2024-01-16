@@ -255,7 +255,7 @@ Method for starting Smart-ID signing of container.
 
 | **Method** | **URL** | 
 |------------|---------|
-| POST | /containers/{containerId}/smartidsigning/ |
+| POST | /containers/{containerId}/smartidsigning |
 
 ### Request parameters
 

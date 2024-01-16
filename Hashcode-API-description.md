@@ -262,7 +262,7 @@ Method for starting Smart-ID signing of container.
 
 | **Method** | **URL** | 
 |------------|---------|
-| POST | /hashcodecontainers/{containerId}/smartidsigning/ |
+| POST | /hashcodecontainers/{containerId}/smartidsigning |
 
 ### Request parameters
 
