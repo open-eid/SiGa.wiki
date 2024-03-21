@@ -7,7 +7,7 @@ Take a look at the [sample application](https://github.com/open-eid/SiGa-demo-ap
 ## Testing
 
 It is only possible to test with TEST certificates if digidoc4jTest profile is active (The profile is active in Docker container by default). This includes ID-Cards, Mobile-ID, e-Seals, Smart-ID etc. Signing certificate issuer must be present in [TEST TSL](https://github.com/open-eid/test-TL/blob/master/EE_T.xml) to be accepted by 
-Digital Signature Gateway service. You can order TEST ID-Card/TEST e-Seal [here](https://www.skidsolutions.eu/en/services/testcard/), install DEMO Smart-ID following instructions [here](https://github.com/SK-EID/smart-id-documentation/wiki/Smart-ID-demo#getting-started) and use Demo Mobile-ID numbers from [here](https://github.com/SK-EID/MID/wiki/Test-number-for-automated-testing-in-DEMO).
+Digital Signature Gateway service. One can use TEST ID-Card/TEST e-Seal ([more here](https://www.id.ee/artikkel/id-kaardi-testimine/)), install DEMO Smart-ID following instructions [here](https://github.com/SK-EID/smart-id-documentation/wiki/Smart-ID-demo#getting-started) and use Demo Mobile-ID numbers from [here](https://github.com/SK-EID/MID/wiki/Test-number-for-automated-testing-in-DEMO).
 You can activate and/or change the status of your TEST certificates in [here](https://demo.sk.ee/upload_cert/) to test signing with revoked/unknown certificate.
 Uploading your LIVE certificate to DEMO OCSP service or activating your LIVE Mobile-ID in DEMO MID service does NOT enable use of LIVE certificates in Digital Signature Gateway service. 
 
