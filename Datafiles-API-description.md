@@ -26,7 +26,7 @@ This document describes the methods used for datafile container manipulation.
 
 ## 1. Creating a container
 
-Method for creating container structure.
+Method for creating container structure. The default size limit of the request (**not** just the data file!) is 4 MB.
 
 | **Method** | **URL** |
 |------------|---------|
@@ -38,8 +38,7 @@ Method for creating container structure.
 |---------------|----------|---------------|-----------------|
 | containerName | String | + | Name of the container. |
 | dataFiles | Array | + | Array containing dataFile objects. |
-| dataFile | Object | + | Object containing information of data file. |
-| dataFiles[].fileName | String | + | Name of the data file. **Folder structure for data files is not supported.** |
+| dataFiles[].fileName | String | + | Name of the data file. Limitations: <ul><li>Folder structure for data files is not supported.</li><li>Length must be between 1 and 260 characters;</li><li>Must contain at least 1 character which is not whitespace;</li><li>Must not contain any of the following characters: `/`, `'`, `?`, `*`, ``\``, `<`, `>`, `\|`, `"`, `:`.</li></ul>|
 | dataFiles[].fileContent | String | + | Base64 encoded data file content. |
 
 Example request:
@@ -120,9 +119,8 @@ Method for adding data files to container. **NB! It is possible to add data file
 | **Parameter** | **Type** | **Mandatory** | **Description** |
 |---|---|---|---|
 | dataFiles | Array | - | Array containing dataFile objects. |
-| dataFile | Object | + | Object containing information of data file. |
-| dataFile[].fileName | String | + | Name of the data file. **Folder structure for data files is not supported.** |
-| dataFile[].fileContent | String | + | Base64 encoded data file content. |
+| dataFiles[].fileName | String | + | Name of the data file. Limitations: <ul><li>Folder structure for data files is not supported.</li><li>Length must be between 1 and 260 characters;</li><li>Must contain at least 1 character which is not whitespace;</li><li>Must not contain any of the following characters: `/`, `'`, `?`, `*`, ``\``, `<`, `>`, `\|`, `"`, `:`.</li></ul>|
+| dataFiles[].fileContent | String | + | Base64 encoded data file content. |
 
 Example request:
 
@@ -164,9 +162,8 @@ Method for retrieving container data file list.
 | **Parameter** | **Type** | **Mandatory** | **Description** |
 |---------------|----------|---------------|-----------------|
 | dataFiles | Array | - | Array containing dataFile objects. |
-| dataFile | Object | + | Object containing data file information. |
-| dataFile[].fileName | String | + | Name of the data file. |
-| dataFile[].fileContent | String | + | Base64 encoded data file content. |
+| dataFiles[].fileName | String | + | Name of the data file. |
+| dataFiles[].fileContent | String | + | Base64 encoded data file content. |
 
 Example response
 
@@ -324,7 +321,7 @@ Example request
 | **Parameter** | **Type** | **Mandatory** | **Description** | 
 |---------------|----------|---------------|-----------------|
 | generatedSignatureId | String | + | Signature ID needed for finalization of signature. |
-| challengeId | String | + | 4-character control code calculated on basis of the Challenge value to be signed. This code is displayed on mobile phone's screen and must be also displayed by integrating web service in order to ensure the user on authencity of the query. |
+| challengeId | String | + | 4-character control code calculated on basis of the Challenge value to be signed. This code is displayed on mobile phone's screen and must be also displayed by integrating web service in order to ensure the user on authenticity of the query. |
 
 Example response:
 ```json
@@ -489,7 +486,7 @@ Method for requesting status of the signing process.
 
 | **Parameter** | **Type** | **Mandatory** | **Description** | 
 |---------------|----------|---------------|-----------------|
-| sidStatus | String | + | <ul><li>SIGNATURE – signature was successfully created;</li> <li>OUTSTANDING_TRANSACTION – user has not entered PIN2, the status query shall be repeated;</li> <li>EXPIRED_TRANSACTION – service timed out before user managed to complete the signing;</li> <li>USER_CANCEL – the user refused or cancelled the signing process or verification code selection;</li> <li>DOCUMENT_UNUSABLE – signing can not be completed;</li> <li>USER_SELECTED_WRONG_VC – wrong verification code selected by the user;</li> <li>NOT_SUPPORTED_BY_APP – the requested action is not supported by user's Smart-ID app;</li></ul> |
+| sidStatus | String | + | <ul><li>SIGNATURE – signature was successfully created;</li> <li>OUTSTANDING_TRANSACTION – user has not entered PIN2, the status query shall be repeated;</li> <li>EXPIRED_TRANSACTION – service timed out before user managed to complete the signing;</li> <li>USER_CANCEL – the user refused or cancelled the signing process or verification code selection;</li> <li>DOCUMENT_UNUSABLE – signing can not be completed;</li> <li>USER_SELECTED_WRONG_VC – wrong verification code selected by the user;</li> <li>NOT_SUPPORTED_BY_APP – the requested action is not supported by user`s Smart-ID app;</li></ul> |
 
 Example response:
 ```json
@@ -513,11 +510,10 @@ Method for returning all the signers of the container.
 | **Parameter** | **Type** | **Mandatory** | **Description** |
 |---------------|----------|---------------|-----------------|
 | signatures | Array | - | Array of signature objects. |
-| signature | Object | + | Object containing signature information. |
-| signature[].id | String | + | Signature id taken from signature. |
-| signature[].generatedSignatureId | String | + | Unique signature id generated by the service to enable manipulation of signatures. |
-| signature[].signerInfo | String | + | Signers certificate DN field. Example "SERIALNUMBER=PNOEE-38001085718, GIVENNAME=JAAK-KRISTJAN, SURNAME=JÕEORG, CN=\"JÕEORG,JAAK-KRISTJAN,38001085718\", C=EE". |
-| signature[].signatureProfile | String | + | Signature profile. |
+| signatures[].id | String | + | Signature id taken from signature. |
+| signatures[].generatedSignatureId | String | + | Unique signature id generated by the service to enable manipulation of signatures. |
+| signatures[].signerInfo | String | + | Signers certificate DN field. Example "SERIALNUMBER=PNOEE-38001085718, GIVENNAME=JAAK-KRISTJAN, SURNAME=JÕEORG, CN=\"JÕEORG,JAAK-KRISTJAN,38001085718\", C=EE". |
+| signatures[].signatureProfile | String | + | Signature profile. |
 
 Example response:
 ```json
@@ -602,46 +598,42 @@ Method for validating a container.
 | **Parameter** | **Type** | **Mandatory** | **Description** | 
 |---------------|----------|---------------|-----------------|
 | validationConclusion | Object | + | Object containinig validation information |
-| policy | Object | + | Object containing information of the SiVa signature validation policy that was used for validation. |
-| policy.policyName | String | + | Name of the validation policy |
-| policy.policyDescription | String | + | Short description of the validation policy. |
-| policy.policyUrl | String | + | URL where the signature validation policy document can be downloaded. The validation policy document shall include information about validation of all the document formats, including the different validation policies that are used in case of different file formats and base libraries. |
-| signaturesCount | Number | + | Number of signatures found inside digitally signed file. |
-| validSignaturesCount | Number | + | Signatures count that have validated to `TOTAL-PASSED`. See also `Signature.Indication` field. |
-| validationLevel | Date | - | Validation process against what the document is validated, only applicable on DSS based validations. <br>**Possible values:** <br> ARCHIVAL_DATA|
-| validationTime | Date | + | Time of validating the signature by the service. |
-| validationWarnings | Array | - | Array of SiVa validation warnings that do not affect the overall validation result. See also `signatures.warnings` parameter. |
-| validationWarnings[0] | Object | + | Object containing the warning. |
-| validationWarnings[0].content | String | + | Description of the warning. |
-| validatedDocument | Object | - | Object containing information about validated document. |
-| validatedDocument.filename | String | - | Digitally signed document's file name. Not present for hashcode validation. |
-| validatedDocument.fileHash | String | - | Calculated hash for validated document in Base64. Present when report signing is enabled. |
-| validatedDocument.hashAlgo | String | - | Hash algorithm used. Present when report signing is enabled. || signatureForm | - | String | Format (and optionally version) of the digitally signed document container. <br> In case of documents in [DIGIDOC-XML](https://www.id.ee/wp-content/uploads/2020/08/digidoc_format_1.3.pdf) (DDOC) format, the "hashcode" suffix is used to denote that the container was validated in [hashcode mode](http://sertkeskus.github.io/dds-documentation/api/api_docs/#ddoc-format-and-hashcode), i.e. without original data files. <br> **Possible values:**  <br> DIGIDOC_XML_1.0 <br> DIGIDOC_XML_1.0_hashcode <br> DIGIDOC_XML_1.1 <br> DIGIDOC_XML_1.1_hashcode <br> DIGIDOC_XML_1.2 <br> DIGIDOC_XML_1.2_hashcode <br> DIGIDOC_XML_1.3 <br> DIGIDOC_XML_1.3_hashcode <br> ASiC_E - used in case of all ASIC-E ([BDOC](https://www.id.ee/wp-content/uploads/2021/06/bdoc-spec212-eng.pdf)) documents and X-Road simple containers that don't use batch time-stamping (see [specification document](https://cyber.ee/uploads/2013/05/T-4-23-Profile-for-High-Performance-Digital-Signatures1.pdf))<br> ASiC_E_batchsignature - used in case of X-Road containers with batch signature (see [specification document](https://cyber.ee/uploads/2013/05/T-4-23-Profile-for-High-Performance-Digital-Signatures1.pdf)) <br> ASiC_S - used in case of all ASIC-S documents |
-| signatures | Array | - | Collection of signatures found in digitally signed document |
-| signatures[0] | Object | + | Signature information object |
-| signatures[0].claimedSigningTime | Date | + | Claimed signing time, i.e. signer's computer time during signature creation |
-| signatures[0].id | String | + | Signature ID attribute  |
-| signatures[0].indication | String | + | Overall result of the signature's validation process, according to [ETSI EN 319 102-1](http://www.etsi.org/deliver/etsi_en/319100_319199/31910201/01.01.01_60/en_31910201v010101p.pdf) "Table 5: Status indications of the signature validation process". <br> Note that the validation results of different signatures in one signed document (signature container) may vary. <br> See also `validSignaturesCount` and `SignaturesCount` fields. <br>**Possible values:** <br> TOTAL-PASSED <br> TOTAL-FAILED <br> INDETERMINATE |
-| signatures[0].subIndication | String | - | Additional subindication in case of failed or indeterminate validation result, according to [ETSI EN 319 102-1](http://www.etsi.org/deliver/etsi_en/319100_319199/31910201/01.01.01_60/en_31910201v010101p.pdf) "Table 6: Validation Report Structure and Semantics" |
-| signatures[0].errors | Array | - | Information about validation error(s), array of error messages.  |
-| signatures[0].errors[0] | Object | + | Object containing the error |
-| signatures[0].errors[0].content | String | + | Error message, as returned by the base library that was used for signature validation. |
-| signatures[0].info | Object | - | Object containing trusted signing time information.  |
-| signatures[0].info.bestSignatureTime | Date | + | Time value that is regarded as trusted signing time, denoting the earliest time when it can be trusted by the validation application (because proven by some Proof-of-Existence present in the signature) that a signature has existed.<br>The source of the value depends on the signature profile (see also `SignatureFormat` parameter):<br>- Signature with time-mark (LT_TM level) - the producedAt value of the earliest valid time-mark (OCSP confirmation of the signer's certificate) in the signature.<br>- Signature with time-stamp (LT or LTA level) - the genTime value of the earliest valid signature time-stamp token in the signature. <br> - Signature with BES or EPES level - the value is empty, i.e. there is no trusted signing time value available. |
-| signatures[0].signatureFormat | String | + | Format and profile (according to Baseline Profile) of the signature. See [XAdES Baseline Profile](http://www.etsi.org/deliver/etsi_ts/103100_103199/103171/02.01.01_60/ts_103171v020101p.pdf), [CAdES Baseline Profile](http://www.etsi.org/deliver/etsi_ts/103100_103199/103173/02.02.01_60/ts_103173v020201p.pdf) and [PAdES Baseline Profile](http://www.etsi.org/deliver/etsi_ts/103100_103199/103172/02.02.02_60/ts_103172v020202p.pdf) for detailed description of the Baseline Profile levels. Levels that are accepted in SiVa validation policy are described in [SiVa signature validation policy](/siva/appendix/validation_policy) <br>**Possible values:**  <br> XAdES_BASELINE_B <br> XAdES_BASELINE_B_BES <br> XAdES_BASELINE_B_EPES <br> XAdES_BASELINE_T <br> XAdES_BASELINE_LT - long-term level XAdES signature where time-stamp is used as a assertion of trusted signing time<br> XAdES_BASELINE_LT_TM - long-term level XAdES signature where time-mark is used as a assertion of trusted signing time. Used in case of [BDOC](https://www.id.ee/wp-content/uploads/2021/06/bdoc-spec212-eng.pdf) signatures with time-mark profile and [DIGIDOC-XML](https://www.id.ee/wp-content/uploads/2020/08/digidoc_format_1.3.pdf) (DDOC) signatures.<br>  XAdES_BASELINE_LTA <br> CAdES_BASELINE_B <br> CAdES_BASELINE_T <br> CAdES_BASELINE_LT <br> CAdES_BASELINE_LTA<br> PAdES_BASELINE_B <br> PAdES_BASELINE_T <br> PAdES_BASELINE_LT <br> PAdES_BASELINE_LTA |
-| signatures[0].signatureLevel | String | - | Legal level of the signature, according to Regulation (EU) No 910/2014. <br> - **Possible values on positive validation result:**<br> QESIG <br> QESEAL <br> QES <br> ADESIG_QC <br> ADESEAL_QC <br> ADES_QC <br> ADESIG <br> ADESEAL <br> ADES <br> - **Possible values on indeterminate validation result:**<br> prefix INDETERMINATE is added to the level described in positive result. For example  INDETERMINATE_QESIG <br> - **Possible values on negative validation result:**<br>In addition to abovementioned<br> NOT_ADES_QC_QSCD <br> NOT_ADES_QC <br> NOT_ADES <br> NA <br> - In case of DIGIDOC-XML 1.0..1.3 formats, value is missing as the signature level is not checked by the JDigiDoc base library that is used for validation. However, the signatures can be indirectly regarded as QES level signatures, see also [SiVa Validation Policy](/siva3/appendix/validation_policy)<br> - In case of XROAD ASICE containers the value is missing as the asicverifier base library do not check the signature level.|
-| signatures[0].signedBy | String | + | Signers name and identification number, i.e. value of the CN field of the signer's certificate |
-| signatures[0].subjectDistinguishedName.serialNumber | String | + | SERIALNUMBER value portion in signer's certificate's subject distinguished name |
-| signatures[0].subjectDistinguishedName.commonName | String | + | CN (common name) value portion in signer's certificate's subject distinguished name |
-| signatures[0].signatureScopes | Array | - | Contains information of the original data that is covered by the signature. |
-| signatures[0].signatureScopes[0].name | String | + | Name of the signature scope. |
-| signatures[0].signatureScopes[0].scope | String | + | Type of the signature scope. |
-| signatures[0].signatureScopes[0].content | String | + | Description of the scope. |
-| signatures[0].signatureScopes[0].hashAlgo | String | - | Hash algorithm used for datafile hash calculation. Present for hashcode validation. |
-| signatures[0].signatureScopes[0].hash | String | - | Hash of data file encoded in Base64. Present for hashcode validation. |
-| signatures[0].warnings | Array | - | Block of validation warnings that do not affect the overall validation result. |
-| signatures[0].warnings[0] | Object | + | Object containing the warning |
-| signatures[0].warnings[0].content | String | + | Warning description, as retuned by the base library that was used for validation. |
+| validationConclusion.policy | Object | + | Object containing information of the SiVa signature validation policy that was used for validation. |
+| validationConclusion.policy.policyName | String | + | Name of the validation policy |
+| validationConclusion.policy.policyDescription | String | + | Short description of the validation policy. |
+| validationConclusion.policy.policyUrl | String | + | URL where the signature validation policy document can be downloaded. The validation policy document shall include information about validation of all the document formats, including the different validation policies that are used in case of different file formats and base libraries. |
+| validationConclusion.signaturesCount | Number | + | Number of signatures found inside digitally signed file. |
+| validationConclusion.validSignaturesCount | Number | + | Signatures count that have validated to `TOTAL-PASSED`. See also `Signature.Indication` field. |
+| validationConclusion.validationLevel | Date | - | Validation process against what the document is validated, only applicable on DSS based validations. <br>**Possible values:** <br> ARCHIVAL_DATA|
+| validationConclusion.validationTime | Date | + | Time of validating the signature by the service. |
+| validationConclusion.validationWarnings | Array | - | Array of SiVa validation warnings that do not affect the overall validation result. See also `signatures.warnings` parameter. |
+| validationConclusion.validationWarnings[].content | String | + | Description of the warning. |
+| validationConclusion.validatedDocument | Object | - | Object containing information about validated document. |
+| validationConclusion.validatedDocument.filename | String | - | Digitally signed document`s file name. Not present for hashcode validation. |
+| validationConclusion.validatedDocument.fileHash | String | - | Calculated hash for validated document in Base64. Present when report signing is enabled. |
+| validationConclusion.validatedDocument.hashAlgo | String | - | Hash algorithm used. Present when report signing is enabled. |
+| validationConclusion.signatureForm | - | String | Format (and optionally version) of the digitally signed document container. <br> In case of documents in [DIGIDOC-XML](https://www.id.ee/wp-content/uploads/2020/08/digidoc_format_1.3.pdf) (DDOC) format, the "hashcode" suffix is used to denote that the container was validated in [hashcode mode](http://sertkeskus.github.io/dds-documentation/api/api_docs/#ddoc-format-and-hashcode), i.e. without original data files. <br> **Possible values:**  <br> DIGIDOC_XML_1.0 <br> DIGIDOC_XML_1.0_hashcode <br> DIGIDOC_XML_1.1 <br> DIGIDOC_XML_1.1_hashcode <br> DIGIDOC_XML_1.2 <br> DIGIDOC_XML_1.2_hashcode <br> DIGIDOC_XML_1.3 <br> DIGIDOC_XML_1.3_hashcode <br> ASiC_E - used in case of all ASIC-E ([BDOC](https://www.id.ee/wp-content/uploads/2021/06/bdoc-spec212-eng.pdf)) documents and X-Road simple containers that don`t use batch time-stamping (see [specification document](https://cyber.ee/uploads/2013/05/T-4-23-Profile-for-High-Performance-Digital-Signatures1.pdf))<br> ASiC_E_batchsignature - used in case of X-Road containers with batch signature (see [specification document](https://cyber.ee/uploads/2013/05/T-4-23-Profile-for-High-Performance-Digital-Signatures1.pdf)) <br> ASiC_S - used in case of all ASIC-S documents |
+| validationConclusion.signatures | Array | - | Collection of signatures found in digitally signed document |
+| validationConclusion.signatures[].claimedSigningTime | Date | + | Claimed signing time, i.e. signer`s computer time during signature creation |
+| validationConclusion.signatures[].id | String | + | Signature ID attribute  |
+| validationConclusion.signatures[].indication | String | + | Overall result of the signature`s validation process, according to [ETSI EN 319 102-1](http://www.etsi.org/deliver/etsi_en/319100_319199/31910201/01.01.01_60/en_31910201v010101p.pdf) "Table 5: Status indications of the signature validation process". <br> Note that the validation results of different signatures in one signed document (signature container) may vary. <br> See also `validSignaturesCount` and `SignaturesCount` fields. <br>**Possible values:** <br> TOTAL-PASSED <br> TOTAL-FAILED <br> INDETERMINATE |
+| validationConclusion.signatures[].subIndication | String | - | Additional subindication in case of failed or indeterminate validation result, according to [ETSI EN 319 102-1](http://www.etsi.org/deliver/etsi_en/319100_319199/31910201/01.01.01_60/en_31910201v010101p.pdf) "Table 6: Validation Report Structure and Semantics" |
+| validationConclusion.signatures[].errors | Array | - | Information about validation error(s), array of error messages. |
+| validationConclusion.signatures[].errors[].content | String | + | Error message, as returned by the base library that was used for signature validation. |
+| validationConclusion.signatures[].info | Object | - | Object containing trusted signing time information. |
+| validationConclusion.signatures[].info.bestSignatureTime | Date | + | Time value that is regarded as trusted signing time, denoting the earliest time when it can be trusted by the validation application (because proven by some Proof-of-Existence present in the signature) that a signature has existed.<br>The source of the value depends on the signature profile (see also `SignatureFormat` parameter):<br>- Signature with time-mark (LT_TM level) - the producedAt value of the earliest valid time-mark (OCSP confirmation of the signer`s certificate) in the signature.<br>- Signature with time-stamp (LT or LTA level) - the genTime value of the earliest valid signature time-stamp token in the signature. <br> - Signature with BES or EPES level - the value is empty, i.e. there is no trusted signing time value available. |
+| validationConclusion.signatures[].signatureFormat | String | + | Format and profile (according to Baseline Profile) of the signature. See [XAdES Baseline Profile](http://www.etsi.org/deliver/etsi_ts/103100_103199/103171/02.01.01_60/ts_103171v020101p.pdf), [CAdES Baseline Profile](http://www.etsi.org/deliver/etsi_ts/103100_103199/103173/02.02.01_60/ts_103173v020201p.pdf) and [PAdES Baseline Profile](http://www.etsi.org/deliver/etsi_ts/103100_103199/103172/02.02.02_60/ts_103172v020202p.pdf) for detailed description of the Baseline Profile levels. Levels that are accepted in SiVa validation policy are described in [SiVa signature validation policy](/siva/appendix/validation_policy) <br>**Possible values:**  <br> XAdES_BASELINE_B <br> XAdES_BASELINE_B_BES <br> XAdES_BASELINE_B_EPES <br> XAdES_BASELINE_T <br> XAdES_BASELINE_LT - long-term level XAdES signature where time-stamp is used as a assertion of trusted signing time<br> XAdES_BASELINE_LT_TM - long-term level XAdES signature where time-mark is used as a assertion of trusted signing time. Used in case of [BDOC](https://www.id.ee/wp-content/uploads/2021/06/bdoc-spec212-eng.pdf) signatures with time-mark profile and [DIGIDOC-XML](https://www.id.ee/wp-content/uploads/2020/08/digidoc_format_1.3.pdf) (DDOC) signatures.<br>  XAdES_BASELINE_LTA <br> CAdES_BASELINE_B <br> CAdES_BASELINE_T <br> CAdES_BASELINE_LT <br> CAdES_BASELINE_LTA<br> PAdES_BASELINE_B <br> PAdES_BASELINE_T <br> PAdES_BASELINE_LT <br> PAdES_BASELINE_LTA |
+| validationConclusion.signatures[].signatureLevel | String | - | Legal level of the signature, according to Regulation (EU) No 910/2014. <br> - **Possible values on positive validation result:**<br> QESIG <br> QESEAL <br> QES <br> ADESIG_QC <br> ADESEAL_QC <br> ADES_QC <br> ADESIG <br> ADESEAL <br> ADES <br> - **Possible values on indeterminate validation result:**<br> prefix INDETERMINATE is added to the level described in positive result. For example  INDETERMINATE_QESIG <br> - **Possible values on negative validation result:**<br>In addition to abovementioned<br> NOT_ADES_QC_QSCD <br> NOT_ADES_QC <br> NOT_ADES <br> NA <br> - In case of DIGIDOC-XML 1.0..1.3 formats, value is missing as the signature level is not checked by the JDigiDoc base library that is used for validation. However, the signatures can be indirectly regarded as QES level signatures, see also [SiVa Validation Policy](/siva3/appendix/validation_policy)<br> - In case of XROAD ASICE containers the value is missing as the asicverifier base library do not check the signature level.|
+| validationConclusion.signatures[].signedBy | String | + | Signers name and identification number, i.e. value of the CN field of the signer`s certificate |
+| validationConclusion.signatures[].subjectDistinguishedName | Object | - | Object containing subject`s distinguished name information. |
+| validationConclusion.signatures[].subjectDistinguishedName.serialNumber | String | + | SERIALNUMBER value portion in signer`s certificate`s subject distinguished name |
+| validationConclusion.signatures[].subjectDistinguishedName.commonName | String | + | CN (common name) value portion in signer`s certificate`s subject distinguished name |
+| validationConclusion.signatures[].signatureScopes | Array | - | Contains information of the original data that is covered by the signature. |
+| validationConclusion.signatures[].signatureScopes[].name | String | + | Name of the signature scope. |
+| validationConclusion.signatures[].signatureScopes[].scope | String | + | Type of the signature scope. |
+| validationConclusion.signatures[].signatureScopes[].content | String | + | Description of the scope. |
+| validationConclusion.signatures[].warnings | Array | - | Validation warnings that do not affect the overall validation result. |
+| validationConclusion.signatures[].warnings[].content | String | + | Warning description, as retuned by the base library that was used for validation. |
 
 ## Request container
 
