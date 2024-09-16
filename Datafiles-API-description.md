@@ -4,27 +4,34 @@ This document describes the methods used for datafile container manipulation.
 
 #### Contents
 
-- [Creating container](#1-creating-container)
-- [Upload container](#2-upload-container)
-- [Add datafiles to unsigned container](#3-add-datafiles-to-unsigned-container)
-- [Get data files list](#4-get-data-files-list)
-- [Delete datafile from unsigned container](#5-delete-datafile-from-unsigned-container)
-- [Remote signing](#6-remote-signing)
-  - [Start remote signing](#61-start-remote-signing)
-  - [Finalize remote signing](#62-finalize-remote-signing)
-- [Mobile-ID signing](#7-mobile-id-signing)
-  - [Start Mobile-ID signing](#71-start-mobile-id-signing)
-  - [Request Mobile-ID signing status](#72-request-mobile-id-signing-status)
-- [Smart-ID signing](#8-smart-id-signing)
-  - [Trigger certificate selection for Smart-ID signing](#81-trigger-certificate-selection-for-smart-id-signing)
-  - [Request certificate selection status](#82-request-certificate-selection-status)
-  - [Start Smart-ID signing](#83-start-smart-id-signing)
-  - [Request Smart-ID signing status](#84-request-smart-id-signing-status)
-- [Request signature list of given container](#9-request-signature-list-of-given-container)
-- [Request signer info on given signature](#10-request-signer-info-on-given-signature)
+- [Introduction](#introduction)
+- [Creating a container](#creating-a-container)
+- [Upload container](#upload-container)
+- [Add datafiles to unsigned container](#add-datafiles-to-unsigned-container)
+- [Get data files list](#get-data-files-list)
+- [Delete datafile from unsigned container](#delete-datafile-from-unsigned-container)
+- [Remote signing](#remote-signing)
+    - [Start remote signing](#start-remote-signing)
+    - [Finalize remote signing](#finalize-remote-signing)
+- [Mobile-ID signing](#mobile-id-signing)
+    - [Start Mobile-ID signing](#start-mobile-id-signing)
+    - [Request Mobile-ID signing status](#request-mobile-id-signing-status)
+- [Smart-ID signing](#smart-id-signing)
+    - [Trigger certificate selection for Smart-ID signing](#trigger-certificate-selection-for-smart-id-signing)
+    - [Request certificate selection status](#request-certificate-selection-status)
+    - [Start Smart-ID signing](#start-smart-id-signing)
+    - [Request Smart-ID signing status](#request-smart-id-signing-status)
+- [Request signature list of given container](#request-signature-list-of-given-container)
+- [Request signer info on given signature](#request-signer-info-on-given-signature)
+- [Request validation of container in session](#request-validation-of-container-in-session)
+- [Request validation of container without session](#request-validation-of-container-without-session)
+- [Request container](#request-container)
+- [Delete container](#delete-container)
+- [Augment container](#augment-container)
+- [Error responses](#error-responses)
 
 
-## 1. Creating a container
+## Creating a container
 
 Method for creating container structure. The default size limit of the request (**not** just the data file!) is 4 MB.
 
@@ -68,7 +75,7 @@ Example response
   "containerId": "72aae27c-540d-4324-9dd9-6732b2bc8252"
 }
 ```
-## 2. Upload container
+## Upload container
 
 Method for uploading datafile container.
 
@@ -106,7 +113,7 @@ Example response
 }
 ```
 
-## 3. Add datafiles to unsigned container
+## Add datafiles to unsigned container
 
 Method for adding data files to container. **NB! It is possible to add data files only to unsigned container!**
 
@@ -149,7 +156,7 @@ Example response
 }
 ```
 
-## 4. Get data files list
+## Get data files list
 
 Method for retrieving container data file list.
 
@@ -178,7 +185,7 @@ Example response
 }
 ```
 
-## 5. Delete datafile from unsigned container
+## Delete datafile from unsigned container
 
 Method for deleting data files from container. **NB! It is possible to remove data files only from unsigned container!**
 
@@ -199,9 +206,9 @@ Example response
   "result": "OK"
 }
 ```
-## 6. Remote signing
+## Remote signing
 
-### 6.1 Start remote signing
+### Start remote signing
 
 Method for generating data to be signed externally
 
@@ -247,7 +254,7 @@ Example request:
 }
 ```
 
-### 6.2 Finalize remote signing
+### Finalize remote signing
 
 Method for returning signature value to service
 
@@ -278,9 +285,9 @@ Method for returning signature value to service
     "result": "OK"
 }
 ```
-## 7. Mobile-ID signing
+## Mobile-ID signing
 
-### 7.1. Start Mobile-ID signing
+### Start Mobile-ID signing
 
 Method for starting Mobile-ID signing of container
 
@@ -335,7 +342,7 @@ In case of not MID user and revoked/suspended certificate error is returned.
 
 For testing in Demo environment TEST Mobile-ID number can be found [here](https://github.com/SK-EID/MID/wiki/Test-number-for-automated-testing-in-DEMO)
 
-### 7.2 Request Mobile-ID signing status
+### Request Mobile-ID signing status
 
 Method for requesting status of the signing process (signer to enter a PIN on the mobile device). This method should be polled with interval while the status is OUTSTANDING_TRANSACTION in all other statuses polling should be stopped.
 
@@ -356,9 +363,9 @@ Example response:
 }
 ```
 
-## 8. Smart-ID signing 
+## Smart-ID signing 
 
-### 8.1 Trigger certificate selection for Smart-ID signing
+### Trigger certificate selection for Smart-ID signing
 
 Smart-ID users may have several active accounts (devices) for signing. These accounts are identified by unique documentNumber which is tied to specific certificate.
 This endpoint is used to trigger device selection prompt on user devices. When user selects device, certificate is retrieved for signing. 
@@ -400,7 +407,7 @@ If Smart-ID documentNumber was received in some other way (e.g by authentication
 }
 ```
 
-### 8.2 Request certificate selection status.
+### Request certificate selection status.
 
 Method for requesting status of the certificate selection process. In case of multiple Smart-ID accounts user has around 90 seconds to choose correct device before timeout is given. 
 This request should be polled with interval while the status  is OUTSTANDING_TRANSACTION, in all other statuses polling should be stopped.
@@ -427,7 +434,7 @@ Example response
 
 In case of not Smart-ID user and revoked/suspended certificate, error is returned.
 
-### 8.3 Start Smart-ID signing
+### Start Smart-ID signing
 
 Method for starting Smart-ID signing of container. 
 
@@ -474,7 +481,7 @@ Example response:
 }
 ```
 
-### 8.4 Request Smart-ID signing status
+### Request Smart-ID signing status
 
 Method for requesting status of the signing process.
 
@@ -497,7 +504,7 @@ Example response:
 
 In case of not Smart-ID user and revoked/suspended certificate, error is returned. This should not happen as this status should be received in certificate choice process or in authentication.
 
-## 9. Request signature list of given container
+## Request signature list of given container
 
 Method for returning all the signers of the container.
 
@@ -529,7 +536,7 @@ Example response:
 }
 ```
 
-## 10. Request signer info on given signature
+## Request signer info on given signature
 
 Method of returning information on a specific signer of the container.
 
@@ -657,6 +664,24 @@ Method for deleting container in use. This closes the active "session". It is re
 | **Method** | **URL** | 
 |------------|---------|
 | DELETE | /containers/{containerId} |
+
+### Response parameters
+
+| **Parameter** | **Type** | **Mandatory** | **Description** | 
+|---------------|----------|---------------|-----------------|
+| result | String | + | OK is returned |
+
+## Augment container
+
+Method for augmenting container for long term archival (LTA). Depending on the container type and its contents, the resulting container may either:
+ * get an additional archival timestamp for every Estonian personal signature inside it (ASiC-E / BDOC);
+ * be encapsulated into an ASiC-S container (ASiC-E / BDOC) - note that the file name in session will also change, because the extension becomes `.asics`;
+ * get an additional timestamp token (ASiC-S);
+ * not be augmented - if the container cannot be augmented, an error is thrown.
+
+| **Method** | **URL** | 
+|------------|---------|
+| PUT | /containers/{containerId}/augmentation |
 
 ### Response parameters
 
