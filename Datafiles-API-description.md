@@ -1,3 +1,4 @@
+<a name="introduction"></a>
 ## Introduction
 
 This document describes the methods used for datafile container manipulation.
@@ -5,10 +6,10 @@ This document describes the methods used for datafile container manipulation.
 #### Contents
 
 - [Introduction](#introduction)
-- [Creating a container](#creating-a-container)
+- [Creating a container](#creating-container)
 - [Upload container](#upload-container)
 - [Add datafiles to unsigned container](#add-datafiles-to-unsigned-container)
-- [Get data files list](#get-data-files-list)
+- [Get data files list](#get-datafiles-list)
 - [Delete datafile from unsigned container](#delete-datafile-from-unsigned-container)
 - [Remote signing](#remote-signing)
     - [Start remote signing](#start-remote-signing)
@@ -18,7 +19,7 @@ This document describes the methods used for datafile container manipulation.
     - [Request Mobile-ID signing status](#request-mobile-id-signing-status)
 - [Smart-ID signing](#smart-id-signing)
     - [Trigger certificate selection for Smart-ID signing](#trigger-certificate-selection-for-smart-id-signing)
-    - [Request certificate selection status](#request-certificate-selection-status)
+    - [Request certificate selection status](#request-smart-id-certificate-selection-status)
     - [Start Smart-ID signing](#start-smart-id-signing)
     - [Request Smart-ID signing status](#request-smart-id-signing-status)
 - [Request signature list of given container](#request-signature-list-of-given-container)
@@ -31,6 +32,7 @@ This document describes the methods used for datafile container manipulation.
 - [Error responses](#error-responses)
 
 
+<a name="creating-container"></a>
 ## Creating a container
 
 Method for creating container structure. The default size limit of the request (**not** just the data file!) is 4 MB.
@@ -75,6 +77,7 @@ Example response
   "containerId": "72aae27c-540d-4324-9dd9-6732b2bc8252"
 }
 ```
+<a name="upload-container"></a>
 ## Upload container
 
 Method for uploading datafile container.
@@ -113,6 +116,7 @@ Example response
 }
 ```
 
+<a name="add-datafiles-to-unsigned-container"></a>
 ## Add datafiles to unsigned container
 
 Method for adding data files to container. **NB! It is possible to add data files only to unsigned container!**
@@ -156,6 +160,7 @@ Example response
 }
 ```
 
+<a name="get-datafiles-list"></a>
 ## Get data files list
 
 Method for retrieving container data file list.
@@ -185,6 +190,7 @@ Example response
 }
 ```
 
+<a name="delete-datafile-from-unsigned-container"></a>
 ## Delete datafile from unsigned container
 
 Method for deleting data files from container. **NB! It is possible to remove data files only from unsigned container!**
@@ -206,8 +212,10 @@ Example response
   "result": "OK"
 }
 ```
+<a name="remote-signing"></a>
 ## Remote signing
 
+<a name="start-remote-signing"></a>
 ### Start remote signing
 
 Method for generating data to be signed externally
@@ -221,7 +229,7 @@ Method for generating data to be signed externally
 | **Parameter** | **Type** | **Mandatory** | **Description** |
 |---------------|----------|---------------|-----------------|
 | signingCertificate | String | + | DER encoded X.509 signers certificate in Base64. |
-| signatureProfile | String | + | Profile of the signature. Available values are **LT** and **LTA** - TimeStamp based signatures. |
+| signatureProfile | String | + | Profile of the signature. Available values are LT (timestamp with OCSP response) and LTA (LT profile with added data for long-term integrity validation). |
 | roles | Array | - | Array of strings describing the signer role. |
 | signatureProductionPlace | object | - | Object containing signing location. |
 | signatureProductionPlace.countryName | String | - | Signing country. |
@@ -254,6 +262,7 @@ Example request:
 }
 ```
 
+<a name="finalize-remote-signing"></a>
 ### Finalize remote signing
 
 Method for returning signature value to service
@@ -285,8 +294,10 @@ Method for returning signature value to service
     "result": "OK"
 }
 ```
+<a name="mobile-id-signing"></a>
 ## Mobile-ID signing
 
+<a name="start-mobile-id-signing"></a>
 ### Start Mobile-ID signing
 
 Method for starting Mobile-ID signing of container
@@ -342,6 +353,7 @@ In case of not MID user and revoked/suspended certificate error is returned.
 
 For testing in Demo environment TEST Mobile-ID number can be found [here](https://github.com/SK-EID/MID/wiki/Test-number-for-automated-testing-in-DEMO)
 
+<a name="request-mobile-id-signing-status"></a>
 ### Request Mobile-ID signing status
 
 Method for requesting status of the signing process (signer to enter a PIN on the mobile device). This method should be polled with interval while the status is OUTSTANDING_TRANSACTION in all other statuses polling should be stopped.
@@ -363,8 +375,10 @@ Example response:
 }
 ```
 
+<a name="smart-id-signing-"></a>
 ## Smart-ID signing 
 
+<a name="trigger-certificate-selection-for-smart-id-signing"></a>
 ### Trigger certificate selection for Smart-ID signing
 
 Smart-ID users may have several active accounts (devices) for signing. These accounts are identified by unique documentNumber which is tied to specific certificate.
@@ -407,7 +421,8 @@ If Smart-ID documentNumber was received in some other way (e.g by authentication
 }
 ```
 
-### Request certificate selection status.
+<a name="request-smart-id-certificate-selection-status"></a>
+### Request certificate selection status
 
 Method for requesting status of the certificate selection process. In case of multiple Smart-ID accounts user has around 90 seconds to choose correct device before timeout is given. 
 This request should be polled with interval while the status  is OUTSTANDING_TRANSACTION, in all other statuses polling should be stopped.
@@ -434,6 +449,7 @@ Example response
 
 In case of not Smart-ID user and revoked/suspended certificate, error is returned.
 
+<a name="start-smart-id-signing"></a>
 ### Start Smart-ID signing
 
 Method for starting Smart-ID signing of container. 
@@ -481,6 +497,7 @@ Example response:
 }
 ```
 
+<a name="request-smart-id-signing-status"></a>
 ### Request Smart-ID signing status
 
 Method for requesting status of the signing process.
@@ -504,6 +521,7 @@ Example response:
 
 In case of not Smart-ID user and revoked/suspended certificate, error is returned. This should not happen as this status should be received in certificate choice process or in authentication.
 
+<a name="request-signature-list-of-given-container"></a>
 ## Request signature list of given container
 
 Method for returning all the signers of the container.
@@ -536,6 +554,7 @@ Example response:
 }
 ```
 
+<a name="request-signer-info-on-given-signature"></a>
 ## Request signer info on given signature
 
 Method of returning information on a specific signer of the container.
@@ -570,6 +589,7 @@ Example response:
 
 ```
 
+<a name="request-validation-of-container-in-session"></a>
 ## Request validation of container in session
 
 Method for retrieving validation report (simple report from SIVA service is returned).
@@ -584,6 +604,7 @@ Method for retrieving validation report (simple report from SIVA service is retu
 |---------------|----------|---------------|-----------------|
 | validationConclusion | Object | + | Check [SIVA validationConclusion block](http://open-eid.github.io/SiVa/siva3/interfaces/#validation-response-parameters-simple-report-successful-scenario) |
 
+<a name="request-validation-of-container-without-session"></a>
 ## Request validation of container without session
 
 Method for validating a container.
@@ -642,6 +663,7 @@ Method for validating a container.
 | validationConclusion.signatures[].warnings | Array | - | Validation warnings that do not affect the overall validation result. |
 | validationConclusion.signatures[].warnings[].content | String | + | Warning description, as retuned by the base library that was used for validation. |
 
+<a name="request-container"></a>
 ## Request container
 
 Method for retrieving the container.
@@ -657,6 +679,7 @@ Method for retrieving the container.
 | containerName | String | + | Name of the container. |
 | container | String | + | Base64 encoded container. |
 
+<a name="delete-container"></a>
 ## Delete container
 
 Method for deleting container in use. This closes the active "session". It is recommended to delete container after usage as unclosed sessions may max out allowed connections count for the service.
@@ -671,10 +694,11 @@ Method for deleting container in use. This closes the active "session". It is re
 |---------------|----------|---------------|-----------------|
 | result | String | + | OK is returned |
 
+<a name="augment-container"></a>
 ## Augment container
 
 Method for augmenting container for long term archival (LTA). Depending on the container type and its contents, the resulting container may either:
- * get an additional archival timestamp for every Estonian personal signature inside it (ASiC-E / BDOC);
+ * get an additional archival timestamp for every Estonian personal signature inside it (ASiC-E);
  * be encapsulated into an ASiC-S container (ASiC-E / BDOC) - note that the file name in session will also change, because the extension becomes `.asics`;
  * get an additional timestamp token (ASiC-S);
  * not be augmented - if the container cannot be augmented, an error is thrown.
@@ -689,6 +713,7 @@ Method for augmenting container for long term archival (LTA). Depending on the c
 |---------------|----------|---------------|-----------------|
 | result | String | + | OK is returned |
 
+<a name="error-responses"></a>
 ## Error responses
 
 | **Parameter** | **Type** | **Mandatory** | **Description** | 

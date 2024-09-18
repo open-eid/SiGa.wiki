@@ -1,9 +1,9 @@
 [1. Introduction](https://github.com/open-eid/SiGa/wiki)<br>
 [2. Authorization](https://github.com/open-eid/SiGa/wiki/Authorization)<br>
 [3. Hashcode main usage flows](https://github.com/open-eid/SiGa/wiki/Hashcode-API-main-flows)<br>
-[4. Datafiles main usage flows](https://github.com/open-eid/SiGa/wiki/Datafiles-API-main-flows)<br>
-[5. Hashcode container form](https://github.com/open-eid/SiGa/wiki/Hashcode-container-form)<br>
-[6. Hashcode API description](https://github.com/open-eid/SiGa/wiki/Hashcode-API-description)<br>
+[4. Hashcode container form](https://github.com/open-eid/SiGa/wiki/Hashcode-container-form)<br>
+[5. Hashcode API description](https://github.com/open-eid/SiGa/wiki/Hashcode-API-description)<br>
+[6. Datafiles main usage flows](https://github.com/open-eid/SiGa/wiki/Datafiles-API-main-flows)<br>
 [7. Datafiles API description](https://github.com/open-eid/SiGa/wiki/Datafiles-API-description)<br>
 [8. Best practices](https://github.com/open-eid/SiGa/wiki/Best-practices)<br>
 [9. Roadmap](https://github.com/open-eid/SiGa/wiki/Roadmap)<br>
