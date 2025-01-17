@@ -402,14 +402,6 @@ Method for retrieving validation report (simple report from SIVA service is retu
 | validationConclusion.signatures[0].warnings | - | Array | Block of validation warnings that do not affect the overall validation result. |
 | validationConclusion.signatures[0].warnings[0] | + | Object | Object containing the warning |
 | validationConclusion.signatures[0].warnings[0].content | + | String | Warning description, as returned by the base library that was used for validation. |
-| validationConclusion.timeStampTokens | - | Array | Array containing the time stamp tokens |
-| validationConclusion.timeStampTokens[0] | + | Object | Object containing the time stamp token (TST) |
-| validationConclusion.timeStampTokens[0].indication | + | String | Result of the time stamp token validation. <br>**Possible values:** <br> TOTAL-PASSED <br> TOTAL-FAILED |
-| validationConclusion.timeStampTokens[0].signedBy | + | String | Signer of the time stamp token. |
-| validationConclusion.timeStampTokens[0].signedTime | + | String | Time when the time stamp token was given. |
-| validationConclusion.timeStampTokens[0].errors | - | Array | Errors returned in time stamp token validation. |
-| validationConclusion.timeStampTokens[0].errors[0] | + | Object | Object containing the error. |
-| validationConclusion.timeStampTokens[0].errors[0].content | + | String | Error description. |
 
 ## Request validation of hashcode container without session
 
@@ -468,14 +460,6 @@ Method for validating a hashcode container.
 | validationConclusion.signatures[0].warnings | - | Array | Block of validation warnings that do not affect the overall validation result. |
 | validationConclusion.signatures[0].warnings[0] | + | Object | Object containing the warning |
 | validationConclusion.signatures[0].warnings[0].content | + | String | Warning description, as returned by the base library that was used for validation. |
-| validationConclusion.timeStampTokens | - | Array | Array containing the time stamp tokens |
-| validationConclusion.timeStampTokens[0] | + | Object | Object containing the time stamp token (TST) |
-| validationConclusion.timeStampTokens[0].indication | + | String | Result of the time stamp token validation. <br>**Possible values:** <br> TOTAL-PASSED <br> TOTAL-FAILED |
-| validationConclusion.timeStampTokens[0].signedBy | + | String | Signer of the time stamp token. |
-| validationConclusion.timeStampTokens[0].signedTime | + | String | Time when the time stamp token was given. |
-| validationConclusion.timeStampTokens[0].errors | - | Array | Errors returned in time stamp token validation. |
-| validationConclusion.timeStampTokens[0].errors[0] | + | Object | Object containing the error. |
-| validationConclusion.timeStampTokens[0].errors[0].content | + | String | Error description. |
 
 ## Request hashcode container
 

@@ -654,11 +654,28 @@ Method for retrieving validation report (simple report from SIVA service is retu
 | validationConclusion.timeStampTokens | - | Array | Array containing the time stamp tokens |
 | validationConclusion.timeStampTokens[0] | + | Object | Object containing the time stamp token (TST) |
 | validationConclusion.timeStampTokens[0].indication | + | String | Result of the time stamp token validation. <br>**Possible values:** <br> TOTAL-PASSED <br> TOTAL-FAILED |
+| validationConclusion.timeStampTokens[0].subIndication | - | String | Additional subindication in case of failed or indeterminate validation result. |
+| validationConclusion.timeStampTokens[0].timestampLevel | - | String | Legal level of the timestamp. <br> - **Possible values:**<br> QTSA <br> TSA <br> N/A <br> |
 | validationConclusion.timeStampTokens[0].signedBy | + | String | Signer of the time stamp token. |
 | validationConclusion.timeStampTokens[0].signedTime | + | String | Time when the time stamp token was given. |
+| validationConclusion.timeStampTokens[0].warning | - | Array | Array of validation warnings that do not affect the overall validation result. |
+| timeStampTokens[0].warning[0] | + | Object | Object containing the warning. |
+| timeStampTokens[0].warning[0].content | + | String | Warning description. |
 | validationConclusion.timeStampTokens[0].errors | - | Array | Errors returned in time stamp token validation. |
 | validationConclusion.timeStampTokens[0].errors[0] | + | Object | Object containing the error. |
 | validationConclusion.timeStampTokens[0].errors[0].content | + | String | Error description. |
+| validationConclusion.timeStampTokens[0].certificates | + | Array | Array containing certificates that are present in the timestamp. |
+| timeStampTokens[0].certificates[0] | + | Object | Object containing certificate type, common name and certificate. |
+| timeStampTokens[0].certificates[0].commonName | + | String | CN (common name) value in certificate. |
+| timeStampTokens[0].certificates[0].type | + | String | Type of the certificate. Possible value is CONTENT_TIMESTAMP. |
+| timeStampTokens[0].certificates[0].content | + | String | DER encoded X.509 certificate in Base64. |
+| timeStampTokens[0].timestampScopes | - | Array | Contains information of the original data that is covered by the timestamp. |
+| timeStampTokens[0].timestampScopes[0] | + | Object | Object containing the timestamp scope. |
+| timeStampTokens[0].timestampScopes[0].name | + | String | Name of the timestamp scope. |
+| timeStampTokens[0].timestampScopes[0].scope | + | String | Type of the timestamp scope. |
+| timeStampTokens[0].timestampScopes[0].content | + | String | Description of the timestamp scope. |
+| timeStampTokens[0].timestampScopes[0].hashAlgo | - | String | Hash algorithm used. |
+| timeStampTokens[0].timestampScopes[0].hash | - | String | Calculated hash for the timestamp in Base64. |
 
 <a name="request-validation-of-container-without-session"></a>
 ## Request validation of container without session
@@ -731,11 +748,28 @@ Method for validating a container.
 | validationConclusion.timeStampTokens | - | Array | Array containing the time stamp tokens |
 | validationConclusion.timeStampTokens[0] | + | Object | Object containing the time stamp token (TST) |
 | validationConclusion.timeStampTokens[0].indication | + | String | Result of the time stamp token validation. <br>**Possible values:** <br> TOTAL-PASSED <br> TOTAL-FAILED |
+| validationConclusion.timeStampTokens[0].subIndication | - | String | Additional subindication in case of failed or indeterminate validation result. |
+| validationConclusion.timeStampTokens[0].timestampLevel | - | String | Legal level of the timestamp. <br> - **Possible values:**<br> QTSA <br> TSA <br> N/A <br> |
 | validationConclusion.timeStampTokens[0].signedBy | + | String | Signer of the time stamp token. |
 | validationConclusion.timeStampTokens[0].signedTime | + | String | Time when the time stamp token was given. |
+| validationConclusion.timeStampTokens[0].warning | - | Array | Array of validation warnings that do not affect the overall validation result. |
+| timeStampTokens[0].warning[0] | + | Object | Object containing the warning. |
+| timeStampTokens[0].warning[0].content | + | String | Warning description. |
 | validationConclusion.timeStampTokens[0].errors | - | Array | Errors returned in time stamp token validation. |
 | validationConclusion.timeStampTokens[0].errors[0] | + | Object | Object containing the error. |
 | validationConclusion.timeStampTokens[0].errors[0].content | + | String | Error description. |
+| validationConclusion.timeStampTokens[0].certificates | + | Array | Array containing certificates that are present in the timestamp. |
+| timeStampTokens[0].certificates[0] | + | Object | Object containing certificate type, common name and certificate. |
+| timeStampTokens[0].certificates[0].commonName | + | String | CN (common name) value in certificate. |
+| timeStampTokens[0].certificates[0].type | + | String | Type of the certificate. Possible value is CONTENT_TIMESTAMP. |
+| timeStampTokens[0].certificates[0].content | + | String | DER encoded X.509 certificate in Base64. |
+| timeStampTokens[0].timestampScopes | - | Array | Contains information of the original data that is covered by the timestamp. |
+| timeStampTokens[0].timestampScopes[0] | + | Object | Object containing the timestamp scope. |
+| timeStampTokens[0].timestampScopes[0].name | + | String | Name of the timestamp scope. |
+| timeStampTokens[0].timestampScopes[0].scope | + | String | Type of the timestamp scope. |
+| timeStampTokens[0].timestampScopes[0].content | + | String | Description of the timestamp scope. |
+| timeStampTokens[0].timestampScopes[0].hashAlgo | - | String | Hash algorithm used. |
+| timeStampTokens[0].timestampScopes[0].hash | - | String | Calculated hash for the timestamp in Base64. |
 
 <a name="request-container"></a>
 ## Request container
