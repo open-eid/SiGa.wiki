@@ -356,7 +356,8 @@ For testing in Demo environment TEST Mobile-ID number can be found [here](https:
 <a name="request-mobile-id-signing-status"></a>
 ### Request Mobile-ID signing status
 
-Method for requesting status of the signing process (signer to enter a PIN on the mobile device). This method should be polled with interval while the status is OUTSTANDING_TRANSACTION in all other statuses polling should be stopped.
+Method for requesting status of the signing process (signer to enter a PIN on the mobile device).
+This method **must be polled with a delay** (read ["Prevent spamming"](https://github.com/open-eid/SiGa/wiki/Best-practices#mobile-id-prevent-spamming)) while the status is OUTSTANDING_TRANSACTION. Polling should be stopped for all other statuses.
 
 | **Method** | **URL** | 
 |------------|---------|
@@ -424,8 +425,8 @@ If Smart-ID documentNumber was received in some other way (e.g by authentication
 <a name="request-smart-id-certificate-selection-status"></a>
 ### Request certificate selection status
 
-Method for requesting status of the certificate selection process. In case of multiple Smart-ID accounts user has around 90 seconds to choose correct device before timeout is given. 
-This request should be polled with interval while the status  is OUTSTANDING_TRANSACTION, in all other statuses polling should be stopped.
+Method for requesting status of the certificate selection process. In case of multiple Smart-ID accounts user has around 90 seconds to choose correct device before timeout is given.
+This method **must be polled with a delay** (read ["Prevent spamming"](https://github.com/open-eid/SiGa/wiki/Best-practices#smart-id-prevent-spamming)) while the status is OUTSTANDING_TRANSACTION. Polling should be stopped for all other statuses.
 
 | **Method** | **URL** | 
 |------------|---------|
@@ -501,6 +502,7 @@ Example response:
 ### Request Smart-ID signing status
 
 Method for requesting status of the signing process.
+This method **must be polled with a delay** (read ["Prevent spamming"](https://github.com/open-eid/SiGa/wiki/Best-practices#smart-id-prevent-spamming)) while the status is OUTSTANDING_TRANSACTION. Polling should be stopped for all other statuses.
 
 | **Method** | **URL** | 
 |------------|---------|

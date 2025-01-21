@@ -33,7 +33,8 @@ Uploading your LIVE certificate to DEMO OCSP service or activating your LIVE Mob
 
 ## Mobile-ID: Prevent spamming
 
-Web service needs to poll [Mobile-ID signing status](https://github.com/open-eid/SiGa/wiki/Hashcode-API-description#request-mobile-id-signing-status) with interval. It is recommended that polling delay between Mobile-ID status requests are 2-10 seconds. 
+Web service **MUST** poll [Mobile-ID signing status](https://github.com/open-eid/SiGa/wiki/Hashcode-API-description#request-mobile-id-signing-status) **with a delay between each request**. 
+The recommended polling delay between Mobile-ID status requests is 2-10 seconds. 
 
 ## Mobile-ID: Showing verification code to end-user
 
@@ -43,8 +44,8 @@ Verification code can be found from Start Mobile-ID signing response under chall
 
 ## Smart-ID: Prevent spamming
 
-Web service needs to poll [Smart-ID certificate selection status](https://github.com/open-eid/SiGa/wiki/Hashcode-API-description#request-certificate-selection-status) and  [Smart-ID signing status](https://github.com/open-eid/SiGa/wiki/Hashcode-API-description#request-smart-id-signing-status) 
-with interval. It is recommended that polling delay between Smart-ID status requests are 2-10 seconds. 
+Web service **MUST** poll [Smart-ID certificate selection status](https://github.com/open-eid/SiGa/wiki/Hashcode-API-description#request-certificate-selection-status) and  [Smart-ID signing status](https://github.com/open-eid/SiGa/wiki/Hashcode-API-description#request-smart-id-signing-status)**with a delay between each request**. 
+The recommended polling delay between Smart-ID status requests is 2-10 seconds. 
 
 ## Smart-ID: Showing verification code to end-user
 
