@@ -116,3 +116,43 @@ Body:
 * Percent encode extended UTF-8 characters in the form %XY%ZA.
 * Percent encode the space character as %20 (and not +, as common encoding schemes do).
 * Percent encode all other characters with %XY, where X and Y are hex characters 0-9 and uppercase A-F.
+
+## Generating a Signing Secret (for Digital Signature Gateway Service providers)
+
+### Overview
+This chapter details the steps to generate a cryptographically secure signing secret and encrypt it before storing it in the database. 
+This is crucial for maintaining secure communication with your e-service.
+
+### Generating signing secret
+The signing secret should be generated using a cryptographically secure random number generator. The example below uses Unix utilities:
+```bash
+$ head /dev/urandom | tr -dc A-Za-z0-9 | head -c 32 ; echo ''
+# Example output:
+# FduSA0DZvlb23WfbSC2t8KAEU8100p1X
+```
+
+### Encrypting signing secret
+Before inserting the signing secret into SiGa database, it must be encrypted. SiGa security configuration parameters and example values can be found [here](https://github.com/open-eid/SiGa/blob/master/README.md#siga-security-configuration).
+
+#### Using Jasypt 1.9.3 with OpenJDK 17 
+1. **Setup**
+   * Download distributable [Jasypt 1.9.3 command line tools](https://github.com/jasypt/jasypt).
+   * Add the Bouncy Castle Provider JAR ([bcprov-jdk15on-1.70.jar JAR](https://repo1.maven.org/maven2/org/bouncycastle/bcprov-jdk15on/1.70/)) to the Jasypt CLI lib folder.
+2. **Configuration**
+   * **Algorithm:** Should match the `siga.security.jasypt.encryption-algo` property in `application.properties` (e.g., `PBEWITHSHA-256AND256BITAES-CBC-BC`).
+   * **Password:** Should match the `siga.security.jasypt.encryption-key` property in `application.properties` (e.g., `encryptorKey`).
+3. **Encryption Command**
+
+```bash
+jasypt-1.9.3$ bin/encrypt.sh providerClassName="org.bouncycastle.jce.provider.BouncyCastleProvider" algorithm="PBEWITHSHA-256AND256BITAES-CBC-BC" input="FduSA0DZvlb23WfbSC2t8KAEU8100p1X" password="encryptorKey"
+# Example output:
+# ----ENVIRONMENT-----------------
+# Runtime: Eclipse Adoptium OpenJDK 64-Bit Server VM 17.0.11+9
+# ----ARGUMENTS-------------------
+# input: FduSA0DZvlb23WfbSC2t8KAEU8100p1X
+# providerClassName: org.bouncycastle.jce.provider.BouncyCastleProvider
+# password: encryptorKey
+# algorithm: PBEWITHSHA-256AND256BITAES-CBC-BC
+# ----OUTPUT----------------------
+# jjvJ29sY5AwEOsXvB6n4PIhGvwj67RZBkNmqbjveN4Qy5MjSjswmB0wiaDBr2gOzLrTZFQBp7m4tdkiJkJrS6Q==
+```
