@@ -587,7 +587,27 @@ Method of returning information on a specific signer of the container.
 
 Example response:
 ```json
-
+{
+  "id": "id-d6b792a3ac2d2ceedd8617d091fa943e",
+  "signerInfo": "SERIALNUMBER=PNOEE-38001085718, CN=\"JÕEORG,JAAK-KRISTJAN,38001085718\", SURNAME=JÕEORG, GIVENNAME=JAAK-KRISTJAN, C=EE",
+  "signatureProfile": "LT",
+  "ocspCertificate": "MIIDvTCCAx+gAwIBAgIQeu2FGJib4Jxb4bucEBkycDAKBg...",
+  "timeStampTokenCertificate": "MIIDqTCCAy+gAwIBAgIQfa9+FvsGICCYmcn24d0EazAKB...",
+  "ocspResponseCreationTime": "2024-01-01T12:00:00Z",
+  "timeStampCreationTime": "2024-01-01T12:00:00Z",
+  "trustedSigningTime": "2024-01-01T12:00:00Z",
+  "signingCertificate": "MIID6zCCA02gAwIBAgIQT7j6zk6pmVRcyspLo5SqejAKBg...",
+  "claimedSigningTime": "2024-01-01T12:00:00Z",
+  "roles": [
+    "Test role"
+  ],
+  "signatureProductionPlace": {
+    "countryName": "Estonia",
+    "city": "Tallinn",
+    "stateOrProvince": "Harjumaa",
+    "postalCode": "12345"
+  }
+}
 ```
 
 <a name="validate-container"></a>
