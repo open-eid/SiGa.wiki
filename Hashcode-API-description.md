@@ -349,117 +349,77 @@ Method of returning information on a specific signer of the container.
 | signatureProductionPlace.stateOrProvince | String | - | Signing state or province. |
 | signatureProductionPlace.postalCode | String | - | Signing postal code. |
 
-## Request validation of hashcode container in session
+## Validate container
 
-Method for retrieving validation report (simple report from SIVA service is returned).
+>**NB! validation of LTA level signatures is not supported in hashcode form.**
 
-**NB! validation of LTA level signatures is not supported in hashcode form** 
+Methods for retrieving validation report (simple report from SIVA service is returned).
+
+### Request validation of hashcode container in session
 
 | **Method** | **URL** | 
 |------------|---------|
 | GET | /hashcodecontainers/{containerId}/validationreport	|
 
-### Response parameters
-
-| **Parameter** | **Mandatory** | **Type** | **Description** |
-|---------------|---------------|----------|-----------------|
-| validationConclusion.policy | + |  Object | Object containing information of the SiVa signature validation policy that was used for validation. |
-| validationConclusion.policy.policyName | + | String | Name of the validation policy |
-| validationConclusion.policy.policyDescription | + | String | Short description of the validation policy. |
-| validationConclusion.policy.policyUrl | + | String | URL where the signature validation policy document can be downloaded. The validation policy document shall include information about validation of all the document formats, including the different validation policies that are used in case of different file formats and base libraries. |
-| validationConclusion.signaturesCount | + | Number | Number of signatures found inside digitally signed file. |
-| validationConclusion.validSignaturesCount | + | Number | Signatures count that have validated to `TOTAL-PASSED`. See also `Signature.Indication` field. |
-| validationConclusion.validationLevel | - | Date | Validation process against what the document is validated, only applicable on DSS based validations. <br>**Possible values:** <br> ARCHIVAL_DATA|
-| validationConclusion.validationTime | + | Date | Time of validating the signature by the service. |
-| validationConclusion.validationWarnings | - | Array | Array of SiVa validation warnings that do not affect the overall validation result. See also `signatures.warnings` parameter. |
-| validationConclusion.validationWarnings[0] | + | Object | Object containing the warning. |
-| validationConclusion.validationWarnings[0].content | + | String | Description of the warning. |
-| validationConclusion.validatedDocument | - | Object | Object containing information about validated document. |
-| validationConclusion.validatedDocument.fileHash | - | String | Calculated hash for validated document in Base64. Present when report signing is enabled. |
-| validationConclusion.validatedDocument.hashAlgo | - | String | Hash algorithm used. Present when report signing is enabled. |
-| validationConclusion.signatureForm | - | String | Format (and optionally version) of the digitally signed document container. <br> In case of documents in [DIGIDOC-XML](https://www.id.ee/wp-content/uploads/2020/08/digidoc_format_1.3.pdf) (DDOC) format, the "hashcode" suffix is used to denote that the container was validated in [hashcode mode](https://open-eid.github.io/allkirjastamisteenus/json-technical-description/#hashcode-container-form), i.e. without original data files. <br> **Possible values:**  <br> DIGIDOC_XML_1.0 <br> DIGIDOC_XML_1.0_hashcode <br> DIGIDOC_XML_1.1 <br> DIGIDOC_XML_1.1_hashcode <br> DIGIDOC_XML_1.2 <br> DIGIDOC_XML_1.2_hashcode <br> DIGIDOC_XML_1.3 <br> DIGIDOC_XML_1.3_hashcode <br> ASiC-E - used in case of all ASiC-E (and [BDOC](https://www.id.ee/wp-content/uploads/2021/06/bdoc-spec212-eng.pdf)) documents <br> ASiC-S - used in case of all ASiC-S documents |
-| validationConclusion.signatures | - | Array | Collection of signatures found in digitally signed document |
-| validationConclusion.signatures[0] | + | Object | Signature information object |
-| validationConclusion.signatures[0].claimedSigningTime | + | Date | Claimed signing time, i.e. signer's computer time during signature creation |
-| validationConclusion.signatures[0].id | + | String | Signature ID attribute  |
-| validationConclusion.signatures[0].indication | + | String | Overall result of the signature's validation process, according to [ETSI EN 319 102-1](http://www.etsi.org/deliver/etsi_en/319100_319199/31910201/01.01.01_60/en_31910201v010101p.pdf) "Table 5: Status indications of the signature validation process". <br> Note that the validation results of different signatures in one signed document (signature container) may vary. <br> See also `validSignaturesCount` and `SignaturesCount` fields. <br>**Possible values:** <br> TOTAL-PASSED <br> TOTAL-FAILED <br> INDETERMINATE |
-| validationConclusion.signatures[0].subIndication | - | String | Additional subindication in case of failed or indeterminate validation result, according to [ETSI EN 319 102-1](http://www.etsi.org/deliver/etsi_en/319100_319199/31910201/01.01.01_60/en_31910201v010101p.pdf) "Table 6: Validation Report Structure and Semantics" |
-| validationConclusion.signatures[0].errors | - | Array | Information about validation error(s), array of error messages.  |
-| validationConclusion.signatures[0].errors[0] | + | Object | Object containing the error |
-| validationConclusion.signatures[0].errors[0].  content | + | String | Error message, as returned by the base library that was used for signature validation. |
-| validationConclusion.signatures[0].info | - | Object | Object containing trusted signing time information and user added additional signing info. |
-| validationConclusion.signatures[0].info.bestSignatureTime | + | Date | Time value that is regarded as trusted signing time, denoting the earliest time when it can be trusted by the validation application (because proven by some Proof-of-Existence present in the signature) that a signature has existed.<br>The source of the value depends on the signature profile (see also `SignatureFormat` parameter):<br>- Signature with time-mark (LT_TM level) - the producedAt value of the earliest valid time-mark (OCSP confirmation of the signer's certificate) in the signature.<br>- Signature with time-stamp (LT) - the genTime value of the earliest valid signature time-stamp token in the signature. <br> - Signature with BES or EPES level - the value is empty, i.e. there is no trusted signing time value available. |
-| validationConclusion.signatures[0].signatureFormat | + | String | Format and profile (according to Baseline Profile) of the signature. See [XAdES Baseline Profile](http://www.etsi.org/deliver/etsi_ts/103100_103199/103171/02.01.01_60/ts_103171v020101p.pdf) for detailed description of the Baseline Profile levels. Levels that are accepted in SiVa validation policy are described in [SiVa signature validation policy](https://open-eid.github.io/SiVa/siva3/appendix/validation_policy/) <br>**Possible values:**  <br> XAdES_BASELINE_B <br> XAdES_BASELINE_B_BES <br> XAdES_BASELINE_B_EPES <br> XAdES_BASELINE_T <br> XAdES_BASELINE_LT - long-term level XAdES signature where time-stamp is used as a assertion of trusted signing time<br> XAdES_BASELINE_LT_TM - long-term level XAdES signature where time-mark is used as a assertion of trusted signing time. Used in case of [BDOC](https://www.id.ee/wp-content/uploads/2021/06/bdoc-spec212-eng.pdf) signatures with time-mark profile and [DIGIDOC-XML](https://www.id.ee/wp-content/uploads/2020/08/digidoc_format_1.3.pdf) (DDOC) signatures. |
-| validationConclusion.signatures[0].signatureLevel | - |String | Legal level of the signature, according to Regulation (EU) No 910/2014. <br> - **Possible values on positive validation result:**<br> QESIG <br> QESEAL <br> QES <br> ADESIG_QC <br> ADESEAL_QC <br> ADES_QC <br> ADESIG <br> ADESEAL <br> ADES <br> - **Possible values on indeterminate validation result:**<br> prefix INDETERMINATE is added to the level described in positive result. For example  INDETERMINATE_QESIG <br> - **Possible values on negative validation result:**<br>In addition to abovementioned<br> NOT_ADES_QC_QSCD <br> NOT_ADES_QC <br> NOT_ADES <br> NA <br> - In case of DIGIDOC-XML 1.0..1.3 formats, value is missing as the signature level is not checked by the JDigiDoc base library that is used for validation. However, the signatures can be indirectly regarded as QES level signatures, see also [SiVa Validation Policy](https://open-eid.github.io/SiVa/siva3/appendix/validation_policy/)<br>|
-| validationConclusion.signatures[0].signedBy | + | String | In format of "surname, givenName, serialNumber" if  these fields are present in subject distinguished name field. In other cases, value of common name field. |
-| validationConclusion.signatures[0].subjectDistinguishedName | - | Object | Object containing subject's distinguished name information. |
-| validationConclusion.signatures[0].subjectDistinguishedName.serialNumber | - | String | SERIALNUMBER value portion in signer's certificate's subject distinguished name |
-| validationConclusion.signatures[0].subjectDistinguishedName.commonName | - | String | CN (common name) value portion in signer's certificate's subject distinguished name |
-| validationConclusion.signatures[0].signatureScopes | - | Array | Contains information of the original data that is covered by the signature. |
-| validationConclusion.signatures[0].signatureScopes[0].name | + | String | Name of the signature scope. |
-| validationConclusion.signatures[0].signatureScopes[0].scope | + | String | Type of the signature scope. |
-| validationConclusion.signatures[0].signatureScopes[0].content | + | String | Description of the scope. |
-| validationConclusion.signatures[0].warnings | - | Array | Block of validation warnings that do not affect the overall validation result. |
-| validationConclusion.signatures[0].warnings[0] | + | Object | Object containing the warning |
-| validationConclusion.signatures[0].warnings[0].content | + | String | Warning description, as returned by the base library that was used for validation. |
-
-## Request validation of hashcode container without session
-
-Method for validating a hashcode container.
+### Request validation of hashcode container without session
 
 | **Method** | **URL** | 
 |------------|---------|
 | POST | 	/hashcodecontainers/validationreport |
 
-### Request parameters
+Request parameters
 
 | **Parameter** | **Type** | **Mandatory** | **Description** | 
 |---------------|----------|---------------|-----------------|
 | container | String | + | Base64 encoded container. **ASIC-E**, **BDOC** and **DDOC** **HASHCODE** forms are supported. |
 
+
 ### Response parameters
+
+>The `validationConclusion` field in the response contains a set of elements related to signature validation.
+For readability, all possible elements are listed in the table below without the `validationConclusion.` prefix, but they are part of that object in the actual response.
 
 | **Parameter** | **Mandatory** | **Type** | **Description** |
 |---------------|---------------|----------|-----------------|
-| validationConclusion.policy | + |  Object | Object containing information of the SiVa signature validation policy that was used for validation. |
-| validationConclusion.policy.policyName | + | String | Name of the validation policy |
-| validationConclusion.policy.policyDescription | + | String | Short description of the validation policy. |
-| validationConclusion.policy.policyUrl | + | String | URL where the signature validation policy document can be downloaded. The validation policy document shall include information about validation of all the document formats, including the different validation policies that are used in case of different file formats and base libraries. |
-| validationConclusion.signaturesCount | + | Number | Number of signatures found inside digitally signed file. |
-| validationConclusion.validSignaturesCount | + | Number | Signatures count that have validated to `TOTAL-PASSED`. See also `Signature.Indication` field. |
-| validationConclusion.validationLevel | - | Date | Validation process against what the document is validated, only applicable on DSS based validations. <br>**Possible values:** <br> ARCHIVAL_DATA|
-| validationConclusion.validationTime | + | Date | Time of validating the signature by the service. |
-| validationConclusion.validationWarnings | - | Array | Array of SiVa validation warnings that do not affect the overall validation result. See also `signatures.warnings` parameter. |
-| validationConclusion.validationWarnings[0] | + | Object | Object containing the warning. |
-| validationConclusion.validationWarnings[0].content | + | String | Description of the warning. |
-| validationConclusion.validatedDocument | - | Object | Object containing information about validated document. |
-| validationConclusion.validatedDocument.fileHash | - | String | Calculated hash for validated document in Base64. Present when report signing is enabled. |
-| validationConclusion.validatedDocument.hashAlgo | - | String | Hash algorithm used. Present when report signing is enabled. |
-| validationConclusion.signatureForm | - | String | Format (and optionally version) of the digitally signed document container. <br> In case of documents in [DIGIDOC-XML](https://www.id.ee/wp-content/uploads/2020/08/digidoc_format_1.3.pdf) (DDOC) format, the "hashcode" suffix is used to denote that the container was validated in [hashcode mode](https://open-eid.github.io/allkirjastamisteenus/json-technical-description/#hashcode-container-form), i.e. without original data files. <br> **Possible values:**  <br> DIGIDOC_XML_1.0 <br> DIGIDOC_XML_1.0_hashcode <br> DIGIDOC_XML_1.1 <br> DIGIDOC_XML_1.1_hashcode <br> DIGIDOC_XML_1.2 <br> DIGIDOC_XML_1.2_hashcode <br> DIGIDOC_XML_1.3 <br> DIGIDOC_XML_1.3_hashcode <br> ASiC-E - used in case of all ASiC-E (and [BDOC](https://www.id.ee/wp-content/uploads/2021/06/bdoc-spec212-eng.pdf)) documents <br> ASiC-S - used in case of all ASiC-S documents |
-| validationConclusion.signatures | - | Array | Collection of signatures found in digitally signed document |
-| validationConclusion.signatures[0] | + | Object | Signature information object |
-| validationConclusion.signatures[0].claimedSigningTime | + | Date | Claimed signing time, i.e. signer's computer time during signature creation |
-| validationConclusion.signatures[0].id | + | String | Signature ID attribute  |
-| validationConclusion.signatures[0].indication | + | String | Overall result of the signature's validation process, according to [ETSI EN 319 102-1](http://www.etsi.org/deliver/etsi_en/319100_319199/31910201/01.01.01_60/en_31910201v010101p.pdf) "Table 5: Status indications of the signature validation process". <br> Note that the validation results of different signatures in one signed document (signature container) may vary. <br> See also `validSignaturesCount` and `SignaturesCount` fields. <br>**Possible values:** <br> TOTAL-PASSED <br> TOTAL-FAILED <br> INDETERMINATE |
-| validationConclusion.signatures[0].subIndication | - | String | Additional subindication in case of failed or indeterminate validation result, according to [ETSI EN 319 102-1](http://www.etsi.org/deliver/etsi_en/319100_319199/31910201/01.01.01_60/en_31910201v010101p.pdf) "Table 6: Validation Report Structure and Semantics" |
-| validationConclusion.signatures[0].errors | - | Array | Information about validation error(s), array of error messages.  |
-| validationConclusion.signatures[0].errors[0] | + | Object | Object containing the error |
-| validationConclusion.signatures[0].errors[0].  content | + | String | Error message, as returned by the base library that was used for signature validation. |
-| validationConclusion.signatures[0].info | - | Object | Object containing trusted signing time information and user added additional signing info. |
-| validationConclusion.signatures[0].info.bestSignatureTime | + | Date | Time value that is regarded as trusted signing time, denoting the earliest time when it can be trusted by the validation application (because proven by some Proof-of-Existence present in the signature) that a signature has existed.<br>The source of the value depends on the signature profile (see also `SignatureFormat` parameter):<br>- Signature with time-mark (LT_TM level) - the producedAt value of the earliest valid time-mark (OCSP confirmation of the signer's certificate) in the signature.<br>- Signature with time-stamp (LT) - the genTime value of the earliest valid signature time-stamp token in the signature. <br> - Signature with BES or EPES level - the value is empty, i.e. there is no trusted signing time value available. |
-| validationConclusion.signatures[0].signatureFormat | + | String | Format and profile (according to Baseline Profile) of the signature. See [XAdES Baseline Profile](http://www.etsi.org/deliver/etsi_ts/103100_103199/103171/02.01.01_60/ts_103171v020101p.pdf) for detailed description of the Baseline Profile levels. Levels that are accepted in SiVa validation policy are described in [SiVa signature validation policy](https://open-eid.github.io/SiVa/siva3/appendix/validation_policy/) <br>**Possible values:**  <br> XAdES_BASELINE_B <br> XAdES_BASELINE_B_BES <br> XAdES_BASELINE_B_EPES <br> XAdES_BASELINE_T <br> XAdES_BASELINE_LT - long-term level XAdES signature where time-stamp is used as a assertion of trusted signing time<br> XAdES_BASELINE_LT_TM - long-term level XAdES signature where time-mark is used as a assertion of trusted signing time. Used in case of [BDOC](https://www.id.ee/wp-content/uploads/2021/06/bdoc-spec212-eng.pdf) signatures with time-mark profile and [DIGIDOC-XML](https://www.id.ee/wp-content/uploads/2020/08/digidoc_format_1.3.pdf) (DDOC) signatures. |
-| validationConclusion.signatures[0].signatureLevel | - |String | Legal level of the signature, according to Regulation (EU) No 910/2014. <br> - **Possible values on positive validation result:**<br> QESIG <br> QESEAL <br> QES <br> ADESIG_QC <br> ADESEAL_QC <br> ADES_QC <br> ADESIG <br> ADESEAL <br> ADES <br> - **Possible values on indeterminate validation result:**<br> prefix INDETERMINATE is added to the level described in positive result. For example  INDETERMINATE_QESIG <br> - **Possible values on negative validation result:**<br>In addition to abovementioned<br> NOT_ADES_QC_QSCD <br> NOT_ADES_QC <br> NOT_ADES <br> NA <br> - In case of DIGIDOC-XML 1.0..1.3 formats, value is missing as the signature level is not checked by the JDigiDoc base library that is used for validation. However, the signatures can be indirectly regarded as QES level signatures, see also [SiVa Validation Policy](https://open-eid.github.io/SiVa/siva3/appendix/validation_policy/)<br>|
-| validationConclusion.signatures[0].signedBy | + | String | In format of "surname, givenName, serialNumber" if  these fields are present in subject distinguished name field. In other cases, value of common name field. |
-| validationConclusion.signatures[0].subjectDistinguishedName | - | Object | Object containing subject's distinguished name information. |
-| validationConclusion.signatures[0].subjectDistinguishedName.serialNumber | - | String | SERIALNUMBER value portion in signer's certificate's subject distinguished name |
-| validationConclusion.signatures[0].subjectDistinguishedName.commonName | - | String | CN (common name) value portion in signer's certificate's subject distinguished name |
-| validationConclusion.signatures[0].signatureScopes | - | Array | Contains information of the original data that is covered by the signature. |
-| validationConclusion.signatures[0].signatureScopes[0].name | + | String | Name of the signature scope. |
-| validationConclusion.signatures[0].signatureScopes[0].scope | + | String | Type of the signature scope. |
-| validationConclusion.signatures[0].signatureScopes[0].content | + | String | Description of the scope. |
-| validationConclusion.signatures[0].warnings | - | Array | Block of validation warnings that do not affect the overall validation result. |
-| validationConclusion.signatures[0].warnings[0] | + | Object | Object containing the warning |
-| validationConclusion.signatures[0].warnings[0].content | + | String | Warning description, as returned by the base library that was used for validation. |
+| policy | + |  Object | Object containing information of the SiVa signature validation policy that was used for validation. |
+| policy.policyName | + | String | Name of the validation policy |
+| policy.policyDescription | + | String | Short description of the validation policy. |
+| policy.policyUrl | + | String | URL where the signature validation policy document can be downloaded. The validation policy document shall include information about validation of all the document formats, including the different validation policies that are used in case of different file formats and base libraries. |
+| signaturesCount | + | Number | Number of signatures found inside digitally signed file. |
+| validSignaturesCount | + | Number | Signatures count that have validated to `TOTAL-PASSED`. See also `Signature.Indication` field. |
+| validationLevel | - | Date | Validation process against what the document is validated, only applicable on DSS based validations. <br>**Possible values:** <br> ARCHIVAL_DATA|
+| validationTime | + | Date | Time of validating the signature by the service. |
+| validationWarnings | - | Array | Array of SiVa validation warnings that do not affect the overall validation result. See also `signatures.warnings` parameter. |
+| validationWarnings[0] | + | Object | Object containing the warning. |
+| validationWarnings[0].content | + | String | Description of the warning. |
+| validatedDocument | - | Object | Object containing information about validated document. |
+| validatedDocument.fileHash | - | String | Calculated hash for validated document in Base64. Present when report signing is enabled. |
+| validatedDocument.hashAlgo | - | String | Hash algorithm used. Present when report signing is enabled. |
+| signatureForm | - | String | Format (and optionally version) of the digitally signed document container. <br> In case of documents in [DIGIDOC-XML](https://www.id.ee/wp-content/uploads/2020/08/digidoc_format_1.3.pdf) (DDOC) format, the "hashcode" suffix is used to denote that the container was validated in [hashcode mode](https://open-eid.github.io/allkirjastamisteenus/json-technical-description/#hashcode-container-form), i.e. without original data files. <br> **Possible values:**  <br> DIGIDOC_XML_1.0 <br> DIGIDOC_XML_1.0_hashcode <br> DIGIDOC_XML_1.1 <br> DIGIDOC_XML_1.1_hashcode <br> DIGIDOC_XML_1.2 <br> DIGIDOC_XML_1.2_hashcode <br> DIGIDOC_XML_1.3 <br> DIGIDOC_XML_1.3_hashcode <br> ASiC-E - used in case of all ASiC-E (and [BDOC](https://www.id.ee/wp-content/uploads/2021/06/bdoc-spec212-eng.pdf)) documents <br> ASiC-S - used in case of all ASiC-S documents |
+| signatures | - | Array | Collection of signatures found in digitally signed document |
+| signatures[0] | + | Object | Signature information object |
+| signatures[0].claimedSigningTime | + | Date | Claimed signing time, i.e. signer's computer time during signature creation |
+| signatures[0].id | + | String | Signature ID attribute  |
+| signatures[0].indication | + | String | Overall result of the signature's validation process, according to [ETSI EN 319 102-1](http://www.etsi.org/deliver/etsi_en/319100_319199/31910201/01.01.01_60/en_31910201v010101p.pdf) "Table 5: Status indications of the signature validation process". <br> Note that the validation results of different signatures in one signed document (signature container) may vary. <br> See also `validSignaturesCount` and `SignaturesCount` fields. <br>**Possible values:** <br> TOTAL-PASSED <br> TOTAL-FAILED <br> INDETERMINATE |
+| signatures[0].subIndication | - | String | Additional subindication in case of failed or indeterminate validation result, according to [ETSI EN 319 102-1](http://www.etsi.org/deliver/etsi_en/319100_319199/31910201/01.01.01_60/en_31910201v010101p.pdf) "Table 6: Validation Report Structure and Semantics" |
+| signatures[0].errors | - | Array | Information about validation error(s), array of error messages.  |
+| signatures[0].errors[0] | + | Object | Object containing the error |
+| signatures[0].errors[0].  content | + | String | Error message, as returned by the base library that was used for signature validation. |
+| signatures[0].info | - | Object | Object containing trusted signing time information and user added additional signing info. |
+| signatures[0].info.bestSignatureTime | + | Date | Time value that is regarded as trusted signing time, denoting the earliest time when it can be trusted by the validation application (because proven by some Proof-of-Existence present in the signature) that a signature has existed.<br>The source of the value depends on the signature profile (see also `SignatureFormat` parameter):<br>- Signature with time-mark (LT_TM level) - the producedAt value of the earliest valid time-mark (OCSP confirmation of the signer's certificate) in the signature.<br>- Signature with time-stamp (LT) - the genTime value of the earliest valid signature time-stamp token in the signature. <br> - Signature with BES or EPES level - the value is empty, i.e. there is no trusted signing time value available. |
+| signatures[0].signatureFormat | + | String | Format and profile (according to Baseline Profile) of the signature. See [XAdES Baseline Profile](http://www.etsi.org/deliver/etsi_ts/103100_103199/103171/02.01.01_60/ts_103171v020101p.pdf) for detailed description of the Baseline Profile levels. Levels that are accepted in SiVa validation policy are described in [SiVa signature validation policy](https://open-eid.github.io/SiVa/siva3/appendix/validation_policy/) <br>**Possible values:**  <br> XAdES_BASELINE_B <br> XAdES_BASELINE_B_BES <br> XAdES_BASELINE_B_EPES <br> XAdES_BASELINE_T <br> XAdES_BASELINE_LT - long-term level XAdES signature where time-stamp is used as a assertion of trusted signing time<br> XAdES_BASELINE_LT_TM - long-term level XAdES signature where time-mark is used as a assertion of trusted signing time. Used in case of [BDOC](https://www.id.ee/wp-content/uploads/2021/06/bdoc-spec212-eng.pdf) signatures with time-mark profile and [DIGIDOC-XML](https://www.id.ee/wp-content/uploads/2020/08/digidoc_format_1.3.pdf) (DDOC) signatures. |
+| signatures[0].signatureLevel | - |String | Legal level of the signature, according to Regulation (EU) No 910/2014. <br> - **Possible values on positive validation result:**<br> QESIG <br> QESEAL <br> QES <br> ADESIG_QC <br> ADESEAL_QC <br> ADES_QC <br> ADESIG <br> ADESEAL <br> ADES <br> - **Possible values on indeterminate validation result:**<br> prefix INDETERMINATE is added to the level described in positive result. For example  INDETERMINATE_QESIG <br> - **Possible values on negative validation result:**<br>In addition to abovementioned<br> NOT_ADES_QC_QSCD <br> NOT_ADES_QC <br> NOT_ADES <br> NA <br> - In case of DIGIDOC-XML 1.0..1.3 formats, value is missing as the signature level is not checked by the JDigiDoc base library that is used for validation. However, the signatures can be indirectly regarded as QES level signatures, see also [SiVa Validation Policy](https://open-eid.github.io/SiVa/siva3/appendix/validation_policy/)<br>|
+| signatures[0].signedBy | + | String | In format of "surname, givenName, serialNumber" if  these fields are present in subject distinguished name field. In other cases, value of common name field. |
+| signatures[0].subjectDistinguishedName | - | Object | Object containing subject's distinguished name information. |
+| signatures[0].subjectDistinguishedName.serialNumber | - | String | SERIALNUMBER value portion in signer's certificate's subject distinguished name |
+| signatures[0].subjectDistinguishedName.commonName | - | String | CN (common name) value portion in signer's certificate's subject distinguished name |
+| signatures[0].signatureScopes | - | Array | Contains information of the original data that is covered by the signature. |
+| signatures[0].signatureScopes[0].name | + | String | Name of the signature scope. |
+| signatures[0].signatureScopes[0].scope | + | String | Type of the signature scope. |
+| signatures[0].signatureScopes[0].content | + | String | Description of the scope. |
+| signatures[0].warnings | - | Array | Block of validation warnings that do not affect the overall validation result. |
+| signatures[0].warnings[0] | + | Object | Object containing the warning |
+| signatures[0].warnings[0].content | + | String | Warning description, as returned by the base library that was used for validation. |
 
 ## Request hashcode container
 
