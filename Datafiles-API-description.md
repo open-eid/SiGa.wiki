@@ -118,7 +118,7 @@ Example response
 <a name="add-datafiles-to-unsigned-container"></a>
 ## Add datafiles to unsigned container
 
-Method for adding data files to container. **NB! It is possible to add data files only to unsigned container!**
+Method for adding data files to container. **NB! It is possible to add data files only to unsigned ASiC-E or BDOC container!**
 
 | **Method** | **URL** | 
 |------------|---------|
@@ -162,7 +162,12 @@ Example response
 <a name="get-datafiles-list"></a>
 ## Get data files list
 
-Method for retrieving container data file list.
+Retrieves the list of all datafiles contained in the specified container.
+Supported container formats include ASiC-E, BDOC, and ASiC-S.
+
+If the container is a timestamped ASiC-S that encapsulates an inner container (ASiC-E, ASiC-S, BDOC, or DDOC), 
+only the datafiles from the first-level inner container are returned. 
+The inner container file itself is not included in the response.
 
 | **Method** | **URL** | 
 |------------|---------|
@@ -197,6 +202,8 @@ Method for deleting data files from container. **NB! It is possible to remove da
 | **Method** | **URL** | 
 |------------|---------|
 | DELETE | `/containers/{containerId}/datafiles/{datafileName}` |
+
+**NB!** `datafileName` must not contain any of the following characters: `/`, `'`, `?`, `*`, ``\``, `<`, `>`, `|`, `"`, `:` or any ASCII control characters. 
 
 #### Response parameters
 
@@ -525,7 +532,11 @@ In case of not Smart-ID user and revoked/suspended certificate, error is returne
 <a name="request-signature-list-of-given-container"></a>
 ## Request signature list of given container
 
-Method for returning all the signers of the container.
+Retrieves the list of all signatures associated with the specified container. 
+Supported container formats include ASiC-E, BDOC, and ASiC-S.
+
+If the container is a timestamped ASiC-S that encapsulates an inner container (ASiC-E, BDOC, or DDOC), 
+only the signatures from the first-level inner container are returned.
 
 | **Method** | **URL** | 
 |------------|---------|
@@ -632,7 +643,7 @@ Request parameters:
 | **Parameter** | **Type** | **Mandatory** | **Description** | 
 |---------------|----------|---------------|-----------------|
 | containerName | String | + | Name of the container. |
-| container | String | + | Base64 encoded container. **ASIC-E**, **BDOC** and **DDOC** forms are supported. |
+| container | String | + | Base64 encoded container. **ASiC-E**, **ASiC-S**, **BDOC** and **DDOC** forms are supported. |
 
 ### Response parameters
 
