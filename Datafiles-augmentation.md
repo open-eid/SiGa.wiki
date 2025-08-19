@@ -50,6 +50,8 @@ Prerequisites: as ASiC-S container must already be uploaded to SiGa,
 2. The container must contain a timestamp token
    - If there is no timestamp token, the process is cancelled with an exception. Timestamping an existing container which does not already
      have a timestamp token is not allowed in SiGa.
+   - When augmenting a timestamped ASiC-S container, SiGa does not verify the timestamp certificate against the TSL (Trusted Service List). 
+     Because of this, it is possible to augment an ASiC-S container even if the original timestamp certificate is not trusted in the TSL.
 3. The container may only contain a DDOC, BDOC, ASiC-E or ASiC-S container as its datafile
    - If the datafile is of any other type, the process is cancelled with an exception
    - To detect the type of inner container, the inner container itself must also be parsed with DigiDoc4j, so if there is a problem opening
