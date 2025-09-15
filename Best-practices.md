@@ -6,10 +6,21 @@ Take a look at the [sample application](https://github.com/open-eid/SiGa-demo-ap
 
 ## Testing
 
-It is only possible to test with TEST certificates if digidoc4jTest profile is active (The profile is active in Docker container by default). This includes ID-Cards, Mobile-ID, e-Seals, Smart-ID etc. Signing certificate issuer must be present in [TEST TSL](https://github.com/open-eid/test-TL/blob/master/EE_T.xml) to be accepted by 
-Digital Signature Gateway service. One can use TEST ID-Card/TEST e-Seal ([more here](https://www.id.ee/artikkel/id-kaardi-testimine/)), install DEMO Smart-ID following instructions [here](https://github.com/SK-EID/smart-id-documentation/wiki/Smart-ID-demo#getting-started) and use Demo Mobile-ID numbers from [here](https://github.com/SK-EID/MID/wiki/Test-number-for-automated-testing-in-DEMO).
-You can activate and/or change the status of your TEST certificates in [here](https://demo.sk.ee/upload_cert/) to test signing with revoked/unknown certificate.
-Uploading your LIVE certificate to DEMO OCSP service or activating your LIVE Mobile-ID in DEMO MID service does NOT enable use of LIVE certificates in Digital Signature Gateway service. 
+Digital Signature Gateway service
+
+It is only possible to test with TEST certificates if digidoc4jTest profile is active (The profile is active in Docker container by default). 
+This includes ID-Cards, Mobile-ID, e-Seals, Smart-ID. More info on different testing options can be found [here](https://www.id.ee/en/article/service-testing-general-information/).
+
+### Special considerations for testing
+
+* **Timeouts** - Signing can take time depending on signing method, the number of files in the container, etc.
+  All signing methods (ID-card, Mobile-ID, Smart-ID, etc.) must be tested with proper timeout handling.
+  The integrating application must ensure that users receive clear feedback during longer signing processes and cannot trigger multiple parallel signing actions on one signing process.
+* **Authorization** - Be sure to check that correct [URL encoding rules](https://github.com/open-eid/SiGa/wiki/Authorization#url-encoding-rules) and charset encoding are used. Verify that different [HMAC algorithms](https://github.com/open-eid/SiGa/wiki/Authorization#headers) are supported.
+* **Mobile-ID signing** - Ensure that challengeID/verification code is correctly shown to customer.
+  Test the negative cases ([Mobile-ID testnumbers can be found here](https://github.com/SK-EID/MID/wiki/Test-number-for-automated-testing-in-DEMO)) and ensure that user is given correct feedback.
+* **Signing with ID card** - Test insertion of card in different steps of the signing flow (before clicking sign, after clicking sign...).
+* **Validation result** - Test both valid and invalid containers to ensure that correct result is shown for user.
 
 ## Authorization
 
