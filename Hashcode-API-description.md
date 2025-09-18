@@ -387,7 +387,7 @@ For readability, all possible elements are listed in the table below without the
 | policy.policyUrl | + | String | URL where the signature validation policy document can be downloaded. The validation policy document shall include information about validation of all the document formats, including the different validation policies that are used in case of different file formats and base libraries. |
 | signaturesCount | + | Number | Number of signatures found inside digitally signed file. |
 | validSignaturesCount | + | Number | Signatures count that have validated to `TOTAL-PASSED`. See also `Signature.Indication` field. |
-| validationLevel | - | Date | Validation process against what the document is validated, only applicable on DSS based validations. <br>**Possible values:** <br> ARCHIVAL_DATA|
+| validationLevel | - | String | Validation process against what the document is validated, only applicable on DSS based validations. <br>**Possible values:** <br> ARCHIVAL_DATA|
 | validationTime | + | Date | Time of validating the signature by the service. |
 | validationWarnings | - | Array | Array of SiVa validation warnings that do not affect the overall validation result. See also `signatures.warnings` parameter. |
 | validationWarnings[0] | + | Object | Object containing the warning. |
