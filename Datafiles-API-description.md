@@ -320,7 +320,7 @@ Method for starting Mobile-ID signing of container
 | personIdentifier | String | + | Signers personal national identification code. |
 | phoneNo | String | + | Signers phone number with **+372** prefix. |
 | language | String | + | Language for user dialog in mobile phone. 3-character capitalized acronyms are used. Possible values: **ENG**, **EST**, **RUS**, **LIT**. |
-| messageToDisplay | String | - | Text displayed in addition to ServiceName and before asking PIN2. Maximum length is 40 bytes. In case of Latin letters, this means also a 40 character long text, but Cyrillic characters may be encoded by two bytes and you will not be able to send more than 20 symbols. |
+| messageToDisplay | String | - | Text displayed in addition to ServiceName and before asking PIN2. The maximum allowed length is 100 characters (note that SiGa currently validates only the string length, not the byte length). When calling a MID service, then MID default text format is used (currently GSM-7). As a result, any characters not supported by the GSM-7 alphabet are automatically replaced with spaces. More details about text formats and encoding behavior can be found in the MID documentation here: https://github.com/SK-EID/MID?tab=readme-ov-file#323-request-parameters. |
 | signatureProfile | String | + | Profile of the signature. Available values are **LT** and **LTA** - TimeStamp based signatures. |
 | roles | Array | - | Array of strings describing the signer role. |
 | signatureProductionPlace | object | - | Object containing signing location. |
