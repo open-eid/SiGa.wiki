@@ -24,6 +24,7 @@ This document describes the methods used for datafile container manipulation.
     - [Request Smart-ID signing status](#request-smart-id-signing-status)
 - [Request signature list of given container](#request-signature-list-of-given-container)
 - [Request signer info on given signature](#request-signer-info-on-given-signature)
+- [Request timestamp list of timestamped ASiC-S](#request-timestamp-list-of-container) 
 - [Validate container](#validate-container)
 - [Request container](#request-container)
 - [Delete container](#delete-container)
@@ -618,6 +619,46 @@ Example response:
     "stateOrProvince": "Harjumaa",
     "postalCode": "12345"
   }
+}
+```
+
+<a name="request-timestamp-list-of-container"></a>
+## Request timestamp list of timestamped ASiC-S container in session
+
+Retrieves the list of all timestamps associated with the specified container.
+The supported container format is **timestamped ASiC-S**.
+
+If the container is a timestamped ASiC-S that encapsulates another timestamped ASiC-S container,
+timestamps only from the outer and directly encapsulated ASiC-S containers are returned; timestamps from more deeply nested ASiC-S containers are ignored.
+
+| **Method** | **URL** | 
+|------------|---------|
+| GET | `/containers/{containerId}/timestamps` |
+
+### Response parameters
+
+| **Parameter** | **Type** | **Mandatory** | **Description** |
+|---------------|----------|---------------|-----------------|
+| timestamps | Array | - | Array of timestamp objects. No ordering of timestamps is guaranteed. |
+| timestamps[].id | String | + | Timestamp id taken from timestamp. |
+| timestamps[].creationTime | String | + | Timestamp production time in ISO 8601 format (UTC). |
+
+Example response:
+```json
+{
+  "timestamps": [
+    {
+      "id": "T-1234ABC1234...",
+      "creationTime": "2024-01-01T13:53:05Z"
+    }
+  ]
+}
+```
+
+If the container does not contain timestamps (for example, signed ASiC-E), an empty array is returned:
+```json
+{
+  "timestamps": []
 }
 ```
 
