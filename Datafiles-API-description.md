@@ -91,7 +91,7 @@ Method for uploading datafile container.
 | **Parameter** | **Type** | **Mandatory** | **Description** |
 |---------------|----------|---------------|-----------------|
 | containerName | String | + | Name of the container. |
-| container | String | + | Base64 encoded container. |
+| container | String | + | Base64 encoded container. **ASiC-E**, **ASiC-S** and **BDOC** forms are supported. |
 
 Example request:
 
