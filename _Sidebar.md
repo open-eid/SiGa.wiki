@@ -7,4 +7,5 @@
 [7. Datafiles container augmentation logic](https://github.com/open-eid/SiGa/wiki/Datafiles-augmentation)<br>
 [8. Datafiles API description](https://github.com/open-eid/SiGa/wiki/Datafiles-API-description)<br>
 [9. Best practices](https://github.com/open-eid/SiGa/wiki/Best-practices)<br>
-[10. Roadmap](https://github.com/open-eid/SiGa/wiki/Roadmap)<br>
+[10. LOTL update April 2026](https://github.com/open-eid/SiGa/wiki/LOTL-update-April-2026.md)<br>
+[11. Roadmap](https://github.com/open-eid/SiGa/wiki/Roadmap)<br>
