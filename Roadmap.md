@@ -4,20 +4,19 @@ This roadmap is for information purposes and can change without prior notice.
 
 ## Planned releases
 
-### 2.12.0 - January 2026
-* Upgrade Digidoc4j to version 6.1.0
-* Enhancements to Datafiles API validation reports
-* Improved error messages
-* General dependency updates
+### 2.15.0 release - Targeted for October 2026
+- Add an option to the hashcode validation endpoint to accept LTA signatures (they will be validated as LT signatures)
+- General dependency updates
 
-### 2.13.0 - June 2026
-* Spring Boot 4
-* General dependency updates
+### 2.16.0 release - Targeted for November 2026
+- Upgrade DigiDoc4J to version 6.3.0
+- General dependency updates
 
-### 2.14.0 - December 2026
-* Smart-ID API v3
-* General dependency updates
+### 2.17.0 release - Targeted for December 2026
+- Remove temporary support for trailing slashes in request URLs
+- Add optional support for running SiGa with a Redis/Valkey session storage backend
+- General dependency updates
 
 ## Past releases
 
-Past releases with descriptions can be found under [Releases](https://github.com/open-eid/SiGa/releases). 
+Past releases with descriptions can be found under [Releases](https://github.com/open-eid/SiGa/releases).
