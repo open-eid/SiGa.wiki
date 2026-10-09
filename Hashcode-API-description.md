@@ -351,7 +351,19 @@ Method of returning information on a specific signer of the container.
 
 ## Validate container
 
->**NB! validation of LTA level signatures is not supported in hashcode form.**
+> [!IMPORTANT]
+> **LTA level signatures in hashcode form are validated using only Long-Term validation material similar to LT signatures.**
+>
+> Validating LTA archive timestamps is not supported in hashcode form,
+> because producing a valid archive timestamp validation result requires access to the original datafiles to compute the matching message imprint.
+> Archive timestamps are therefore ignored during validation.
+>
+> * Signatures are validated at the `LONG_TERM_DATA` validation level (not `ARCHIVAL_DATA`), as per
+>   [ETSI EN 319 102-1](https://www.etsi.org/deliver/etsi_en/319100_319199/31910201/01.04.01_60/en_31910201v010401p.pdf)
+>   "5.5 Validation process for Signatures with Time and Signatures with Long-Term Validation Material".
+> * The presence or validity of archive timestamps **does not affect the validation result**.
+> * The validation report contains the following warning for each LTA level signature:
+>   `LTA archive timestamps have no effect on the validation result of the signature at the LONG_TERM_DATA validation level.`
 
 Methods for retrieving validation report (simple report from SIVA service is returned).
 
